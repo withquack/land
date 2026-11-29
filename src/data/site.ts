@@ -73,6 +73,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Guides & Tutorials", href: links.guides },
       { label: "Service Status", href: "/service-status/" },
       { label: "Grafana", href: links.grafana },
+      { label: "Changelog", href: "/changelog/" },
       { label: "Discord flock", href: links.discord },
     ],
   },

@@ -51,6 +51,16 @@ export const sizes = tiers.flatMap((tier) => tier.sizes);
 /** The smallest size, in GB. */
 export const smallest = sizes[0];
 
+/**
+ * Storage that comes with each GB of memory, in GB: the owner's figure. A
+ * node has 2 TB of NVMe, 1800 GB of it shared out over the 120 GB of
+ * memory it rents out.
+ */
+export const storagePerGb = 15;
+
+/** The storage a size comes with, in GB. */
+export const storageOf = (ram: number) => ram * storagePerGb;
+
 /** What a size costs for one month. */
 export const priceOf = (ram: number) => ram * pricePerGb;
 

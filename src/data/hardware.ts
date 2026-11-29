@@ -3,7 +3,7 @@
  * page is where these are stated. Other pages say one line and link
  * there, so a figure that changes is changed here and nowhere else.
  */
-import { sizes, smallest } from "./plans";
+import { sizes, smallest, storagePerGb } from "./plans";
 import { threads } from "./site";
 
 export interface Part {
@@ -17,13 +17,6 @@ export interface Part {
 }
 
 const largest = sizes[sizes.length - 1];
-
-/**
- * Storage that comes with each GB of memory: the owner's figure. A node
- * has 2 TB of NVMe, 1800 GB of it shared out over the 120 GB of memory it
- * rents out.
- */
-const storagePerGb = 15;
 
 export const parts: Part[] = [
   {

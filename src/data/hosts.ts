@@ -181,7 +181,13 @@ export const hosts: Host[] = [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
       { term: "Customise with", detail: "Mods, kept on the server" },
     ],
-    guides: [],
+    guides: [
+      guide(
+        "Installing Mods",
+        "Add mods that every player gets without installing anything",
+        "hytale/mods",
+      ),
+    ],
     startRam: 6,
     sizing:
       "Hytale's own minimum is 4 GB, so this leaves some room. With mods or a bigger group, think about 8 GB.",

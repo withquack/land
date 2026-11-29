@@ -17,6 +17,7 @@ import {
   priceOf,
   pricePerGb,
   smallest,
+  storageOf,
   tiers,
 } from "../data/plans";
 import { links, threadsLine, tones, type Tone } from "../data/site";
@@ -161,10 +162,16 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                             : "bg-layer-02 text-primary",
                         ]}
                       >
-                        <span class="font-semibold">
-                          <span class="sr-only">Order </span>
-                          {ram} GB
-                          <span class="sr-only">, </span>
+                        <span>
+                          <span class="block font-semibold">
+                            <span class="sr-only">Order </span>
+                            {ram} GB
+                            <span class="sr-only">, </span>
+                          </span>
+                          <span class="block type-label-02 opacity-70">
+                            {storageOf(ram)} GB storage
+                            <span class="sr-only">, </span>
+                          </span>
                         </span>
                         <span class="flex items-center gap-4">
                           <span>

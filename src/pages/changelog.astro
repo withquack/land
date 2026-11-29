@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/layout.astro";
+import CtaBand from "../components/cta-band.astro";
+import Lead from "../components/lead.astro";
+import { changes, written } from "../data/changelog";
+---
+
+<Layout
+  title="Changelog"
+  description="What has changed at QuackHost: new things to host, new pages and new figures, newest first."
+>
+  <Lead
+    title="Changelog"
+    lead="What has changed at QuackHost, newest first."
+  />
+
+  <section>
+    <div class="shell pb-12 pt-8 lg:pb-20">
+      <table class="w-full border-collapse border-b border-subtle text-left">
+        <thead class="sr-only md:not-sr-only">
+          <tr class="bg-layer-02">
+            <th scope="col" class="px-6 py-4 type-heading-01 md:w-[22%]">
+              When
+            </th>
+            <th scope="col" class="px-6 py-4 type-heading-01">What</th>
+          </tr>
+        </thead>
+        <tbody>
+          {changes.map((change) => (
+            <tr class="block border-t border-subtle bg-layer px-4 py-5 md:table-row md:p-0">
+              <td class="block text-secondary md:table-cell md:px-6 md:py-6 md:align-top">
+                <time datetime={change.date}>{written(change.date)}</time>
+              </td>
+              <td class="mt-1 block md:mt-0 md:table-cell md:px-6 md:py-6 md:align-top">
+                <span class="block type-heading-02">
+                  {change.href ? (
+                    <a href={change.href} class="link">
+                      {change.title}
+                    </a>
+                  ) : (
+                    change.title
+                  )}
+                </span>
+                <span class="mt-1 block max-w-[44rem] text-pretty text-secondary">
+                  {change.text}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
