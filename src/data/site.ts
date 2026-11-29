@@ -37,6 +37,8 @@ export const links = {
   /** QuackVault, the guides and tutorials site. */
   guides: "https://vault.quack.host",
   discord: "https://discord.gg/asMbYVQkWA",
+  /** Where the code of these sites is kept, in the open. */
+  github: "https://github.com/withquack",
   /** Live graphs of every node's load. */
   grafana: "https://grafana.quack.host",
   /** HetrixTools status page shown on /service-status. */
@@ -73,8 +75,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Guides & Tutorials", href: links.guides },
       { label: "Service Status", href: "/service-status/" },
       { label: "Grafana", href: links.grafana },
-      { label: "Changelog", href: "/changelog/" },
       { label: "Discord flock", href: links.discord },
+      { label: "GitHub", href: links.github },
     ],
   },
   {
