@@ -16,8 +16,10 @@ export const site = {
 } as const;
 
 /**
- * The processor's share that comes with every server, the smallest size
- * included: the owner's figure. Memory is the only thing a size changes.
+ * How many processor threads a server can use at once, the smallest size
+ * included: the owner's figure. They are not set aside for one server, so the site
+ * says a server "can use" them, never that they are its own; the owner
+ * does not want the sharing spelled out. Memory is the only thing a size changes.
  * The rest of the specification is in hardware.ts.
  */
 export const threads = 4;
@@ -39,8 +41,6 @@ export const links = {
   discord: "https://discord.gg/asMbYVQkWA",
   /** Where the code of these sites is kept, in the open. */
   github: "https://github.com/withquack",
-  /** Live graphs of every node's load. */
-  grafana: "https://grafana.quack.host",
   /** HetrixTools status page shown on /service-status. */
   statusEmbed: "https://wl.hetrixtools.com/r/e8b1f3172d6e054d8bf49a3e03ed5358/",
 } as const;
@@ -74,7 +74,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "Guides & Tutorials", href: links.guides },
       { label: "Service Status", href: "/service-status/" },
-      { label: "Grafana", href: links.grafana },
       { label: "Discord flock", href: links.discord },
       { label: "GitHub", href: links.github },
     ],

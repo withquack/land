@@ -22,30 +22,32 @@ export const parts: Part[] = [
   {
     part: "Processor",
     figure: `${threads} threads`,
-    yours: `The same on every size, from ${smallest} GB up.`,
-    // The cores, threads and speed are AMD's own figures for that processor.
+    yours: `Every server runs on four processor threads, whichever size you pick.`,
+    // The model's speed is AMD's own figure for that processor.
     machine:
-      "AMD Ryzen 9000 series, usually the Ryzen 9 9950X: 16 cores and 32 threads at up to 5.7 GHz. Most game servers lean on one thread at a time, so the speed of each is what counts.",
+      "The processors are AMD Ryzen 9000 series, usually the Ryzen 9 9950X, at up to 5.7 GHz. A game server does most of its work on one thread, so that speed is what you feel.",
   },
   {
     part: "Memory",
     figure: `${smallest} to ${largest} GB`,
-    yours: "The size you order, and the only thing a size changes.",
+    yours:
+      "This is what you pick when you order. More memory means room for more players, mods and plugins.",
     machine:
-      "DDR5 ECC. Error-correcting memory catches and repairs a flipped bit before it can reach your world.",
+      "It is DDR5 ECC memory, which catches and repairs errors before they can reach your world.",
   },
   {
     part: "Storage",
     figure: `${smallest * storagePerGb} to ${largest * storagePerGb} GB`,
-    yours: `${storagePerGb} GB for every GB of memory: ${smallest * storagePerGb} GB on a ${smallest} GB server, ${largest * storagePerGb} GB on a ${largest} GB one.`,
+    yours: `You get ${storagePerGb} GB of storage for every GB of memory, so a ${smallest} GB server has ${smallest * storagePerGb} GB.`,
     machine:
-      "NVMe solid-state drives, so worlds load, save and back up quickly. A MySQL database you create is kept on the same machine as your server.",
+      "It is on NVMe solid-state drives, so worlds load, save and back up quickly. Databases you create are stored here too.",
   },
   {
     part: "Network",
     figure: "Dedicated IP",
-    yours: "An address shared with no one, on a 1 Gbps uplink.",
+    yours:
+      "Every server has an address of its own, so players join without a port number on the end.",
     machine:
-      "Terabit-scale DDoS protection filters an attack out before it reaches your server.",
+      "The connection is 1 Gbps, behind terabit-scale DDoS protection that filters an attack out before it reaches your server.",
   },
 ];

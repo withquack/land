@@ -45,11 +45,11 @@ const next = [
 
 <Layout
   title="Service Status"
-  description="Whether QuackHost is up, how it has been, and how hard its machines are working right now."
+  description="Whether QuackHost is up, and how it has been, measured from outside our network."
 >
   <Lead
     title="Service Status"
-    lead="Whether we are up, how we have been, and what the machines are doing right now."
+    lead="Whether we are up, and how we have been."
   />
 
   <section>
@@ -91,19 +91,14 @@ const next = [
       </div>
 
       <div id="resources" class="col-span-full lg:col-span-6">
-        <Box title="Live resources" tone="teal" art="clarity" as="h2">
+        <Box title="The machines" tone="teal" art="clarity" as="h2">
           <p>
-            Grafana shows the load on every node, including the one your server
-            runs on: processor, memory, disk and network, as they are right now.
-            What is inside the machines is on the{" "}
-            <a href="/hardware/" class="underline underline-offset-4">
-              Hardware
-            </a>{" "}
-            page.
+            What is inside them, and how much of it a server can use, is on the
+            Hardware page.
           </p>
           <p class="mt-6">
-            <CtaLink href={links.grafana} onColor>
-              Open Grafana
+            <CtaLink href="/hardware/" onColor>
+              See the hardware
             </CtaLink>
           </p>
         </Box>

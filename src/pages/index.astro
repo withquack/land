@@ -14,7 +14,6 @@ import { hosts } from "../data/hosts";
 import { formatPrice, pricePerGb } from "../data/plans";
 import {
   hardwareLine,
-  links,
   site,
   threadsLine,
   tones,
@@ -104,11 +103,10 @@ import {
   >
     <div class="grid gap-4 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
       <Box title="Powerful" tone="purple" art="hardware">
-        {hardwareLine} in {site.location}. Every server gets{" "}
+        {hardwareLine} in {site.location}. Every server can use{" "}
         <a href="/hardware/" class="underline underline-offset-4">
           {threadsLine}
-        </a>, whatever its size, so it runs smoothly even with tons of mods and
-        plugins.
+        </a>, whatever its size.
       </Box>
 
       <Box title="Reliable" tone="blue" art="protection">
@@ -130,11 +128,8 @@ import {
         <a href="/pricing/" class="underline underline-offset-4">
           {formatPrice(pricePerGb)} per GB a month
         </a>{" "}
-        with no hidden fees and no surprise charges.{" "}
-        <a href={links.grafana} class="underline underline-offset-4">
-          Live graphs
-        </a>{" "}
-        show the load on the node your server runs on.
+        with no hidden fees and no surprise charges. Every size and what it
+        costs is on one page.
       </Box>
 
       <Box title="Secured by off-site backups" tone="magenta" art="backups">

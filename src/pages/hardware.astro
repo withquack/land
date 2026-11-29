@@ -5,14 +5,13 @@ import CtaBand from "../components/cta-band.astro";
 import CtaLink from "../components/cta-link.astro";
 import Lead from "../components/lead.astro";
 import { parts } from "../data/hardware";
-import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
+import { hardwareLine, site, threadsLine, tones } from "../data/site";
 
 /*
  * The specification, for the reader who wants to know what they are
  * ordering before they order it. One box for each part, and each part is
  * said once: what a server gets of it as a large figure, and what is in
- * the machine behind that. What Grafana graphs is said once too, in the
- * box that leads there.
+ * the machine behind that.
  *
  * Every figure comes from src/data/hardware.ts. Nothing is typed in here
  * that the owner has not given.
@@ -24,11 +23,11 @@ import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
 
 <Layout
   title="Hardware"
-  description={`What a QuackHost server runs on: ${threadsLine} on every size, ${hardwareLine}, in ${site.location}.`}
+  description={`What a QuackHost server runs on: up to ${threadsLine} on every size, ${hardwareLine}, in ${site.location}.`}
 >
   <Lead
     title="Hardware"
-    lead="What your server runs on, and how much of it is yours."
+    lead="What every server comes with, and the machines behind it."
   />
 
   <section>
@@ -67,12 +66,11 @@ import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
           In {site.location}
         </h2>
         <p class="mt-2 text-pretty text-white/90">
-          Every machine is in Helsinki, our first location. Grafana graphs each
-          one as it runs: processor load, memory in use, disk and network
-          traffic, for the node your server is on.
+          Every machine is in Helsinki, our first location. Whether they are
+          up, and how they have been, is on the status page.
         </p>
         <p class="mt-6">
-          <CtaLink href={links.grafana} onColor>Open Grafana</CtaLink>
+          <CtaLink href="/service-status/" onColor>See service status</CtaLink>
         </p>
       </div>
     </div>

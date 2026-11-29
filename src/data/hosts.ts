@@ -66,7 +66,6 @@ export const hosts: Host[] = [
     points: [
       "Upload mods, plugins and resource packs with drag and drop",
       "Tweak configs in the browser with the built-in text editor",
-      "Dedicated resources that hold up under tons of mods and plugins",
     ],
     facts: [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
