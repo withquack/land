@@ -19,10 +19,11 @@ export interface Part {
 const largest = sizes[sizes.length - 1];
 
 /**
- * The NVMe storage in each node. The owner shares most of it out among a
- * node's servers by their memory size; no figure per size is settled yet.
+ * Storage that comes with each GB of memory: the owner's figure. A node
+ * has 2 TB of NVMe, 1800 GB of it shared out over the 120 GB of memory it
+ * rents out.
  */
-const nodeStorage = "2 TB";
+const storagePerGb = 15;
 
 export const parts: Part[] = [
   {
@@ -42,10 +43,10 @@ export const parts: Part[] = [
   },
   {
     part: "Storage",
-    figure: `A share of ${nodeStorage}`,
-    yours: `Each node has ${nodeStorage}, and most of it is shared out among its servers by memory size: a bigger server gets a bigger share.`,
+    figure: `${smallest * storagePerGb} to ${largest * storagePerGb} GB`,
+    yours: `${storagePerGb} GB for every GB of memory: ${smallest * storagePerGb} GB on a ${smallest} GB server, ${largest * storagePerGb} GB on a ${largest} GB one.`,
     machine:
-      "NVMe solid-state drives, so worlds load, save and back up quickly.",
+      "NVMe solid-state drives, so worlds load, save and back up quickly. A MySQL database you create is kept on the same machine as your server.",
   },
   {
     part: "Network",
