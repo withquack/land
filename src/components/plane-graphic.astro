@@ -15,9 +15,11 @@ import type { Tone } from "../data/site";
 interface Props {
   kind: PlaneFeature["id"];
   tone: Tone;
+  /** The console of a server that has crashed, not one that is running. */
+  crashed?: boolean;
 }
 
-const { kind, tone } = Astro.props;
+const { kind, tone, crashed } = Astro.props;
 ---
 
-<PlaneApp screen={kind} tone={tone} crop />
+<PlaneApp screen={kind} tone={tone} crashed={crashed} crop />

@@ -6,6 +6,7 @@ import {
   chosenBackup,
   chosenPerson,
   command,
+  crash,
   files,
   folder,
   gauges,
@@ -51,6 +52,11 @@ interface Props {
   as?: "laptop" | "tablet" | "phone";
   /** The colour behind the picture. */
   tone?: Tone;
+  /**
+   * Show the server stopped after a failed start: the log ends in the
+   * error, the state says so, and Start is the button to press.
+   */
+  crashed?: boolean;
   class?: string;
 }
 
@@ -59,6 +65,7 @@ const {
   crop = false,
   as: device,
   tone = "cyan",
+  crashed = false,
   class: className,
 } = Astro.props;
 
@@ -89,6 +96,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     "plane",
     "still",
     `k-${screen}`,
+    crashed && "crashed",
     crop && "crop",
     device && `as-${device}`,
     className,
@@ -137,11 +145,11 @@ const rest = (index: number, room: number) => index >= room && "rest";
                 <div class="who">
                   <div class="name">
                     <span>{server.name}</span>
-                    <span class="state">Running</span>
+                    <span class="state">{crashed ? "Crashed" : "Running"}</span>
                   </div>
                   <div class="meta">
                     <span class="mono">{server.address}</span>
-                    <span>Uptime {server.uptime}</span>
+                    <span>{crashed ? "Stopped 02:08" : `Uptime ${server.uptime}`}</span>
                   </div>
                 </div>
                 <div class="power">
@@ -214,13 +222,20 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
                     <div class="console">
                       <div class="log mono">
-                        {startup.map((line, index) => (
-                          <p class:list={[index < 3 && "rest"]}>{line}</p>
+                        {(crashed ? crash : startup).map((line, index) => (
+                          <p
+                            class:list={[
+                              index < 3 && "rest",
+                              line.includes("ERROR]") && "error",
+                            ]}
+                          >
+                            {line}
+                          </p>
                         ))}
                       </div>
                       <div class="prompt mono">
                         <span>»</span>
-                        <span>{command}</span>
+                        <span>{crashed ? "" : command}</span>
                         <span class="caret" />
                       </div>
                     </div>
@@ -1003,6 +1018,31 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
   .log p:last-child {
     color: #42be65;
+  }
+
+  /* A server that crashed: the errors in red, the last line plain, the
+     state red, and Start lit because it is the button to press. */
+  .log p.error {
+    color: #ff8389;
+  }
+
+  .crashed .log p:last-child {
+    color: inherit;
+  }
+
+  .crashed .state::before {
+    background: #fa4d56;
+  }
+
+  .crashed .power .off {
+    background: #0f62fe;
+    color: #ffffff;
+  }
+
+  .crashed .power .restart,
+  .crashed .power .stop {
+    background: #393939;
+    color: #c6c6c6;
   }
 
   .prompt {
@@ -1968,6 +2008,13 @@ const rest = (index: number, room: number) => index >= room && "rest";
     .crop.k-console .power {
       right: 0;
       top: 0;
+    }
+
+    /* Lifted out of the header there is nothing to share its width with,
+       so each button is given room for its own word. */
+    .crop.k-console .power span {
+      flex: none;
+      width: calc(58 * var(--u));
     }
 
     .crop .who {

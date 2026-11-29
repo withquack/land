@@ -50,7 +50,7 @@ export const parts: Part[] = [
   {
     part: "Network",
     figure: "Dedicated IP",
-    yours: "An address shared with no one.",
+    yours: "An address shared with no one, on a 1 Gbps uplink.",
     machine:
       "Terabit-scale DDoS protection filters an attack out before it reaches your server.",
   },

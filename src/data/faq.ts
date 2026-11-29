@@ -35,7 +35,7 @@ export const faqs: Faq[] = [
     id: "refund",
     question: "Can I get my money back?",
     answer:
-      "Yes. If you are not happy with your first order, tell us within 72 hours of placing it and we refund it in full. If you buy as a consumer in the EU, the EEA or the UK, you also keep your legal right to withdraw within 14 days. The Terms of Service have the details.",
+      "Yes. If you are not happy with your first order, tell us within 72 hours of placing it and we refund it in full. If you buy as a consumer in the EU, the EEA or the UK, you also keep your legal right to withdraw within 14 days. To ask for either, write to legal@quack.host.",
   },
   {
     id: "help",

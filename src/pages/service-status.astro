@@ -24,7 +24,7 @@ const screenOf = (id: PlaneFeature["id"]) => {
 const next = [
   {
     where: "Its console",
-    text: "The last lines of the log say why the server stopped. Start and Restart are on the same screen.",
+    text: "The last lines of the log say why the server stopped, as in this one, where a plugin needs a newer Java. Start is on the same screen.",
     show: "What the console looks like",
     screen: screenOf("console"),
   },
@@ -166,6 +166,7 @@ const next = [
                     <PlaneGraphic
                       kind={item.screen.kind}
                       tone={item.screen.tone}
+                      crashed={item.screen.kind === "console"}
                     />
                   </div>
                 </details>

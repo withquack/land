@@ -33,6 +33,23 @@ export const startup = [
   '[01:24:21 INFO]: Done (47.809s)! For help, type "help"',
 ];
 
+/**
+ * The log of a server that did not come up: a plugin failed to load and
+ * the server stopped. For the status page, where the reader's own server
+ * is down and this is what they are about to look for.
+ */
+export const crash = [
+  "[02:07:41 INFO]: Loading Paper 1.21.1 for Minecraft 1.21.1",
+  "[02:07:58 INFO]: Loaded 1290 recipes",
+  "[02:07:58 INFO]: Loaded 1399 advancements",
+  "[02:07:59 INFO]: Starting minecraft server version 1.21.1",
+  "[02:08:03 INFO]: [GeeseHomes] Loading GeeseHomes v2.4.0",
+  "[02:08:03 ERROR]: Could not load 'plugins/GeeseHomes-2.4.0.jar'",
+  "[02:08:03 ERROR]: UnsupportedClassVersionError: needs Java 25",
+  "[02:08:04 ERROR]: Encountered an unexpected exception",
+  "[02:08:04 INFO]: Stopping server",
+];
+
 /** What the owner is typing into the console. */
 export const command = "say Backup in five minutes";
 
