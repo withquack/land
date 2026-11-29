@@ -168,7 +168,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                             {ram} GB
                             <span class="sr-only">, </span>
                           </span>
-                          <span class="block type-label-02 opacity-70">
+                          <span class="mt-1 block type-label-02 opacity-70">
                             {storageOf(ram)} GB storage
                             <span class="sr-only">, </span>
                           </span>
@@ -378,8 +378,9 @@ const billing: { title: string; text: string; tone: Tone }[] = [
    * own border, so the buttons touch: there is no line between two sizes
    * where the pointer is on neither of them.
    */
+  /* Tall enough for two lines, the size and its storage, with air around them. */
   .sizes > li {
-    height: 3.5rem;
+    height: 4.5rem;
   }
 
   .sizes > li + li > a {
