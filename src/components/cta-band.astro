@@ -1,0 +1,101 @@
+---
+import Art from "./art.astro";
+import Button from "./button.astro";
+import type { SceneName } from "../art/scenes";
+
+/**
+ * The closing call to action, last thing before the footer: one panel in
+ * the brand orange holding the words, the button and a picture. Pass an
+ * "actions" slot to replace the default button, and `art` to change the
+ * picture or `null` to leave it out.
+ */
+interface Props {
+  title?: string;
+  lead?: string;
+  art?: SceneName | null;
+}
+
+const {
+  title = "Launch in two minutes.",
+  lead = "Pick a size, check out, and start building. No contracts, and you can change size whenever your community does.",
+  art = "launch",
+} = Astro.props;
+---
+
+<section>
+  <div class="shell py-12 lg:py-20">
+    <div class="panel grid-16 bg-brand p-6 text-black md:p-10 xl:p-16">
+      <div
+        class:list={[
+          "col-span-full flex flex-col",
+          art ? "lg:col-span-10" : "lg:col-span-12",
+        ]}
+      >
+        <h2 class="text-balance type-display-03">{title}</h2>
+        <p class="mt-6 max-w-[36rem] text-pretty type-heading-03">{lead}</p>
+        <div class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-auto lg:pt-12">
+          <slot name="actions">
+            <Button href="/pricing/" class="md:w-64">
+              Launch your server
+            </Button>
+          </slot>
+        </div>
+      </div>
+
+      {art && (
+        <div class="col-span-full mt-10 flex items-end justify-center lg:col-span-6 lg:mt-0 lg:justify-end">
+          <Art
+            name={art}
+            class="h-auto w-full max-w-[16rem] lg:max-w-[22rem]"
+          />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * On the orange panel an orange button would vanish and a white outline
+   * would be faint, so both kinds of button turn dark here, and so does
+   * the focus ring.
+   */
+  .panel :global([data-button="primary"]) {
+    background-color: #161616;
+    color: #ffffff;
+  }
+
+  .panel :global([data-button="primary"]:hover) {
+    background-color: #393939;
+  }
+
+  .panel :global([data-button="primary"]:active) {
+    background-color: #525252;
+  }
+
+  .panel :global([data-button="tertiary"]) {
+    border-color: #161616;
+    color: #161616;
+  }
+
+  .panel :global([data-button="tertiary"]:hover),
+  .panel :global([data-button="tertiary"]:active) {
+    background-color: #161616;
+    color: #ffffff;
+  }
+
+  .panel :global(:focus-visible) {
+    outline-color: #161616;
+    box-shadow: inset 0 0 0 3px #ffffff;
+  }
+
+  /*
+   * Selected text is marked in the brand orange everywhere else, which on
+   * this panel is the panel's own colour: the text could be selected but
+   * nothing showed. Here the mark is dark instead.
+   */
+  .panel :global(::selection) {
+    background-color: #161616;
+    color: #ffffff;
+  }
+</style>

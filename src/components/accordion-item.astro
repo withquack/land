@@ -1,0 +1,47 @@
+---
+import Icon from "./icon.astro";
+
+/** One row of an <Accordion>: a question that opens to show its answer. */
+interface Props {
+  title: string;
+  id?: string;
+  open?: boolean;
+}
+
+const { title, id, open = false } = Astro.props;
+---
+
+<details id={id} open={open} class="group border-t border-subtle">
+  <summary class="flex list-none items-start justify-between gap-6 px-4 py-4 transition-colors duration-70 ease-productive hover:bg-layer-hover focus-inset [&::-webkit-details-marker]:hidden">
+    <span class="type-body-02 md:type-heading-03">{title}</span>
+    <Icon
+      name="chevron--down"
+      size={20}
+      class="mt-1 transition-transform duration-110 ease-productive group-open:rotate-180"
+    />
+  </summary>
+  <div class="max-w-[48rem] text-pretty px-4 pb-8 pt-2 type-body-02 text-secondary">
+    <slot />
+  </div>
+</details>
+
+<style>
+  /* Where the browser supports it, ease the answer open and closed. */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 150ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        content-visibility 150ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

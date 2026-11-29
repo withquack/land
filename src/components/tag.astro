@@ -1,0 +1,28 @@
+---
+/** A small pill label, as in Carbon's tag component. */
+interface Props {
+  color?: "gray" | "brand" | "green" | "blue" | "purple" | "teal";
+  class?: string;
+}
+
+const { color = "gray", class: className } = Astro.props;
+
+const colors = {
+  gray: "bg-gray-70 text-gray-10",
+  brand: "bg-brand text-inverse",
+  green: "bg-green-70 text-green-20",
+  blue: "bg-blue-70 text-blue-20",
+  purple: "bg-purple-70 text-purple-20",
+  teal: "bg-teal-70 text-teal-20",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex h-6 items-center rounded-full px-2 type-label-01",
+    colors[color],
+    className,
+  ]}
+>
+  <slot />
+</span>

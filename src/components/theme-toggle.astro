@@ -1,0 +1,78 @@
+---
+/**
+ * The light and dark switch, the same one as on QuackVault: a row whose
+ * picture and word show the theme the page is in, a moon or a sun drawn
+ * from blocks, and a click changes to the other.
+ *
+ * It is for pages made for reading, which is where it is placed (see
+ * layouts/legal.astro). The choice is kept in the browser and put back
+ * before the page is drawn, by the small script that layout adds to the
+ * head. What "light" looks like is in styles/global.css.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch between dark and light theme"
+  class:list={[
+    "flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-secondary",
+    "transition-colors duration-70 ease-productive hover:bg-layer hover:text-primary focus-inset",
+    className,
+  ]}
+>
+  <svg
+    viewBox="0 0 16 16"
+    width="32"
+    height="32"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <g class="night">
+      <rect width="16" height="16" fill="#001d6c"></rect>
+      <path
+        fill="#fddc69"
+        d="M6 3h3v1H6zM5 4h3v1H5zM4 5h3v3H4zM4 8h4v1H4zM4 9h5v1H4zM11 9h1v1h-1zM5 10h7v1H5zM6 11h5v1H6z"
+      ></path>
+      <path fill="#ffffff" d="M11 4h1v1h-1zM13 7h1v1h-1z"></path>
+    </g>
+    <g class="day">
+      <rect width="16" height="16" fill="#82cfff"></rect>
+      <path
+        fill="#ff9c20"
+        d="M6 6h4v4H6zM7 3h2v2H7zM7 11h2v2H7zM3 7h2v2H3zM11 7h2v2h-2zM4 4h1v1H4zM11 4h1v1h-1zM4 11h1v1H4zM11 11h1v1h-1z"
+      ></path>
+    </g>
+  </svg>
+  <span class="night">Dark</span>
+  <span class="day">Light</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Without storage the choice lasts until the page is left.
+      }
+    }),
+  );
+</script>
+
+<style>
+  :global(html[data-theme="light"]) .night,
+  :global(html:not([data-theme="light"])) .day {
+    display: none;
+  }
+</style>

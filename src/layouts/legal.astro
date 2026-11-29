@@ -1,0 +1,222 @@
+---
+import type { MarkdownLayoutProps } from "astro";
+import Layout from "./layout.astro";
+import Lead from "../components/lead.astro";
+import ThemeToggle from "../components/theme-toggle.astro";
+
+/**
+ * Layout for the legal documents in src/pages (written in Markdown). It
+ * builds the "On this page" list from the document's second-level
+ * headings, and marks in it the section being read: the mark follows the
+ * reader down and up the page.
+ *
+ * These are pages for reading, so they have the light and dark switch
+ * from QuackVault at the foot of that list. Dark is the default, as on
+ * the rest of the site.
+ */
+type Props = MarkdownLayoutProps<{
+  title: string;
+  description: string;
+  /** Date the document last changed, as YYYY-MM-DD. */
+  updated: string;
+}>;
+
+const { frontmatter, headings } = Astro.props;
+
+const sections = headings.filter((heading) => heading.depth === 2);
+const updated = new Date(frontmatter.updated).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+  {/* Put the chosen theme back before anything is drawn. */}
+  <script is:inline slot="head">
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {}
+  </script>
+
+  <Lead title={frontmatter.title} lead={`Last updated ${updated}.`} />
+
+  <div class="shell grid-16 py-12 lg:py-16">
+    <nav
+      id="sections"
+      aria-label="On this page"
+      class="col-span-full mb-12 lg:sticky lg:top-20 lg:col-span-4 lg:-ml-4 lg:mb-0 lg:self-start lg:pr-4"
+    >
+      <h2 class="px-4 type-heading-02 text-primary">On this page</h2>
+      <ol class="mt-2">
+        {sections.map((section) => (
+          <li>
+            <a
+              href={`#${section.slug}`}
+              class="block px-4 py-2 text-secondary transition-colors duration-70 ease-productive hover:bg-layer hover:text-primary focus-inset"
+            >
+              {section.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <ThemeToggle class="mt-6" />
+    </nav>
+
+    <article class="legal col-span-full lg:col-span-10 lg:col-start-6">
+      <slot />
+    </article>
+  </div>
+
+  {/*
+    Marks the section being read. A section is "being read" once its
+    heading has come up to a line a little under the navigation; the last
+    one to have done so is the one. Runs here, straight after the text, so
+    the mark is in place when the page is first drawn.
+  */}
+  <script is:inline>
+    (() => {
+      const links = [...document.querySelectorAll("#sections ol a")];
+      const headings = links.map((link) =>
+        document.getElementById(decodeURIComponent(link.hash.slice(1))),
+      );
+      if (!links.length || headings.some((heading) => !heading)) return;
+
+      let current = -1;
+      let waiting = false;
+      const mark = () => {
+        waiting = false;
+        const line = 112;
+        let reading = 0;
+        headings.forEach((heading, index) => {
+          if (heading.getBoundingClientRect().top <= line) reading = index;
+        });
+        // At the very end of the page the last section is the one, even
+        // if it is too short for its heading to reach the line.
+        const page = document.documentElement;
+        if (window.innerHeight + window.scrollY >= page.scrollHeight - 2) {
+          reading = links.length - 1;
+        }
+        if (reading === current) return;
+        if (current >= 0) links[current].removeAttribute("aria-current");
+        links[reading].setAttribute("aria-current", "true");
+        current = reading;
+      };
+      const soon = () => {
+        if (waiting) return;
+        waiting = true;
+        requestAnimationFrame(mark);
+      };
+      addEventListener("scroll", soon, { passive: true });
+      addEventListener("resize", soon);
+      mark();
+    })();
+  </script>
+</Layout>
+
+<style>
+  /*
+   * The section being read: the fill of a pointed-at row, kept, with the
+   * orange rail. Its weight does not change, so nothing in the list moves
+   * as the mark travels.
+   */
+  #sections a[aria-current] {
+    background-color: var(--background-color-layer);
+    box-shadow: inset 1px 0 0 var(--color-brand);
+    color: var(--text-color-primary);
+  }
+
+  /*
+   * A line holds about 75 characters at this width. The guides on
+   * QuackVault are set the same, and so are the headings, lists and
+   * tables below: change one and change the other (src/theme/theme.css
+   * there).
+   */
+  .legal {
+    max-width: 34rem;
+    color: var(--text-color-secondary);
+    text-wrap: pretty;
+  }
+
+  .legal :global(h2) {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color-subtle);
+    color: var(--text-color-primary);
+    font-size: 1.75rem;
+    line-height: 1.28572;
+  }
+
+  .legal :global(h3) {
+    margin-top: 2rem;
+    color: var(--text-color-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .legal :global(p),
+  .legal :global(ul),
+  .legal :global(ol),
+  .legal :global(table) {
+    margin-top: 1rem;
+  }
+
+  .legal :global(ul) {
+    padding-left: 1.25rem;
+    list-style: square;
+  }
+
+  .legal :global(ol) {
+    padding-left: 1.25rem;
+    list-style: decimal;
+  }
+
+  .legal :global(li + li) {
+    margin-top: 0.5rem;
+  }
+
+  .legal :global(li::marker) {
+    color: var(--text-color-helper);
+  }
+
+  .legal :global(strong) {
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  .legal :global(a) {
+    color: var(--text-color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .legal :global(a:hover) {
+    color: var(--text-color-link-hover);
+  }
+
+  .legal :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.42857;
+    text-align: left;
+  }
+
+  .legal :global(th) {
+    background-color: var(--background-color-layer);
+    color: var(--text-color-primary);
+    font-weight: 600;
+  }
+
+  .legal :global(th),
+  .legal :global(td) {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color-subtle);
+    vertical-align: top;
+  }
+</style>

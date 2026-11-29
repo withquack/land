@@ -1,9 +1,291 @@
 ---
 import Layout from "../layouts/layout.astro";
+import Art from "../components/art.astro";
+import Button from "../components/button.astro";
+import CheckList from "../components/check-list.astro";
+import CtaBand from "../components/cta-band.astro";
+import CtaLink from "../components/cta-link.astro";
+import Lead from "../components/lead.astro";
+import { hosts } from "../data/hosts";
+import { formatPrice, orderUrl, pricePerGb } from "../data/plans";
+import { links, tones } from "../data/site";
+
+/*
+ * The names are tabs: choosing one shows its details underneath, in its
+ * own colour, and puts its id in the address so the choice can be linked
+ * to.
+ *
+ * Which one is chosen is written on the <html> element, as data-host,
+ * before anything is drawn, and the styles below show the matching panel
+ * and mark the matching tab from that alone. So a visitor who arrives at
+ * /games/#valheim sees Valheim from the first frame: nothing is switched
+ * after the page has appeared.
+ *
+ * Without JavaScript there is no data-host, every panel is shown, and
+ * the names are ordinary links that jump to them.
+ */
+const ids = hosts.map((host) => host.id);
+
+// Runs in the <head>. On arrival the browser moves the chosen panel into
+// view by itself; that should be a jump, so smooth scrolling is held off
+// until the page has loaded.
+const choose = `(function () {
+  var ids = ${JSON.stringify(ids)};
+  var root = document.documentElement;
+  var id = location.hash.slice(1);
+  root.dataset.host = ids.indexOf(id) === -1 ? ids[0] : id;
+  root.style.scrollBehavior = "auto";
+  addEventListener("load", function () {
+    setTimeout(function () { root.style.scrollBehavior = ""; }, 300);
+  });
+})();`;
+
+// One panel at a time, and the chosen tab in its host's colour. The scroll
+// margin decides where a panel named in the address ends up: on a phone
+// under the three rows of tabs, and on anything wider wherever it already
+// is, because the whole picker fits on the screen.
+const chosen = `
+html[data-host] [data-panel] { display: none; margin-top: 0; scroll-margin-top: 11.25rem; }
+@media (min-width: 42rem) { html[data-host] [data-panel] { scroll-margin-top: 100vh; } }
+${hosts
+  .map(
+    (
+      host,
+    ) => `html[data-host="${host.id}"] [data-panel="${host.id}"] { display: grid; }
+html[data-host="${host.id}"] [data-tab="${host.id}"] { background-color: var(--color-${host.tone}-80); color: var(--text-color-primary); }`,
+  )
+  .join("\n")}
+`;
+
+// Runs straight after the tabs and panels: turns the links into tabs.
+const behave = `(function () {
+  var root = document.documentElement;
+  var list = document.getElementById("host-tabs");
+  var tabs = [].slice.call(list.querySelectorAll("[data-tab]"));
+  var ids = tabs.map(function (tab) { return tab.dataset.tab; });
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  list.setAttribute("role", "tablist");
+  tabs.forEach(function (tab) {
+    var panel = document.getElementById(tab.dataset.tab);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+  });
+
+  function mark(id) {
+    root.dataset.host = id;
+    tabs.forEach(function (tab) {
+      var on = tab.dataset.tab === id;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  function pick(id, focus) {
+    mark(id);
+    history.replaceState(null, "", "#" + id);
+    // If the panel starts low on the screen, as it can on a phone, bring
+    // it up under the tabs.
+    var panel = document.getElementById(id);
+    if (panel.getBoundingClientRect().top > innerHeight * 0.6) {
+      panel.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
+    }
+    if (focus) document.getElementById("tab-" + id).focus();
+  }
+
+  mark(root.dataset.host);
+
+  // Arriving with a host in the address: put its panel where it belongs
+  // now, before the first frame, not when the page has finished loading.
+  if (ids.indexOf(location.hash.slice(1)) !== -1) {
+    document.getElementById(root.dataset.host).scrollIntoView({ block: "start", behavior: "instant" });
+  }
+
+  list.addEventListener("click", function (event) {
+    var tab = event.target.closest("[data-tab]");
+    if (!tab) return;
+    event.preventDefault();
+    pick(tab.dataset.tab);
+  });
+
+  list.addEventListener("keydown", function (event) {
+    var at = ids.indexOf(root.dataset.host);
+    var to =
+      event.key === "ArrowRight" ? (at + 1) % ids.length
+      : event.key === "ArrowLeft" ? (at - 1 + ids.length) % ids.length
+      : event.key === "Home" ? 0
+      : event.key === "End" ? ids.length - 1
+      : -1;
+    if (to === -1) return;
+    event.preventDefault();
+    pick(ids[to], true);
+  });
+
+  addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (ids.indexOf(id) !== -1) mark(id);
+  });
+})();`;
 ---
 
-<Layout title="/ Games">
-  <div class="mb-32 mt-32">
-    <p class="text-2xl font-semibold xl:text-4xl">Games</p>
-  </div>
+<Layout
+  title="Games"
+  description="What QuackHost can host: Minecraft Java and Bedrock, Hytale, Terraria, Valheim and your own containers, all with the same backups and control plane."
+>
+  <script is:inline slot="head" set:html={choose} />
+  <style is:inline slot="head" set:html={chosen}></style>
+  <noscript slot="head">
+    <style is:inline>
+      html {
+        scroll-behavior: auto;
+      }
+    </style>
+  </noscript>
+
+  <Lead
+    title="Games"
+    lead="And a few things that are not games. Pick what you want to run."
+  />
+
+  <section>
+    <div class="shell pb-12 pt-8 lg:pb-20">
+      <nav
+        id="host-tabs"
+        aria-label="What to host"
+        class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
+      >
+        {hosts.map((host) => (
+          <a
+            href={`#${host.id}`}
+            id={`tab-${host.id}`}
+            data-tab={host.id}
+            class="flex min-h-16 items-center bg-layer px-4 py-3 type-heading-02 text-secondary transition-colors duration-70 ease-productive hover:bg-layer-hover hover:text-primary focus-inset lg:px-6"
+          >
+            {host.name}
+          </a>
+        ))}
+      </nav>
+
+      {hosts.map((host) => (
+        <section
+          id={host.id}
+          data-panel={host.id}
+          aria-labelledby={`${host.id}-title`}
+          class:list={[
+            "mt-4 grid-16 gap-y-8 p-6 first-of-type:mt-0 lg:p-10 xl:p-12",
+            tones[host.tone].box,
+          ]}
+        >
+          {/* The picture: above the words on a narrow screen, between the words and the order box on a wide one. */}
+          <div class="col-span-full flex justify-center lg:col-span-9 lg:justify-start xl:col-span-4 xl:col-start-7 xl:row-start-1 xl:items-start xl:justify-center">
+            <Art
+              name={host.art}
+              eager
+              class="h-auto w-full max-w-[12rem] xl:max-w-[16rem]"
+            />
+          </div>
+
+          <div class="col-span-full lg:col-span-9 lg:row-start-2 xl:col-span-6 xl:col-start-1 xl:row-start-1">
+            <h2 id={`${host.id}-title`} class="text-balance type-heading-05">
+              {host.name}
+            </h2>
+            <p class="mt-6 max-w-[40rem] text-pretty type-heading-03 text-white/90">
+              {host.intro}
+            </p>
+
+            <dl class="mt-8 grid max-w-[40rem] grid-cols-[8rem_1fr] gap-x-4 gap-y-3">
+              {host.facts.map((fact) => (
+                <>
+                  <dt class="text-white/70">{fact.term}</dt>
+                  <dd>{fact.detail}</dd>
+                </>
+              ))}
+            </dl>
+          </div>
+
+          {/* What QuackVault has written for this one. */}
+          <div class="col-span-full mt-4 lg:col-span-9 lg:row-start-3 lg:mt-8 xl:col-span-10 xl:row-start-2">
+            <h3 class="type-heading-03">Guides</h3>
+            {host.guides.length > 0 ? (
+              <ul class="mt-6 grid gap-x-8 md:grid-cols-2">
+                {host.guides.map((item) => (
+                  <li class="border-t border-white/20">
+                    <a
+                      href={item.href}
+                      class="group block h-full py-4 focus-inset"
+                    >
+                      <span>
+                        <span class="block font-semibold underline decoration-1 underline-offset-[0.2em] group-hover:decoration-2">
+                          {item.title}
+                        </span>
+                        <span class="mt-1 block text-pretty text-white/80">
+                          {item.text}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-6 max-w-[36rem] text-pretty text-white/80">
+                None written for this one yet.{" "}
+                <a
+                  href={links.discord}
+                  class="text-white underline decoration-1 underline-offset-[0.2em] hover:decoration-2"
+                >
+                  Ask the flock on Discord
+                </a>{" "}
+                and someone who runs one will help you set it up.
+              </p>
+            )}
+          </div>
+
+          {/* What QuackHost does for this one in particular. */}
+          <div class="col-span-full lg:col-span-7 lg:col-start-10 lg:row-start-3 lg:mt-8 xl:col-span-6 xl:col-start-11 xl:row-start-2">
+            <h3 class="type-heading-03">On QuackHost</h3>
+            <CheckList
+              items={host.points}
+              mark={tones[host.tone].mark}
+              class="mt-6"
+            />
+            <p class="mt-6">
+              <CtaLink href="/#quackplane" onColor>
+                See QuackPlane
+              </CtaLink>
+            </p>
+          </div>
+
+          {/* The order box. Last in reading order, and at the top right on a wide screen so the button is in view on arrival. */}
+          <div class="col-span-full mt-4 self-start bg-background p-6 lg:col-span-7 lg:col-start-10 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:p-8 xl:col-span-6 xl:col-start-11 xl:row-span-1">
+            <h3 class="type-heading-03">A good size to start</h3>
+            <dl class="mt-6 grid grid-cols-2 gap-x-8">
+              <div>
+                <dt class="text-secondary">Memory</dt>
+                <dd class="mt-1 type-heading-05">{host.startRam} GB</dd>
+              </div>
+              <div>
+                <dt class="text-secondary">Per month</dt>
+                <dd class="mt-1 type-heading-05">
+                  {formatPrice(host.startRam * pricePerGb)}
+                </dd>
+              </div>
+            </dl>
+            <p class="mt-6 text-pretty text-secondary">{host.sizing}</p>
+            <Button href={orderUrl} class="mt-8 w-full">
+              Order a {host.startRam} GB server
+            </Button>
+            <CtaLink href="/pricing/" class="mt-6">
+              Compare all sizes
+            </CtaLink>
+          </div>
+        </section>
+      ))}
+
+      <script is:inline set:html={behave} />
+    </div>
+  </section>
+
+  <CtaBand lead="A dedicated IP address, DDoS protection, off-site backups and QuackPlane come with every server, whatever you run on it." />
 </Layout>

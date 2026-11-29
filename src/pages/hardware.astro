@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/layout.astro";
+import Art from "../components/art.astro";
+import CtaBand from "../components/cta-band.astro";
+import CtaLink from "../components/cta-link.astro";
+import Lead from "../components/lead.astro";
+import { parts } from "../data/hardware";
+import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
+
+/*
+ * The specification, for the reader who wants to know what they are
+ * ordering before they order it. One box for each part, and each part is
+ * said once: what a server gets of it as a large figure, and what is in
+ * the machine behind that. What Grafana graphs is said once too, in the
+ * box that leads there.
+ *
+ * Every figure comes from src/data/hardware.ts. Nothing is typed in here
+ * that the owner has not given: there is no disk allowance per size and no
+ * port speed on this page because neither has been settled yet.
+ *
+ * Beside the boxes is the picture the home page uses for the hardware, on
+ * the same purple, with where the machines are.
+ */
+---
+
+<Layout
+  title="Hardware"
+  description={`What a QuackHost server runs on: ${threadsLine} on every size, ${hardwareLine}, in ${site.location}.`}
+>
+  <Lead
+    title="Hardware"
+    lead="What your server runs on, and how much of it is yours."
+  />
+
+  <section>
+    <div class="shell grid-16 gap-y-4 pb-12 pt-8 lg:pb-20">
+      <dl class="col-span-full grid gap-4 md:grid-cols-2 lg:col-span-11">
+        {parts.map((item) => (
+          <div class="flex flex-col bg-layer p-6 lg:p-8">
+            <dt class="type-heading-02 text-secondary">{item.part}</dt>
+            <dd class="mt-2 flex grow flex-col">
+              <span class="block text-balance type-heading-05">
+                {item.figure}
+              </span>
+              <span class="mt-4 block max-w-[26rem] text-pretty">
+                {item.yours}
+              </span>
+              <span class="mt-4 block max-w-[26rem] text-pretty text-secondary">
+                {item.machine}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div
+        class:list={[
+          "col-span-full flex flex-col p-6 lg:col-span-5 lg:p-8",
+          tones.purple.box,
+        ]}
+      >
+        <Art
+          name="hardware"
+          eager
+          class="mx-auto h-auto w-full max-w-[12rem] lg:max-w-[20rem]"
+        />
+        <h2 class="mt-6 type-heading-03 lg:mt-auto lg:pt-10">
+          In {site.location}
+        </h2>
+        <p class="mt-2 text-pretty text-white/90">
+          Every machine is in Helsinki, our first location. Grafana graphs each
+          one as it runs: processor load, memory in use, disk and network
+          traffic, for the node your server is on.
+        </p>
+        <p class="mt-6">
+          <CtaLink href={links.grafana} onColor>Open Grafana</CtaLink>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

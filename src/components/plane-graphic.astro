@@ -1,0 +1,23 @@
+---
+import PlaneApp from "./plane/plane-app.astro";
+import type { PlaneFeature } from "../data/plane";
+import type { Tone } from "../data/site";
+
+/**
+ * A picture of one QuackPlane feature: a close-up of that feature's own
+ * screen, in a 16:10 box filled with a colour. It is not drawn
+ * separately. It is the same drawing as the full application in
+ * plane/plane-app.astro, cut down, so the two always match.
+ *
+ * It scales like an image and is hidden from screen readers, since the
+ * text beside it says the same thing.
+ */
+interface Props {
+  kind: PlaneFeature["id"];
+  tone: Tone;
+}
+
+const { kind, tone } = Astro.props;
+---
+
+<PlaneApp screen={kind} tone={tone} crop />

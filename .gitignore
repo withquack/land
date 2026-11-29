@@ -23,5 +23,8 @@ pnpm-debug.log*
 # Visual Studio Code
 .vscode/
 
+# JetBrains IDEs
+.idea/
+
 # CodeSandbox
 .codesandbox/

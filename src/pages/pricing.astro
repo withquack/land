@@ -1,11 +1,435 @@
 ---
 import Layout from "../layouts/layout.astro";
+import Art from "../components/art.astro";
+import Button from "../components/button.astro";
+import CtaBand from "../components/cta-band.astro";
+import Icon from "../components/icon.astro";
+import Lead from "../components/lead.astro";
+import Section from "../components/section.astro";
+import Tag from "../components/tag.astro";
+import type { SceneName } from "../art/scenes";
+import { hosts } from "../data/hosts";
+import {
+  currency,
+  formatPrice,
+  included,
+  orderUrl,
+  priceOf,
+  pricePerGb,
+  smallest,
+  tiers,
+} from "../data/plans";
+import { links, threadsLine, tones, type Tone } from "../data/site";
+
+const rate = formatPrice(pricePerGb);
+
+/*
+ * The two places a customer signs in, in the order they meet them: first
+ * the client portal, to order, then QuackPlane, to run what they ordered.
+ * Each is a box in a colour of its own, so the two are told apart at a
+ * glance and the page is not one long run of gray under the sizes.
+ */
+const signIns: {
+  name: string;
+  href: string;
+  does: string;
+  text: string;
+  tone: Tone;
+}[] = [
+  {
+    name: "Client Portal",
+    href: links.clientPortal,
+    does: "Order and pay",
+    text: "Pick a size and pay for it here. Your invoices live here too, and you can update your payment method at any time.",
+    tone: "teal",
+  },
+  {
+    name: "QuackPlane",
+    href: links.quackPlane,
+    does: "Run your server",
+    text: "Your server is ready in under two minutes, and your login details are sent to you. From then on the console, files, backups and staff are all here.",
+    tone: "purple",
+  },
+];
+
+const address = (href: string) => new URL(href).host;
+
+// The currency's name in words, as in "US dollars".
+const currencyName = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency,
+  currencyDisplay: "name",
+  maximumFractionDigits: 0,
+})
+  .format(2)
+  .replace(/^2\s*/, "");
+
+// The picture for a tier: the goose on one block for each multiple of
+// the smallest size, so the stacks compare the way the tiers do.
+const stacks: SceneName[] = ["stack1", "stack2", "stack3", "stack4"];
+const stackFor = (ram: number) =>
+  stacks[Math.min(stacks.length, Math.max(1, Math.round(ram / smallest))) - 1];
+
+/*
+ * Choosing a size and ordering it are one step: each size in a tile is
+ * its own order button, stacked into a single column. The first button of
+ * the recommended tile is filled in the brand orange; the rest take that
+ * fill when pointed at or focused.
+ */
+const sizeButton =
+  "group flex h-full items-center justify-between gap-4 px-5 text-base transition-colors duration-70 ease-productive hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black focus-visible:-outline-offset-2 focus-visible:shadow-[inset_0_0_0_3px_#161616]";
+
+// How billing works. Each says what an answer in src/data/faq.ts says.
+const billing: { title: string; text: string; tone: Tone }[] = [
+  {
+    title: "Monthly, no contract",
+    text: "Pay month by month, with no long-term contract and no penalty for leaving.",
+    tone: "teal",
+  },
+  {
+    title: "Change size any time",
+    text: "Changes take effect immediately and billing is prorated, so you only pay for what you use.",
+    tone: "blue",
+  },
+  {
+    title: "Pay your way",
+    text: "All major credit cards, PayPal, and various digital payment methods.",
+    tone: "purple",
+  },
+  {
+    title: "72 hours to change your mind",
+    text: "Not happy with your first order? Tell us within 72 hours of placing it and we refund it in full.",
+    tone: "magenta",
+  },
+];
 ---
 
-<Layout title="/ Pricing">
-  <div class="mb-32 mt-32">
-    <p class="text-2xl font-semibold xl:text-4xl">Pricing</p>
-  </div>
+<Layout
+  title="Pricing"
+  description={`${rate} per GB of memory, per month, from ${smallest} GB. Every size comes with ${threadsLine}, a dedicated IP address, DDoS protection and off-site backups. No contracts.`}
+>
+  <Lead
+    title="Pricing"
+    lead={`${rate} per GB of memory a month, in ${currencyName}. Every size has the same ${threadsLine}, so memory is all you choose.`}
+  />
 
-  <div class="h-96 rounded-md bg-gray-200"></div>
+  <section id="sizes" aria-labelledby="sizes-title">
+    <div class="shell pb-12 pt-8 lg:pb-20">
+      <h2 id="sizes-title" class="sr-only">
+        Sizes
+      </h2>
+
+      <ul class="grid gap-4 lg:grid-cols-3">
+        {tiers.map((tier, index) => (
+          <li class="flex">
+            <div class="tier relative flex w-full flex-col bg-layer p-6 md:flex-row md:gap-10 lg:flex-col lg:gap-0 lg:p-8">
+              {tier.recommended && (
+                <Tag
+                  color="brand"
+                  class="absolute left-6 top-6 lg:left-8 lg:top-8"
+                >
+                  Start here
+                </Tag>
+              )}
+
+              {/* The goose, given room: the tiles stand as tall as their pictures. */}
+              <div class="flex h-64 shrink-0 items-end justify-center md:h-auto md:w-2/5 lg:h-80 lg:w-auto xl:h-96">
+                <Art
+                  name={stackFor(tier.sizes[0])}
+                  eager
+                  class="h-auto w-28 md:w-36 lg:w-36 xl:w-40"
+                />
+              </div>
+
+              <div class="mt-10 flex min-w-0 flex-1 flex-col md:mt-0 lg:mt-10">
+                <h3 id={`tier-${index}`} class="text-pretty type-heading-03">
+                  {tier.bestFor}
+                </h3>
+
+                <ul
+                  aria-labelledby={`tier-${index}`}
+                  class="sizes mt-auto pt-8"
+                >
+                  {tier.sizes.map((ram, n) => (
+                    <li>
+                      <a
+                        href={orderUrl}
+                        class:list={[
+                          sizeButton,
+                          tier.recommended && n === 0
+                            ? "suggested bg-brand text-black"
+                            : "bg-layer-02 text-primary",
+                        ]}
+                      >
+                        <span class="font-semibold">
+                          <span class="sr-only">Order </span>
+                          {ram} GB
+                          <span class="sr-only">, </span>
+                        </span>
+                        <span class="flex items-center gap-4">
+                          <span>
+                            {formatPrice(priceOf(ram))}{" "}
+                            <span class="type-label-02 opacity-70">
+                              a month
+                            </span>
+                          </span>
+                          <Icon
+                            name="arrow"
+                            size={20}
+                            class="transition-transform duration-110 ease-productive group-hover:translate-x-1"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- From order to online: where each of the two steps happens -->
+  <Section
+    id="accounts"
+    title="Two places to sign in"
+  >
+    <ol class="grid gap-4 md:grid-cols-2">
+      {signIns.map((signIn, index) => (
+        <li
+          class:list={["flex flex-col p-6 lg:p-10", tones[signIn.tone].box]}
+        >
+          <p class="type-heading-02 text-white/80">
+            {index + 1}. {signIn.does}
+          </p>
+          <h3 class="mt-2 type-heading-05">{signIn.name}</h3>
+          <p class="address mt-6 inline-flex items-center gap-2 self-start bg-background px-4 py-2 type-code-02 text-secondary">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M12 7h-1V4.5a3 3 0 0 0-6 0V7H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1ZM6 4.5a2 2 0 0 1 4 0V7H6Z" />
+            </svg>
+            {address(signIn.href)}
+          </p>
+          <p class="mb-10 mt-6 max-w-[32rem] text-pretty type-heading-03 text-white/90">
+            {signIn.text}
+          </p>
+          <Button
+            href={signIn.href}
+            variant="tertiary"
+            class="mt-auto self-start max-md:w-full md:w-80"
+          >
+            Log in to {signIn.name}
+          </Button>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section
+    id="choose"
+    title="Not sure which size?"
+    lead="A size to begin with for each thing we host, and when to think about more."
+  >
+    {/*
+      One row for each thing to host, with its own picture so it is known
+      at a glance. Nothing here is pressed: the row is the answer, and the
+      sizes to order are the boxes at the top of the page.
+    */}
+    <table class="w-full border-collapse border-b border-subtle text-left">
+      <thead class="sr-only md:not-sr-only">
+        <tr class="bg-layer-02">
+          <th
+            scope="col"
+            class="px-6 py-4 type-heading-01 md:w-[38%] lg:w-[31.25%]"
+          >
+            What you run
+          </th>
+          <th scope="col" class="px-6 py-4 type-heading-01 md:w-[14%]">
+            Start with
+          </th>
+          <th scope="col" class="px-6 py-4 type-heading-01">
+            Good to know
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {hosts.map((host) => (
+          <tr class="block border-t border-subtle bg-layer px-4 py-4 md:table-row md:p-0">
+            <th
+              scope="row"
+              class="block type-heading-02 md:table-cell md:px-6 md:py-4 md:align-middle"
+            >
+              <span class="flex items-center gap-4 md:gap-6">
+                <Art name={host.art} class="h-auto w-12 shrink-0 md:w-16" />
+                {host.name}
+              </span>
+            </th>
+            <td class="mt-1 block pl-16 md:mt-0 md:table-cell md:px-6 md:py-4 md:align-middle">
+              {host.startRam} GB
+            </td>
+            <td class="block text-pretty pl-16 text-secondary md:table-cell md:px-6 md:py-4 md:align-middle">
+              {host.sizing}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
+
+  <Section
+    id="included"
+    title="Every server includes"
+    lead="Whichever size you choose. None of it costs extra."
+  >
+    <table class="w-full border-collapse border-b border-subtle text-left">
+      <thead class="sr-only md:not-sr-only">
+        <tr class="bg-layer-02">
+          <th
+            scope="col"
+            class="px-6 py-4 type-heading-01 md:w-[38%] lg:w-[31.25%]"
+          >
+            What you get
+          </th>
+          <th scope="col" class="px-6 py-4 type-heading-01">
+            What it means
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {included.map((item) => (
+          <tr class="block border-t border-subtle bg-layer px-4 py-5 transition-colors duration-70 ease-productive hover:bg-layer-hover md:table-row md:p-0">
+            <th
+              scope="row"
+              class="block type-heading-02 md:table-cell md:px-6 md:py-6 md:align-top"
+            >
+              {item.name}
+            </th>
+            <td class="mt-1 block text-pretty text-secondary md:mt-0 md:table-cell md:px-6 md:py-6 md:align-top">
+              {item.detail}
+              {item.more && (
+                <>
+                  {" "}
+                  <a href={item.more.href} class="link">
+                    {item.more.label}
+                  </a>
+                </>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="billing" title="How billing works">
+    <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {billing.map((item) => (
+        <li class:list={["flex flex-col p-6 lg:p-8", tones[item.tone].box]}>
+          <h3 class="type-heading-04">{item.title}</h3>
+          <p class="mt-4 max-w-[22rem] text-pretty text-white/90">
+            {item.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand
+    title="Still deciding?"
+    lead="Ask the flock. The server administrators on our Discord are happy to share what they know, and the guides cover the rest."
+    art="bots"
+  >
+    <Fragment slot="actions">
+      <Button href={links.discord} class="md:w-64">
+        Ask on Discord
+      </Button>
+      <Button href={links.guides} variant="tertiary" class="md:w-64">
+        Read the guides
+      </Button>
+    </Fragment>
+  </CtaBand>
 </Layout>
+
+<style>
+  /* The padlock a browser shows beside an address. */
+  .address svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: currentColor;
+  }
+
+  /*
+   * The buttons are pushed to the bottom of their tile (mt-auto), so the
+   * three stacks line up across the row even when one tile's heading
+   * runs to a second line.
+   *
+   * The size buttons sit 56px apart with a hairline between them. The
+   * line is a border, not a gap: on a display scaled to 125% or 150% a
+   * 1px gap falls between device pixels and comes out uneven, while a
+   * border is always drawn one whole pixel thick. And it is the button's
+   * own border, so the buttons touch: there is no line between two sizes
+   * where the pointer is on neither of them.
+   */
+  .sizes > li {
+    height: 3.5rem;
+  }
+
+  .sizes > li + li > a {
+    border-top: 1px solid var(--background-color-layer);
+  }
+
+  /*
+   * Only one size is lit at a time: the suggested one gives up its fill
+   * while any other size, in any tile, is pointed at or focused.
+   */
+  #sizes:has(.sizes a:hover, .sizes a:focus-visible)
+    .suggested:not(:hover, :focus-visible) {
+    background-color: var(--background-color-layer-02);
+    color: var(--text-color-primary);
+  }
+
+  /* The arrow shows on the lit button only, so twelve of them do not
+     line the page. */
+  .sizes a :global(svg) {
+    opacity: 0;
+  }
+
+  .sizes a:hover :global(svg),
+  .sizes a:focus-visible :global(svg),
+  .sizes .suggested :global(svg) {
+    opacity: 1;
+  }
+
+  #sizes:has(.sizes a:hover, .sizes a:focus-visible)
+    .suggested:not(:hover, :focus-visible)
+    :global(svg) {
+    opacity: 0;
+  }
+
+  /*
+   * The suggestion gives up its fill at once but waits a moment before
+   * taking it back. Going from one tile's sizes to the next crosses the
+   * space between the tiles, and without the wait the suggestion would
+   * flash on the way.
+   */
+  .sizes .suggested {
+    transition-delay: 500ms;
+  }
+
+  .sizes .suggested :global(svg) {
+    transition:
+      opacity 70ms linear 500ms,
+      transform 110ms var(--ease-productive) 0s;
+  }
+
+  .sizes .suggested:is(:hover, :focus-visible),
+  .sizes .suggested:is(:hover, :focus-visible) :global(svg),
+  #sizes:has(.sizes a:hover, .sizes a:focus-visible)
+    .suggested:not(:hover, :focus-visible),
+  #sizes:has(.sizes a:hover, .sizes a:focus-visible)
+    .suggested:not(:hover, :focus-visible)
+    :global(svg) {
+    transition-delay: 0s;
+  }
+</style>

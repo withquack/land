@@ -1,17 +1,200 @@
 ---
 import Layout from "../layouts/layout.astro";
+import Box from "../components/box.astro";
+import CtaLink from "../components/cta-link.astro";
+import Icon from "../components/icon.astro";
+import Lead from "../components/lead.astro";
+import PlaneGraphic from "../components/plane-graphic.astro";
+import Section from "../components/section.astro";
+import { planeFeatures, type PlaneFeature } from "../data/plane";
+import { links } from "../data/site";
+
+/*
+ * Where to look when this page says we are up and a server still is not.
+ * The first two are screens of QuackPlane, and each row can open the
+ * drawing of its screen where it stands, so the reader sees what to press
+ * without leaving the page. The pictures and their colours are the ones
+ * the home page uses for the same screens.
+ */
+const screenOf = (id: PlaneFeature["id"]) => {
+  const feature = planeFeatures.find((item) => item.id === id)!;
+  return { kind: feature.id, tone: feature.tone };
+};
+
+const next = [
+  {
+    where: "Its console",
+    text: "The last lines of the log say why the server stopped. Start and Restart are on the same screen.",
+    show: "What the console looks like",
+    screen: screenOf("console"),
+  },
+  {
+    where: "Its backups",
+    text: "If it broke after an update, a new plugin or a new mod, restore the backup from before the change. Worlds, configs and mods come back together.",
+    show: "What the backups screen looks like",
+    screen: screenOf("backups"),
+  },
+  {
+    where: "The flock",
+    text: "Still stuck? Bring the log's last lines to our Discord, where fellow server administrators have probably met the same error.",
+    link: "Ask our Discord flock",
+    href: links.discord,
+  },
+];
 ---
 
-<Layout title="/ Service Status">
-  <script
-    type="text/javascript"
-    src="https://static.hetrix.io/iframeResizer/iframeResizer.min.js"></script>
-  <iframe
-    class="htframe"
-    src="https://wl.hetrixtools.com/r/e8b1f3172d6e054d8bf49a3e03ed5358/"
-    width="100%"
-    scrolling="no"
-    style="border:none;"
-    sandbox="allow-scripts allow-same-origin allow-popups"
-    onload="iFrameResize([{log:false}],'.htframe')"></iframe>
+<Layout
+  title="Service Status"
+  description="Whether QuackHost is up, how it has been, and how hard its machines are working right now."
+>
+  <Lead
+    title="Service Status"
+    lead="Whether we are up, how we have been, and what the machines are doing right now."
+  />
+
+  <section>
+    <div class="shell grid-16 gap-y-12 pb-12 pt-8 lg:pb-20">
+      <div class="col-span-full lg:col-span-10">
+        <h2 class="type-heading-04">Uptime</h2>
+        <p class="mt-2 max-w-[40rem] text-pretty text-secondary">
+          Measured from outside our network by HetrixTools, an independent
+          monitor, so it keeps reporting even if we do not.
+        </p>
+
+        <script
+          is:inline
+          src="https://static.hetrix.io/iframeResizer/iframeResizer.min.js"
+        ></script>
+        <!--
+          The HetrixTools page is light-themed and cannot be styled from
+          here, so the filter flips it to match this site: white becomes the
+          page's dark gray and the hues are turned back to what they were.
+          Remove the filter if the status page is ever switched to a dark
+          theme in HetrixTools.
+        -->
+        <iframe
+          class="htframe mt-6 min-h-[28rem] w-full border-0 [filter:invert(0.914)_hue-rotate(180deg)]"
+          title="QuackHost uptime"
+          src={links.statusEmbed}
+          scrolling="no"
+          sandbox="allow-scripts allow-same-origin allow-popups"
+          onload="iFrameResize([{log:false}],'.htframe')"
+        ></iframe>
+
+        <p class="mt-6 text-secondary">
+          Not loading?{" "}
+          <a href={links.statusEmbed} class="link">
+            Open the status page
+          </a>{" "}
+          on HetrixTools.
+        </p>
+      </div>
+
+      <div id="resources" class="col-span-full lg:col-span-6">
+        <Box title="Live resources" tone="teal" art="clarity" as="h2">
+          <p>
+            Grafana shows the load on every node, including the one your server
+            runs on: processor, memory, disk and network, as they are right now.
+            What is inside the machines is on the{" "}
+            <a href="/hardware/" class="underline underline-offset-4">
+              Hardware
+            </a>{" "}
+            page.
+          </p>
+          <p class="mt-6">
+            <CtaLink href={links.grafana} onColor>
+              Open Grafana
+            </CtaLink>
+          </p>
+        </Box>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    For the reader who came because their own server stopped answering and
+    found everything above in order: where to look next, in the order to try.
+  -->
+  <Section
+    id="yours"
+    title="If we are up and your server is not"
+    lead="Then the cause is on the server itself. These are the places to look, in the order to try them."
+  >
+    <table class="w-full border-collapse border-b border-subtle text-left">
+      <thead class="sr-only md:not-sr-only">
+        <tr class="bg-layer-02">
+          <th scope="col" class="px-6 py-4 type-heading-01 md:w-[22%]">
+            Where to look
+          </th>
+          <th scope="col" class="px-6 py-4 type-heading-01">
+            What it tells you
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {next.map((item, index) => (
+          <tr class="block border-t border-subtle bg-layer px-4 py-5 md:table-row md:p-0">
+            <th
+              scope="row"
+              class="block type-heading-02 md:table-cell md:px-6 md:py-6 md:align-top"
+            >
+              {index + 1}. {item.where}
+            </th>
+            <td class="mt-1 block text-secondary md:mt-0 md:table-cell md:px-6 md:py-6 md:align-top">
+              <span class="block max-w-[42.5rem] text-pretty">
+                {item.text}
+                {item.href && (
+                  <>
+                    {" "}
+                    <a href={item.href} class="link">
+                      {item.link}
+                    </a>
+                  </>
+                )}
+              </span>
+              {item.screen && (
+                <details class="screen group mt-3">
+                  <summary class="inline-flex cursor-pointer list-none items-center gap-2 text-link transition-colors duration-70 ease-productive hover:text-link-hover [&::-webkit-details-marker]:hidden">
+                    {item.show}
+                    <Icon
+                      name="chevron--down"
+                      size={16}
+                      class="transition-transform duration-110 ease-productive group-open:rotate-180"
+                    />
+                  </summary>
+                  <div class="max-w-[42.5rem] pb-2 pt-4">
+                    <PlaneGraphic
+                      kind={item.screen.kind}
+                      tone={item.screen.tone}
+                    />
+                  </div>
+                </details>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
 </Layout>
+
+<style>
+  /* Where the browser supports it, ease a screen open and closed, as the answers under Questions do. */
+  @supports (interpolate-size: allow-keywords) {
+    .screen {
+      interpolate-size: allow-keywords;
+    }
+
+    .screen::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 150ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        content-visibility 150ms allow-discrete;
+    }
+
+    .screen[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

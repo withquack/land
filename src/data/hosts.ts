@@ -1,0 +1,232 @@
+/**
+ * What QuackHost can host. Servers run as containers, so the list covers
+ * games and other software alike. The home page and the Games page both
+ * read from here.
+ *
+ * Minecraft's two editions come from the guides on QuackVault, and Hytale
+ * is the owner's choice. Terraria, Valheim and the container are a
+ * starting line-up to confirm or swap before launch.
+ *
+ * Each entry says only what is particular to that thing. What every
+ * server gets (backups, staff accounts, the dedicated IP) is said once,
+ * on the pages about those, not repeated here six times.
+ */
+import type { SceneName } from "../art/scenes";
+import { links, type Tone } from "./site";
+
+export interface Host {
+  /** Used in the address: /games/#java */
+  id: string;
+  name: string;
+  kind: "Game" | "App";
+  /** Illustration name from src/art/scenes.ts. */
+  art: SceneName;
+  tone: Tone;
+  /** One line, for the cards. */
+  summary: string;
+  /** A short paragraph, for the Games page. */
+  intro: string;
+  /** What QuackHost does for this one in particular. One to three. */
+  points: string[];
+  facts: { term: string; detail: string }[];
+  /** The guides QuackVault has for it, in its own words. May be empty. */
+  guides: Guide[];
+  /** Memory to start with, in GB: one of the sizes in plans.ts. */
+  startRam: number;
+  /**
+   * What that size is enough for and when to go bigger. Advice, not a
+   * promise. It is always shown beside the size, so it does not repeat it.
+   */
+  sizing: string;
+}
+
+export interface Guide {
+  title: string;
+  /** What the guide gets you, as QuackVault's home page puts it. */
+  text: string;
+  href: string;
+}
+
+const guide = (title: string, text: string, path: string): Guide => ({
+  title,
+  text,
+  href: `${links.guides}/${path}/`,
+});
+
+export const hosts: Host[] = [
+  {
+    id: "java",
+    name: "Minecraft: Java Edition",
+    kind: "Game",
+    art: "java",
+    tone: "green",
+    summary: "The original, with the biggest library of plugins and mods.",
+    intro:
+      "Java Edition is where Minecraft's plugin and mod scenes live. Run a plain vanilla world, add plugins for ranks, economies and minigames, or load a full modpack.",
+    points: [
+      "Upload mods, plugins and resource packs with drag and drop",
+      "Tweak configs in the browser with the built-in text editor",
+      "Dedicated resources that hold up under tons of mods and plugins",
+    ],
+    facts: [
+      { term: "Plays on", detail: "Windows, macOS, Linux" },
+      {
+        term: "Customise with",
+        detail: "Plugins on Paper or Spigot; mods on Fabric, NeoForge or Forge",
+      },
+    ],
+    guides: [
+      guide(
+        "Installing Custom Plugins",
+        "Add new features to your Paper or Spigot server",
+        "minecraft/java-edition/plugins",
+      ),
+      guide(
+        "Installing Custom Mods",
+        "Add new blocks, items and creatures with Fabric, NeoForge or Forge",
+        "minecraft/java-edition/mods",
+      ),
+      guide(
+        "Uploading a Custom World",
+        "Bring your singleplayer world or a downloaded map to your server",
+        "minecraft/java-edition/worlds",
+      ),
+      guide(
+        "Setting Up a Whitelist",
+        "Choose exactly who can join your server",
+        "minecraft/java-edition/whitelist",
+      ),
+    ],
+    startRam: 4,
+    sizing:
+      "Enough for vanilla and plugins. Modpacks usually want 8 GB or more.",
+  },
+  {
+    id: "bedrock",
+    name: "Minecraft: Bedrock Edition",
+    kind: "Game",
+    art: "bedrock",
+    tone: "blue",
+    summary: "For consoles, phones, tablets and Windows, with cross-play.",
+    intro:
+      "Bedrock Edition is the version on Xbox, PlayStation, Nintendo Switch, iOS, Android and Windows. Players on all of them can share one world, so it suits groups who play on different devices.",
+    points: [
+      "Manage the server from any device, including the one you play on",
+    ],
+    facts: [
+      {
+        term: "Plays on",
+        detail: "Windows, Xbox, PlayStation, Nintendo Switch, iOS, Android",
+      },
+      // Consoles have nowhere to type a server's address. The owner's word.
+      { term: "On consoles", detail: "Players join through BedrockConnect" },
+      { term: "Customise with", detail: "Add-ons" },
+    ],
+    guides: [
+      guide(
+        "Installing Add-Ons",
+        "Add behavior packs and resource packs to your server",
+        "minecraft/bedrock-edition/addons",
+      ),
+      guide(
+        "Uploading a Custom World",
+        "Upload a world from your own game to your server",
+        "minecraft/bedrock-edition/worlds",
+      ),
+      guide(
+        "Joining From a Console",
+        "Get players on Xbox, PlayStation and Nintendo Switch onto your server",
+        "minecraft/bedrock-edition/consoles",
+      ),
+    ],
+    startRam: 4,
+    sizing: "Bedrock is light, so this goes a long way.",
+  },
+  {
+    id: "terraria",
+    name: "Terraria",
+    kind: "Game",
+    art: "terraria",
+    tone: "teal",
+    summary: "A 2D world to dig, fight and build in with friends.",
+    intro:
+      "Terraria is a 2D sandbox adventure: dig deep, fight bosses and build a base together. A hosted server keeps the world there for everyone, whether or not its owner is playing.",
+    points: ["Upload worlds, mods and configs with drag and drop"],
+    facts: [
+      { term: "Plays on", detail: "Windows, macOS, Linux" },
+      { term: "Customise with", detail: "tModLoader mods or TShock plugins" },
+    ],
+    guides: [],
+    startRam: 4,
+    sizing: "Plenty for most worlds: Terraria is light on memory.",
+  },
+  {
+    // In early access since 13 January 2026. The figures are from Hytale's
+    // own server manual: 4 GB of memory at least, and mods that live on
+    // the server, so players install nothing.
+    id: "hytale",
+    name: "Hytale",
+    kind: "Game",
+    art: "hytale",
+    tone: "purple",
+    summary:
+      "A block world built for adventure, with mods nobody has to install.",
+    intro:
+      "Hytale is a block game with adventure at its centre: explore, fight and build in a world made for it. It is in early access, and its servers came out with the game, so your community can have a world of its own from the start.",
+    points: [
+      "Drop a mod into the mods folder and everyone who joins has it",
+      "Take a backup before each early-access update, and roll back if it goes wrong",
+    ],
+    facts: [
+      { term: "Plays on", detail: "Windows, macOS, Linux" },
+      { term: "Customise with", detail: "Mods, kept on the server" },
+    ],
+    guides: [],
+    startRam: 6,
+    sizing:
+      "Hytale's own minimum is 4 GB, so this leaves some room. With mods or a bigger group, think about 8 GB.",
+  },
+  {
+    id: "valheim",
+    name: "Valheim",
+    kind: "Game",
+    art: "valheim",
+    tone: "magenta",
+    summary: "A Viking survival world for you and your crew.",
+    intro:
+      "Valheim is a co-op survival game set in a Viking afterlife. A hosted server means the world is there whenever any of your crew wants to sail, not only when the host is playing.",
+    points: ["Upload your existing world and carry on where you left off"],
+    facts: [
+      { term: "Plays on", detail: "PC and Xbox, with cross-play" },
+      { term: "Customise with", detail: "Mods" },
+    ],
+    guides: [],
+    startRam: 4,
+    sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GB.",
+  },
+  {
+    id: "container",
+    name: "Your own container",
+    kind: "App",
+    art: "containers",
+    tone: "cyan",
+    summary: "If it runs in Docker, we can probably host it.",
+    intro:
+      "Every QuackHost server is a container under the hood, so games are only the start. Discord bots, voice servers, small web apps, databases: if it runs in Docker, tell us what you have in mind.",
+    points: [
+      "The same control plane as the game servers",
+      "Live log, with start, restart and stop one click away",
+    ],
+    facts: [
+      {
+        term: "Good for",
+        detail: "Discord bots, voice servers, web apps, databases",
+      },
+      { term: "Runs", detail: "Docker images" },
+    ],
+    guides: [],
+    startRam: 4,
+    sizing:
+      "A place to begin. Watch the usage in QuackPlane, and change size if you need to.",
+  },
+];

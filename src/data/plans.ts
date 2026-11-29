@@ -1,0 +1,123 @@
+/**
+ * Pricing. Memory costs a flat rate per GB, so a server's price is its
+ * size times that rate and nothing else.
+ *
+ * Every server comes with a dedicated IP address, and addresses cost
+ * money, so the smallest size is 4 GB.
+ */
+import { links, site } from "./site";
+
+/** Price of one GB of memory for one month, in `currency`. */
+export const pricePerGb = 4;
+
+/** ISO 4217 code used to format every price. */
+export const currency = "USD";
+
+/**
+ * The sizes on offer, grouped into the three boxes on the Pricing page.
+ * A visitor picks one size within a box.
+ *
+ * The first tier's sizes are the owner's. The second and third are a
+ * proposal: change the numbers here and the page follows.
+ */
+export interface Tier {
+  /**
+   * One line on who the tier suits, in words that hold for anything on
+   * the list of hosts, not for one game.
+   */
+  bestFor: string;
+  /** Memory in GB for each size in the tier, smallest first. */
+  sizes: number[];
+  /** The tier the page points newcomers to. */
+  recommended?: boolean;
+}
+
+export const tiers: Tier[] = [
+  {
+    bestFor: "Friends and small communities",
+    sizes: [4, 5, 6, 7],
+    recommended: true,
+  },
+  { bestFor: "Mods and busier communities", sizes: [8, 10, 12, 14] },
+  {
+    bestFor: "Heavy mods and large communities",
+    sizes: [16, 20, 24, 32],
+  },
+];
+
+/** Every size, in GB, smallest first. */
+export const sizes = tiers.flatMap((tier) => tier.sizes);
+
+/** The smallest size, in GB. */
+export const smallest = sizes[0];
+
+/** What a size costs for one month. */
+export const priceOf = (ram: number) => ram * pricePerGb;
+
+/** Where the order buttons go. */
+export const orderUrl = links.clientPortal;
+
+export const formatPrice = (amount: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
+
+/**
+ * Included with every server, whatever its size, and already in the
+ * price. Each row repeats something the rest of the site promises.
+ */
+export interface Inclusion {
+  name: string;
+  /** What it means for the person running the server. */
+  detail: string;
+  /** The page that says more, where one does. */
+  more?: { label: string; href: string };
+}
+
+export const included: Inclusion[] = [
+  {
+    name: "Dedicated IP address",
+    detail:
+      "An address your server shares with no one. Players join without a port number on the end.",
+  },
+  {
+    name: "Terabit-scale DDoS protection",
+    detail: "Keeps your server online during attacks.",
+  },
+  {
+    name: "High-performance hardware",
+    detail: `Every size runs on the same machines, in ${site.location}.`,
+    more: { label: "See the hardware", href: "/hardware/" },
+  },
+  {
+    name: "Off-site backups",
+    detail:
+      "Scheduled or manual, and stored off-site, so your worlds are safe even if our datacenter goes down.",
+  },
+  {
+    name: "One-click restore",
+    detail:
+      "Roll the whole server back to any backup: worlds, configs, mods, the lot.",
+  },
+  {
+    name: "QuackPlane control plane",
+    detail:
+      "Runs in your browser, so there is nothing to install and any device will do.",
+  },
+  {
+    name: "File manager with a built-in editor",
+    detail:
+      "Upload worlds, mods and any other files with drag and drop, and edit configs without downloading them.",
+  },
+  {
+    name: "Staff accounts",
+    detail:
+      "Give friends and moderators their own access, without sharing your main login.",
+  },
+  {
+    name: "Help moving in",
+    detail: "We help you migrate your server to QuackHost for free.",
+  },
+];
