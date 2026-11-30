@@ -95,6 +95,21 @@ export const hosts: Host[] = [
         "Choose exactly who can join your server",
         "minecraft/java-edition/whitelist",
       ),
+      guide(
+        "Changing Server Settings",
+        "Change the difficulty, player limit, game rules and more",
+        "minecraft/java-edition/settings",
+      ),
+      guide(
+        "Making a Player an Operator",
+        "Let a player use commands in-game",
+        "minecraft/java-edition/operators",
+      ),
+      guide(
+        "Changing the Minecraft Version",
+        "Update to a new Minecraft version, or stay on one",
+        "minecraft/java-edition/version",
+      ),
     ],
     startRam: 4,
     sizing:
@@ -136,6 +151,26 @@ export const hosts: Host[] = [
         "Joining From a Console",
         "Get players on Xbox, PlayStation and Nintendo Switch onto your server",
         "minecraft/bedrock-edition/consoles",
+      ),
+      guide(
+        "Setting Up an Allowlist",
+        "Choose exactly who can join your server",
+        "minecraft/bedrock-edition/allowlist",
+      ),
+      guide(
+        "Changing Server Settings",
+        "Change the name, game mode, difficulty, game rules and more",
+        "minecraft/bedrock-edition/settings",
+      ),
+      guide(
+        "Making a Player an Operator",
+        "Let a player use commands in-game",
+        "minecraft/bedrock-edition/operators",
+      ),
+      guide(
+        "Updating Your Server",
+        "Catch up with Minecraft's updates, so players can keep joining",
+        "minecraft/bedrock-edition/updating",
       ),
     ],
     startRam: 4,

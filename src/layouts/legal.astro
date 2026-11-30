@@ -141,9 +141,10 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-GB", {
     text-wrap: pretty;
   }
 
+  /* The line's pixel comes out of the padding under it: see the tables. */
   .legal :global(h2) {
     margin-top: 4rem;
-    padding-top: 1.5rem;
+    padding-top: calc(1.5rem - 1px);
     border-top: 1px solid var(--border-color-subtle);
     color: var(--text-color-primary);
     font-size: 1.75rem;
@@ -199,16 +200,26 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-GB", {
     color: var(--text-color-link-hover);
   }
 
+  /*
+   * Tables, as in a guide: Carbon's data table. A filled surface, the
+   * heading row one step lighter, and rows parted by a hairline that
+   * belongs to the row below, which gives that pixel back from its
+   * padding. Every row is a whole multiple of 4px tall, the line included,
+   * so at 125% each line falls on the same footing; the borders are
+   * separate, since a collapsed one is split between two rows.
+   */
   .legal :global(table) {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--background-color-layer);
     font-size: 0.875rem;
-    line-height: 1.42857;
+    line-height: 1.25rem;
     text-align: left;
   }
 
   .legal :global(th) {
-    background-color: var(--background-color-layer);
+    background-color: var(--background-color-layer-02);
     color: var(--text-color-primary);
     font-weight: 600;
   }
@@ -216,7 +227,11 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-GB", {
   .legal :global(th),
   .legal :global(td) {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border-color-subtle);
     vertical-align: top;
+  }
+
+  .legal :global(tbody tr + tr > td) {
+    border-top: 1px solid var(--border-color-subtle);
+    padding-top: calc(0.75rem - 1px);
   }
 </style>
