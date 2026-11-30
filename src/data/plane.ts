@@ -23,8 +23,8 @@ export const planeFeatures: PlaneFeature[] = [
   },
   {
     id: "files",
-    title: "Easy file management",
-    text: "Upload mods, plugins, and resource packs with drag & drop. Built-in text editor lets you tweak configs without downloading files.",
+    title: "File manager",
+    text: "Upload mods, plugins and resource packs with drag and drop, and edit configs in the browser.",
     tone: "teal",
   },
   {

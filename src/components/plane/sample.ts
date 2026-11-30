@@ -15,7 +15,7 @@ import { links } from "../../data/site";
 export const planeHost = new URL(links.quackPlane).host;
 
 export const server = {
-  name: "Geese' mzing Server",
+  name: "Geese'mazing Server",
   address: "203.0.113.42:25565",
   uptime: "0h 4m 46s",
 };
@@ -149,7 +149,7 @@ export const openFile = "server.properties";
  * address. Smaller pictures show as many from the top as they have room for.
  */
 export const properties = [
-  "motd=Geese' mzing Server",
+  "motd=Geese'mazing Server",
   "max-players=20",
   "difficulty=normal",
   "view-distance=10",
