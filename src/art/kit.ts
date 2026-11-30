@@ -1,3 +1,4 @@
+// Copied from design (src/art/kit.ts) by design.mjs. Change it there, then run `node design.mjs`.
 /**
  * The building set for QuackHost's illustrations: block kinds, the goose,
  * and the objects it shares its scenes with. Each piece draws itself into

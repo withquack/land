@@ -11,16 +11,22 @@ import PlaneShowcase from "../components/plane-showcase.astro";
 import Section from "../components/section.astro";
 import { faqs } from "../data/faq";
 import { hosts } from "../data/hosts";
-import { formatPrice, pricePerGb } from "../data/plans";
+import { formatPrice, pricePerGb, priceOf, smallest } from "../data/plans";
 import {
   hardwareLine,
   site,
   threadsLine,
   tones,
 } from "../data/site";
+
+const from = formatPrice(priceOf(smallest));
+const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
 ---
 
-<Layout title="Unbeatable Game Servers">
+<Layout
+  title="Unbeatable Game Servers"
+  description={`Game servers in ${site.location}, from ${from} a month. A dedicated IP address, DDoS protection, off-site backups and QuackPlane come with every server.`}
+>
   <!--
     Hero. A band of deep blue under the navigation, like a sky, for the
     island to float in. The island hangs a little out of the band's lower
@@ -31,12 +37,10 @@ import {
       <div class="col-span-full flex flex-col lg:col-span-9">
         <h1 class="type-display-03 text-brand">
           <span class="block">Your server &</span>
-          <span class="block">Our obsession.</span>
+          <span class="block">our obsession.</span>
         </h1>
         <p class="mt-6 max-w-[36rem] text-pretty type-heading-03 text-white/90">
-          Launch game servers effortlessly. Top performance, secure off-site
-          backups, clear pricing, and a control plane you can reach from any
-          device.
+          Game servers in {site.location}, from {from} a month.
         </p>
         <div class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-auto lg:pt-10">
           <Button href="/pricing/" class="md:w-64">
@@ -102,34 +106,37 @@ import {
     lead="Because a server should be fast, stay online, and never lose your world."
   >
     <div class="grid gap-4 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-3">
-      <Box title="Powerful" tone="purple" art="hardware">
-        {hardwareLine} in {site.location}. Every server can use{" "}
+      <Box title={threadsTitle} tone="purple" art="hardware">
+        Every server can use them, whatever its size, on machines with{" "}
         <a href="/hardware/" class="underline underline-offset-4">
-          {threadsLine}
-        </a>, whatever its size.
+          {hardwareLine}
+        </a>.
       </Box>
 
-      <Box title="Reliable" tone="blue" art="protection">
-        Terabit-scale DDoS protection keeps your server online during attacks.
-        Our live{" "}
+      <Box title="DDoS protection" tone="blue" art="protection">
+        Terabit-scale filtering keeps your server online during attacks. Our
+        live{" "}
         <a href="/service-status/" class="underline underline-offset-4">
           service status
         </a>{" "}
         shows the track record.
       </Box>
 
-      <Box title="Scalable" tone="green" art="scaling">
-        Upgrade or downgrade as your community grows or shrinks. Your worlds,
-        files, and settings stay exactly where they are.
+      <Box title="Upgrade or downgrade" tone="green" art="scaling">
+        Your worlds, files and settings stay where they are, whether your
+        community grows or shrinks.
       </Box>
 
-      <Box title="Transparent" tone="teal" art="clarity">
-        Memory is a flat{" "}
+      <Box
+        title={`${formatPrice(pricePerGb)} per GB a month`}
+        tone="teal"
+        art="clarity"
+      >
+        Memory is the only thing you pay for, with nothing added on top.{" "}
         <a href="/pricing/" class="underline underline-offset-4">
-          {formatPrice(pricePerGb)} per GB a month
+          Every size and what it costs
         </a>{" "}
-        with no hidden fees and no surprise charges. Every size and what it
-        costs is on one page.
+        is on one page.
       </Box>
 
       <Box title="Secured by off-site backups" tone="magenta" art="backups">
@@ -164,5 +171,5 @@ import {
     </Accordion>
   </Section>
 
-  <CtaBand />
+  <CtaBand lead="Pick a size, check out, and start building. No contracts." />
 </Layout>

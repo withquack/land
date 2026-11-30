@@ -1,3 +1,4 @@
+// Copied from design (src/art/scenes.ts) by design.mjs. Change it there, then run `node design.mjs`.
 /**
  * Every illustration on the site, by name. Each one is a small scene put
  * together from the kit, and is served as an image at /art/<name>.svg.

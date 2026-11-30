@@ -8,8 +8,6 @@ export const site = {
   url: "https://quack.host",
   /** From the QuackHost GitHub profile. */
   signature: "Brought to you by ducks and geese from low and high places.",
-  description:
-    "Launch game servers effortlessly with QuackHost. Enjoy top performance, secure backups, clear pricing, and a control plane you can access from any device.",
   /** Where the servers are. */
   location: "Helsinki, Finland",
   foundedYear: 2023,

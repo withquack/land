@@ -16,19 +16,19 @@ export const faqs: Faq[] = [
     id: "setup-time",
     question: "How quickly can I get my server online?",
     answer:
-      "Your server is ready in under 2 minutes! Once you complete payment, our system automatically provisions your server and sends you the login details. No waiting around – you can start building your world immediately.",
+      "In under two minutes. Once you have paid, the server is set up automatically and the login details are sent to you.",
   },
   {
     id: "migration",
     question: "Can I transfer my server to QuackHost?",
     answer:
-      "Yes! We'll help you migrate your server to QuackHost for free. Just upload your world files, plugins, and configs through QuackPlane's file manager. Our support team can also assist with the transfer to make sure everything works perfectly on our platform.",
+      "Yes. Upload your world files, plugins and configs through QuackPlane's file manager, and if you would like a hand with the move, we help for free.",
   },
   {
     id: "payment",
     question: "What payment methods do you accept?",
     answer:
-      "We accept all major credit cards, PayPal, and various digital payment methods. Billing is monthly with no long-term contracts required. You can update your payment method anytime through the client portal.",
+      "Major credit cards and PayPal. Billing is monthly, with no contracts, and you can change your payment method at any time in the Client Portal.",
   },
   {
     // From the Terms of Service, "Refunds".

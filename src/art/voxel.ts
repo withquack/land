@@ -1,3 +1,4 @@
+// Copied from design (src/art/voxel.ts) by design.mjs. Change it there, then run `node design.mjs`.
 /**
  * A tiny voxel renderer. It turns blocks and boxes into flat SVG paths in
  * a 2:1 isometric projection, the look of the home page illustration.
