@@ -1,5 +1,5 @@
 ---
-import { footerNav, site } from "../data/site";
+import { footerNav, goose, site } from "../data/site";
 
 // The year is rendered at build time; Alpine then keeps it current in the
 // browser by evaluating this expression.
@@ -48,12 +48,22 @@ const since = `© ${site.foundedYear}–`;
       ))}
     </nav>
 
+    {/*
+      The goose's artist asked to be credited clearly, and the footer is on
+      every page, so the credit is here, beside our own name.
+    */}
     <p class="col-span-full type-body-01 text-helper">
       {since}
       <span x-data x-text={liveYear}>
         {year}
       </span>{" "}
-      {site.name}.
+      {site.name}.{" "}
+      <a
+        href="/credits/"
+        class="text-secondary underline decoration-1 underline-offset-[0.2em] transition-colors duration-70 ease-productive hover:text-primary"
+      >
+        Goose drawn by {goose.artist}
+      </a>.
     </p>
   </div>
 </footer>

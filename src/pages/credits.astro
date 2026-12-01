@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/layout.astro";
+import CtaLink from "../components/cta-link.astro";
+import Lead from "../components/lead.astro";
+import { goose, links, tones } from "../data/site";
+
+/*
+ * Who drew our goose, for the reader who followed the credit in the
+ * footer. The artist asked for the credit to say clearly that the goose
+ * is from janky.tumblr.com; the line under the goose's name says it, and
+ * the link at the foot goes there.
+ *
+ * Hung as in a gallery: the goose on a blue wall, and beside it, touching,
+ * its label, with the work's name, the artist, the facts in rows and a
+ * line of wall text. The two touch so they read as one thing. On a phone
+ * the label hangs under the picture. The facts are in src/data/site.ts.
+ */
+const rows = [
+  { term: "Formerly", html: `<code class="type-code-02 text-primary">${goose.emoji}</code>, in the pack “${goose.pack}”` },
+  { term: "On view", html: "Our logo, the foot of every page and your browser tab" },
+  { term: "Also on view", html: `Many more of ${goose.artist}’s emojis, in our <a href="${links.discord}" class="link">Discord flock</a>` },
+  { term: "Credit", html: "Courtesy of the artist" },
+];
+---
+
+<Layout
+  title="Credits"
+  description={`The goose in the QuackHost logo is drawn by ${goose.artist}, of ${goose.home}.`}
+>
+  <Lead title="Credits" />
+
+  <section>
+    <div class="shell grid-16 pb-16 pt-8 lg:pb-24">
+      <div class="col-span-full grid lg:col-span-12 lg:grid-cols-2">
+        <div
+          class:list={[
+            "flex items-center justify-center px-6 py-12 lg:p-12",
+            tones.blue.box,
+          ]}
+        >
+          <img
+            src="/mascot.svg"
+            alt=""
+            width="320"
+            height="321"
+            class="h-auto w-[min(20rem,64%)]"
+          />
+        </div>
+
+        <div class="flex flex-col bg-layer p-6 lg:p-8">
+          <h2 class="type-heading-04">GooseQuack</h2>
+          <p class="mt-1 text-secondary">
+            Drawn by {goose.artist}, of {goose.home}
+          </p>
+
+          <dl class="placard mt-8">
+            {rows.map((row) => (
+              <div>
+                <dt class="type-heading-01">{row.term}</dt>
+                <dd class="text-pretty text-secondary" set:html={row.html} />
+              </div>
+            ))}
+          </dl>
+
+          <p class="mt-8 text-pretty text-secondary">
+            The blog describes itself as “{goose.tagline}”. We disagree with
+            one word of that.
+          </p>
+          <p class="mt-8 lg:mt-auto lg:pt-8">
+            <CtaLink href={goose.href}>
+              More {goose.artist} emojis at {goose.home}
+            </CtaLink>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /*
+   * The label's rows: the name of each fact on the left, the fact on the
+   * right, parted by hairlines, as design's Rows. Each line belongs to the
+   * row below it, which gives that pixel back from its padding, so a row
+   * of one line is 48px with its line and every row is a whole multiple
+   * of 4px. The last row carries a line under it too.
+   */
+  .placard > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    padding-block: calc(0.75rem - 1px) 0.75rem;
+    border-top: 1px solid var(--border-color-subtle-01);
+
+    @media (width >= 42rem) {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+
+  .placard > div:last-child {
+    padding-bottom: calc(0.75rem - 1px);
+    border-bottom: 1px solid var(--border-color-subtle-01);
+  }
+</style>

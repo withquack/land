@@ -43,6 +43,24 @@ export const links = {
   statusEmbed: "https://wl.hetrixtools.com/r/e8b1f3172d6e054d8bf49a3e03ed5358/",
 } as const;
 
+/**
+ * GooseQuack, the goose in our logo, is drawn by janky. The artist lets it
+ * fly here as long as the site says clearly that it is from
+ * janky.tumblr.com, so the footer names janky on every page and links to
+ * /credits/, which says where the goose is from.
+ */
+export const goose = {
+  artist: "janky",
+  /** The artist's blog, named as the artist asked. */
+  home: "janky.tumblr.com",
+  href: "https://janky.tumblr.com",
+  /** The emoji it was, and the pack it is from. */
+  emoji: ":janky-goose:",
+  pack: "janky emojis: at the bakery",
+  /** The blog's own description of itself, word for word. */
+  tagline: "terrible emojis by @superchlorine",
+} as const;
+
 export interface NavItem {
   label: string;
   href: string;
