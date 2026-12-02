@@ -9,6 +9,7 @@
  * it out of sight until the page has fresh figures), and in the page,
  * from the figures it fetches (status-list.astro).
  */
+import { machines } from "../data/machines";
 import type { Check, Load, Machine, State } from "../data/status";
 import { placeTile } from "./status-places";
 
@@ -18,6 +19,20 @@ export const states: Record<State, { label: string; tag: string }> = {
   maintenance: { label: "Maintenance", tag: "bg-blue-70 text-blue-20" },
   paused: { label: "Not checked", tag: "bg-gray-70 text-gray-10" },
 };
+
+/**
+ * What a machine's row says beside its name: where it is, and first that it is a test machine, when no customer's
+ * server is on it. A site has no place of its own, and says nothing. The country is apart, as `country`, for the row
+ * to leave out on a phone, where the line has room for the city only: "Test machine in Frankfurt", then ", Germany".
+ */
+export function aboutMachine(name: string) {
+  const machine = machines[name.toLowerCase()];
+  if (!machine) return { city: "", country: "" };
+  const comma = machine.where.lastIndexOf(", ");
+  const city = comma === -1 ? machine.where : machine.where.slice(0, comma);
+  const country = comma === -1 ? "" : machine.where.slice(comma);
+  return { city: machine.test ? `Test machine in ${city}` : city, country };
+}
 
 /** As Tag (tag.astro): a pill, here in a state's colours. */
 export const tagClass = (state: State) =>

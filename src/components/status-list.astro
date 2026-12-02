@@ -112,9 +112,9 @@ const legend = [
 
 <script>
   import { links } from "../data/site";
-  import { machineWhere } from "../data/machines";
   import { rowId, type Machine, type ServiceStatus } from "../data/status";
   import {
+    aboutMachine,
     countedFrom,
     minute,
     panel,
@@ -157,7 +157,11 @@ const legend = [
       row.id = rowId(machine.name);
       row.dataset.machine = machine.name;
       row.querySelector("[data-name]")!.textContent = machine.name;
-      row.querySelector("[data-where]")!.textContent = machineWhere[machine.name.toLowerCase()] ?? "";
+      const about = aboutMachine(machine.name);
+      const where = row.querySelector("[data-where]")!;
+      const country = where.querySelector("[data-country]")!;
+      country.textContent = about.country;
+      where.replaceChildren(about.city, country);
       if (location.hash.slice(1) === row.id) row.open = true;
     }
     if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
