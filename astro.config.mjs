@@ -55,10 +55,10 @@ export default defineConfig({
       // taken, the server stops rather than moving onto another site's.
       strictPort: true,
       // Service Status' figures come from api.quack.host, which answers
-      // only to pages on quack.host. In dev the page asks the dev server,
-      // which asks the API: api.quack.host, or a copy of the api
-      // repository running on this computer, to try a change to both
-      // before either is deployed (STATUS_API=http://localhost:8080).
+      // only to pages on quack.host and status.quack.host. In dev the page
+      // asks the dev server, which asks the API: api.quack.host, or a copy
+      // of the api repository running on this computer, to try a change to
+      // both before either is deployed (STATUS_API=http://localhost:8080).
       proxy: {
         "/api/service-status/": {
           target: process.env.STATUS_API ?? "https://api.quack.host",

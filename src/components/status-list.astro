@@ -133,7 +133,8 @@ const legend = [
     type Chart,
   } from "./status-panel";
 
-  // In dev the page asks the dev server, which asks api.quack.host: the API answers only to pages on quack.host.
+  // In dev the page asks the dev server, which asks api.quack.host: the API answers only to pages on quack.host and
+  // status.quack.host.
   const api = import.meta.env.DEV ? "/api/service-status/" : links.statusApi;
 
   const root = document.querySelector<HTMLElement>("[data-status]")!;

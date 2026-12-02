@@ -41,8 +41,9 @@ export const links = {
   github: "https://github.com/withquack",
   /**
    * The figures on /service-status, from the api repository. It answers
-   * only to pages on quack.host; the dev server passes it through as
-   * /api/service-status/ (see astro.config.mjs).
+   * only to pages on quack.host and status.quack.host, which shows the same
+   * page; the dev server passes it through as /api/service-status/ (see
+   * astro.config.mjs).
    */
   statusApi: "https://api.quack.host/service-status",
   /**
