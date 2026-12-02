@@ -9,8 +9,10 @@ import { rowId, type Machine } from "../data/status";
  * in. Without a machine it is the pattern for one the site was built
  * without, inside a <template>.
  *
- * The row is 116px tall closed, its hairline included: 15 + 24 + 8 + 24 +
- * 8 + 20 + 16, plus the line, so the rows under it stay on whole pixels.
+ * The row is 116px tall closed: 16 + 24 + 8 + 24 + 8 + 20 + 16, so the
+ * rows under it stay on whole pixels. A row with another showing above it
+ * has the hairline between them at its top, and gives the line its pixel
+ * back from its padding: 1 + 15 (status-list.astro).
  *
  * Its last line says, on the left, since when it is down, or back up after
  * an outage, and on the right its uptime. Pointing at a day's bar reads
@@ -45,9 +47,9 @@ try {
 <details
   id={name ? rowId(name) : undefined}
   data-machine={name}
-  class="group border-t border-subtle bg-layer"
+  class="group bg-layer"
 >
-  <summary class="block cursor-pointer list-none px-4 pb-4 pt-[calc(1rem-1px)] transition-colors duration-70 ease-productive hover:bg-layer-hover focus-inset [&::-webkit-details-marker]:hidden">
+  <summary class="block cursor-pointer list-none px-4 pb-4 pt-4 transition-colors duration-70 ease-productive hover:bg-layer-hover focus-inset [&::-webkit-details-marker]:hidden">
     <span data-lines class="block">
     <span class="flex h-6 items-center gap-3">
       <!-- The name, then what and where the machine is; when the line is short of room, that gives way first. -->
