@@ -370,12 +370,14 @@ function responseSection(machine: Machine) {
     const values = check.days.map((entry) => entry.response[key]).filter((ms) => ms !== undefined);
     return values.length ? `${Math.round(values.reduce((sum, ms) => sum + ms, 0) / values.length)} ms` : "";
   };
-  const several = machine.checks.length > 1;
+  // A column for each check that is timed: a heartbeat, as teal's agent sends, has no answer to time.
+  const timed = machine.checks.filter((check) => check.days.some((entry) => Object.keys(entry.response).length));
+  const several = timed.length > 1;
   return section(
     "How fast it answers, on average",
     table(
-      ["From", ...(several ? machine.checks.map((check) => esc(check.name)) : ["Answers in"])],
-      places.map((key) => [place(key), ...machine.checks.map((check) => average(check, key))]),
+      ["From", ...(several ? timed.map((check) => esc(check.name)) : ["Answers in"])],
+      places.map((key) => [place(key), ...timed.map((check) => average(check, key))]),
     ),
   );
 }
