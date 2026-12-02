@@ -50,9 +50,9 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss(), shortLinksInDev],
     server: {
-      // Each repository's dev server has its own port (design.md, under
-      // Repositories): land's is 4321, set in package.json. When it is
-      // taken, the server stops rather than moving onto another site's.
+      // Each of our sites has its own port in dev: land's is 4321, set in
+      // package.json. When it is taken, the server stops rather than
+      // moving onto another site's.
       strictPort: true,
       // Service Status' figures come from api.quack.host, which answers
       // only to pages on quack.host and status.quack.host. In dev the page
