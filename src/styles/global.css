@@ -550,29 +550,33 @@ html[data-theme="light"] main {
 }
 
 /*
- * The arrow is drawn on squares of 2px. On a display scaled to 125%, 175%
- * or 225% that is not a whole number of the screen's own pixels, so each
- * square came out a pixel wider or narrower, and differently in every
- * place the arrow stood. On those displays the drawing is brought down to
- * the nearest size at which a square is whole pixels. Its box stays 20px,
- * so nothing around it moves.
+ * The arrow is drawn on squares of 2px, and so are Service Status' place
+ * tiles. On a display scaled to 125%, 175% or 225% that is not a whole
+ * number of the screen's own pixels, so each square came out a pixel wider
+ * or narrower, and differently in every place the drawing stood. On those
+ * displays the drawing is brought down to the nearest size at which a
+ * square is whole pixels. Its box keeps its size, so nothing around it
+ * moves.
  */
 @media (resolution: 1.25dppx) {
-  .pixel-arrow > path {
+  .pixel-arrow > path,
+  .pixel-tile > path {
     transform: scale(0.8);
     transform-origin: center;
   }
 }
 
 @media (resolution: 1.75dppx) {
-  .pixel-arrow > path {
+  .pixel-arrow > path,
+  .pixel-tile > path {
     transform: scale(calc(6 / 7));
     transform-origin: center;
   }
 }
 
 @media (resolution: 2.25dppx) {
-  .pixel-arrow > path {
+  .pixel-arrow > path,
+  .pixel-tile > path {
     transform: scale(calc(8 / 9));
     transform-origin: center;
   }

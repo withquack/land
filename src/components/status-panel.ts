@@ -10,6 +10,7 @@
  * from the figures it fetches (status-list.astro).
  */
 import type { Check, Load, Machine, State } from "../data/status";
+import { placeTile } from "./status-places";
 
 export const states: Record<State, { label: string; tag: string }> = {
   up: { label: "Up", tag: "bg-green-70 text-green-20" },
@@ -361,7 +362,8 @@ function outagesSection(machine: Machine) {
 
 /**
  * Each place's average answer over the days it has figures for, a place to a row, so the table is as narrow as its
- * checks are few and fits a phone: "From New York, answers in 296 ms".
+ * checks are few and fits a phone: "From New York, answers in 296 ms". Each place has its tile beside its name, so
+ * every cell's line is the tile's 32px, and a row 64px with its hairline.
  */
 function responseSection(machine: Machine) {
   const places = [...new Set(machine.checks.flatMap((check) => check.days.flatMap((entry) => Object.keys(entry.response))))];
@@ -377,7 +379,10 @@ function responseSection(machine: Machine) {
     "How fast it answers, on average",
     table(
       ["From", ...(several ? timed.map((check) => esc(check.name)) : ["Answers in"])],
-      places.map((key) => [place(key), ...timed.map((check) => average(check, key))]),
+      places.map((key) => [
+        `<span class="flex h-8 items-center gap-3">${placeTile(key)}${place(key)}</span>`,
+        ...timed.map((check) => `<span class="flex h-8 items-center">${average(check, key)}</span>`),
+      ]),
     ),
   );
 }
