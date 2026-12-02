@@ -77,17 +77,17 @@ const legend = [
 </div>
 
 <style>
-  /* The line under the last row, its pixel given back from the row's padding. */
-  [data-list] > :global(details:last-of-type) {
-    border-bottom: 1px solid var(--border-color-subtle);
+  /*
+   * Lines only between rows: the list's own edges are its fill, as a
+   * surface's are. The first row has no line above it, so it takes the
+   * line's pixel back into its padding and stays 116px.
+   */
+  [data-list] > :global(details:first-of-type) {
+    border-top-width: 0;
   }
 
-  [data-list] > :global(details:last-of-type:not([open]) > summary) {
-    padding-bottom: calc(1rem - 1px);
-  }
-
-  [data-list] > :global(details:last-of-type > [data-panel]) {
-    padding-bottom: calc(2rem - 1px);
+  [data-list] > :global(details:first-of-type > summary) {
+    padding-top: 1rem;
   }
 
   /* Where the browser supports it, ease a row open and closed, as the answers under Questions do. */
