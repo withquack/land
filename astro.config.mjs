@@ -50,11 +50,15 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss(), shortLinksInDev],
     server: {
+      // Each repository's dev server has its own port (design.md, under
+      // Repositories): land's is 4321, set in package.json. When it is
+      // taken, the server stops rather than moving onto another site's.
+      strictPort: true,
       // Service Status' figures come from api.quack.host, which answers
       // only to pages on quack.host. In dev the page asks the dev server,
       // which asks the API: api.quack.host, or a copy of the api
       // repository running on this computer, to try a change to both
-      // before either is deployed (STATUS_API=http://localhost:8787).
+      // before either is deployed (STATUS_API=http://localhost:8080).
       proxy: {
         "/api/service-status/": {
           target: process.env.STATUS_API ?? "https://api.quack.host",
