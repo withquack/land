@@ -39,8 +39,18 @@ export const links = {
   discord: "https://discord.gg/asMbYVQkWA",
   /** Where the code of these sites is kept, in the open. */
   github: "https://github.com/withquack",
-  /** HetrixTools status page shown on /service-status. */
-  statusEmbed: "https://wl.hetrixtools.com/r/e8b1f3172d6e054d8bf49a3e03ed5358/",
+  /**
+   * The figures on /service-status, from the api repository. It answers
+   * only to pages on quack.host; the dev server passes it through as
+   * /api/service-status/ (see astro.config.mjs).
+   */
+  statusApi: "https://api.quack.host/service-status",
+  /**
+   * HetrixTools' own status page: the way in when the figures do not
+   * arrive. To move to uptime.quack.host (design's plan for Service
+   * Status, step 8).
+   */
+  statusPage: "https://wl.hetrixtools.com/r/e8b1f3172d6e054d8bf49a3e03ed5358/",
 } as const;
 
 /**

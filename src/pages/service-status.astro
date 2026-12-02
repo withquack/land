@@ -6,8 +6,17 @@ import Icon from "../components/icon.astro";
 import Lead from "../components/lead.astro";
 import PlaneGraphic from "../components/plane-graphic.astro";
 import Section from "../components/section.astro";
+import StatusList from "../components/status-list.astro";
 import { planeFeatures, type PlaneFeature } from "../data/plane";
 import { links } from "../data/site";
+import { machinesAtBuild } from "../data/status";
+
+/*
+ * Whether we are up: every machine, with its figures from api.quack.host,
+ * which takes them from HetrixTools and New Relic. The machines are asked
+ * for when the site is built, so each has its row from the first frame.
+ */
+const machines = await machinesAtBuild();
 
 /*
  * Where to look when this page says we are up and a server still is not.
@@ -24,19 +33,19 @@ const screenOf = (id: PlaneFeature["id"]) => {
 const next = [
   {
     where: "Its console",
-    text: "The last lines of the log say why the server stopped, as in this one, where a plugin needs a newer Java. Start is on the same screen.",
+    text: "The last lines of the log say why it stopped, as in this one, where a plugin needs a newer Java.",
     show: "What the console looks like",
     screen: screenOf("console"),
   },
   {
     where: "Its backups",
-    text: "If it broke after an update, a new plugin or a new mod, restore the backup from before the change. Worlds, configs and mods come back together.",
+    text: "If it broke after a change, restore the backup from before it. Worlds, configs and mods come back together.",
     show: "What the backups screen looks like",
     screen: screenOf("backups"),
   },
   {
     where: "The flock",
-    text: "Still stuck? Bring the log's last lines to our Discord, where fellow server administrators have probably met the same error.",
+    text: "Still stuck? Fellow server administrators have probably met the same error.",
     link: "Ask our Discord flock",
     href: links.discord,
   },
@@ -45,49 +54,26 @@ const next = [
 
 <Layout
   title="Service Status"
-  description="Whether QuackHost is up, and how it has been, measured from outside our network."
+  description="Whether QuackHost is up, checked every minute from outside our network, and each machine's load over the last 24 hours."
 >
-  <Lead
-    title="Service Status"
-    lead="Whether we are up, and how we have been."
-  />
+  <Lead title="Service Status" />
 
   <section>
-    <div class="shell grid-16 gap-y-12 pb-12 pt-8 lg:pb-20">
+    <div class="shell grid-16 gap-y-12 pb-12 pt-2 lg:pb-20">
       <div class="col-span-full lg:col-span-10">
-        <h2 class="type-heading-04">Uptime</h2>
-        <p class="mt-2 max-w-[40rem] text-pretty text-secondary">
-          Measured from outside our network by HetrixTools, an independent
-          monitor, so it keeps reporting even if we do not.
-        </p>
-
-        <script
-          is:inline
-          src="https://static.hetrix.io/iframeResizer/iframeResizer.min.js"
-        ></script>
         <!--
-          The HetrixTools page is light-themed and cannot be styled from
-          here, so the filter flips it to match this site: white becomes the
-          page's dark gray and the hues are turned back to what they were.
-          Remove the filter if the status page is ever switched to a dark
-          theme in HetrixTools.
+          The line under the title is the answer, written in when the
+          figures arrive. Its box holds two lines on a phone and one from
+          672px, so the answer takes the room the words before it did.
         -->
-        <iframe
-          class="htframe mt-6 min-h-[28rem] w-full border-0 [filter:invert(0.914)_hue-rotate(180deg)]"
-          title="QuackHost uptime"
-          src={links.statusEmbed}
-          scrolling="no"
-          sandbox="allow-scripts allow-same-origin allow-popups"
-          onload="iFrameResize([{log:false}],'.htframe')"
-        ></iframe>
-
-        <p class="mt-6 text-secondary">
-          Not loading?{" "}
-          <a href={links.statusEmbed} class="link">
-            Open the status page
-          </a>{" "}
-          on HetrixTools.
+        <p
+          data-status-summary
+          aria-live="polite"
+          class="min-h-14 max-w-[44rem] text-pretty type-heading-03 text-secondary md:min-h-7 2xl:min-h-8"
+        >
+          Whether we are up, and how we have been.
         </p>
+        <StatusList machines={machines} />
       </div>
 
       <div id="resources" class="col-span-full lg:col-span-6">
@@ -113,7 +99,7 @@ const next = [
   <Section
     id="yours"
     title="If we are up and your server is not"
-    lead="Then the cause is on the server itself. These are the places to look, in the order to try them."
+    lead="Then the cause is on the server itself."
   >
     <table class="w-full border-collapse border-b border-subtle text-left">
       <thead class="sr-only md:not-sr-only">
