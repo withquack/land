@@ -1,7 +1,7 @@
 ---
 import Icon from "./icon.astro";
 import StatusRow from "./status-row.astro";
-import { inDevelopment } from "./status-panel";
+import { forDevelopment } from "./status-panel";
 import { links } from "../data/site";
 import type { Machine } from "../data/status";
 
@@ -15,8 +15,8 @@ import type { Machine } from "../data/status";
  * the end of its list when the figures arrive. What a row shows opened is
  * drawn by status-panel.ts.
  *
- * What customers use comes first; what no customer uses yet, as teal and
- * livery, is a list of its own under "In development". A search over both
+ * What customers rely on comes first; what we develop on, as teal and
+ * livery, is a list of its own under "For development". A search over both
  * hides the rows whose name and place do not hold what is typed.
  */
 interface Props {
@@ -24,8 +24,8 @@ interface Props {
 }
 
 const { machines } = Astro.props;
-const used = machines.filter((machine) => !inDevelopment(machine.name));
-const developing = machines.filter((machine) => inDevelopment(machine.name));
+const used = machines.filter((machine) => !forDevelopment(machine.name));
+const developing = machines.filter((machine) => forDevelopment(machine.name));
 
 /** What each day's bar means, in the colours the script gives it. */
 const legend = [
@@ -84,8 +84,10 @@ const legend = [
   <p data-none aria-live="polite" class="mt-4 text-secondary" hidden></p>
 
   <section data-developing class="mt-8" hidden={developing.length === 0}>
-    <h2 class="type-heading-02">In development</h2>
-    <p class="mt-1 type-body-01 text-secondary">No customer uses these yet.</p>
+    <h2 class="type-heading-02">For development</h2>
+    <p class="mt-1 type-body-01 text-secondary">
+      Where QuackPlane is designed and tried out. No customer's server depends on them.
+    </p>
     <div data-list data-developing-list class="mt-4">
       {developing.map((machine) => <StatusRow machine={machine} />)}
     </div>
@@ -156,7 +158,7 @@ const legend = [
   import {
     about,
     countedFrom,
-    inDevelopment,
+    forDevelopment,
     minute,
     panel,
     percent,
@@ -400,8 +402,8 @@ const legend = [
   }
 
   function sentence(status: ServiceStatus) {
-    // What customers use: what is in development is listed apart, and left out here.
-    const all = status.machines.filter((machine) => !inDevelopment(machine.name));
+    // What customers rely on: what we develop on is listed apart, and left out here.
+    const all = status.machines.filter((machine) => !forDevelopment(machine.name));
     const down = all.filter((machine) => machine.state === "down");
     const maintenance = all.filter((machine) => machine.state === "maintenance");
     if (down.length) return `${names(down, all.length)} ${down.length === 1 ? "is" : "are"} down.`;
@@ -409,7 +411,7 @@ const legend = [
       return `${names(maintenance, all.length)} ${maintenance.length === 1 ? "is" : "are"} in maintenance.`;
     }
     if (all.length && all.every((machine) => machine.state === "up")) {
-      return status.machines.every((machine) => machine.state === "up") ? "Everything is up." : "Everything customers use is up.";
+      return status.machines.every((machine) => machine.state === "up") ? "Everything is up." : "Everything customers rely on is up.";
     }
     return "Everything that is checked is up.";
   }
@@ -461,7 +463,7 @@ const legend = [
     const shown = new Set<Element>();
     const counts = new Map<HTMLElement, number>();
     status.machines.forEach((machine) => {
-      const list = inDevelopment(machine.name) ? developing : used;
+      const list = forDevelopment(machine.name) ? developing : used;
       const index = counts.get(list) ?? 0;
       counts.set(list, index + 1);
       const row = rowFor(machine, list, index);
@@ -478,7 +480,7 @@ const legend = [
 
   /* ------------------------------------------------------------------
    * The search: a row shows while its name or its place holds what is
-   * typed, in any case. In development's heading shows while a row of it
+   * typed, in any case. For development's heading shows while a row of it
    * does; when nothing is found, a line says so where the rows were.
    * ---------------------------------------------------------------- */
 

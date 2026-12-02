@@ -9,7 +9,7 @@
  * it out of sight until the page has fresh figures), and in the page,
  * from the figures it fetches (status-list.astro).
  */
-import { inDevelopment as developing, machineWhere } from "../data/machines";
+import { forDevelopment as developedOn, machineWhere } from "../data/machines";
 import type { Check, Load, Machine, State } from "../data/status";
 import { placeTile } from "./status-places";
 
@@ -21,10 +21,10 @@ export const states: Record<State, { label: string; tag: string }> = {
 };
 
 /**
- * What no customer uses yet, as teal and livery: listed apart, under "In development", and left out of the line that
- * says whether everything customers use is up.
+ * What we develop on, as teal and livery: anyone may open it, but no customer's server depends on it. Listed apart,
+ * under "For development", and left out of the line that says whether everything customers rely on is up.
  */
-export const inDevelopment = (name: string) => developing.includes(name.toLowerCase());
+export const forDevelopment = (name: string) => developedOn.includes(name.toLowerCase());
 
 /**
  * What a row says beside its name: where a machine of ours is; a site says nothing. The country is apart, as
