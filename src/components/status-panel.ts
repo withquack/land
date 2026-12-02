@@ -240,14 +240,15 @@ function chart(spec: Chart) {
     })
     .join("; ");
 
-  // 20 + 4 + 20 for the name and the figures, 8 + 64 + 4 + 16 for the chart and its times: 136px.
+  // 20 + 4 + 20 for the name and the figures, 8 + 64 + 4 + 16 for the chart and its times: 136px. The scale's column
+  // is as wide on every chart, room for its longest figure, 500 KiB/s, so the four charts start at one line.
   return `<figure data-chart class="min-w-0">
     <figcaption>
       <span class="block type-heading-01">${spec.label}</span>
       <span class="mt-1 flex h-5 gap-4 whitespace-nowrap type-body-01 tabular-nums text-secondary">${readouts}</span>
     </figcaption>
-    <div class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2">
-      <div class="flex h-16 flex-col justify-between text-right text-[0.75rem] leading-none tracking-[0.32px] text-helper" aria-hidden="true">
+    <div class="mt-2 grid grid-cols-[4rem_minmax(0,1fr)] gap-x-2">
+      <div class="flex h-16 flex-col justify-between whitespace-nowrap text-right text-[0.75rem] leading-none tracking-[0.32px] text-helper" aria-hidden="true">
         <span>${spec.format(spec.top).replace(/\.0(?=\D)/, "")}</span><span>0</span>
       </div>
       <div data-plot class="relative h-16 touch-pan-y">
@@ -358,7 +359,10 @@ function outagesSection(machine: Machine) {
   );
 }
 
-/** Each place's average answer over the days it has figures for. */
+/**
+ * Each place's average answer over the days it has figures for, a place to a row, so the table is as narrow as its
+ * checks are few and fits a phone: "From New York, answers in 296 ms".
+ */
 function responseSection(machine: Machine) {
   const places = [...new Set(machine.checks.flatMap((check) => check.days.flatMap((entry) => Object.keys(entry.response))))];
   if (!places.length) return "";
@@ -370,8 +374,8 @@ function responseSection(machine: Machine) {
   return section(
     "How fast it answers, on average",
     table(
-      [...(several ? ["Check"] : []), ...places.map(place)],
-      machine.checks.map((check) => [...(several ? [esc(check.name)] : []), ...places.map((key) => average(check, key))]),
+      ["From", ...(several ? machine.checks.map((check) => esc(check.name)) : ["Answers in"])],
+      places.map((key) => [place(key), ...machine.checks.map((check) => average(check, key))]),
     ),
   );
 }

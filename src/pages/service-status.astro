@@ -62,17 +62,24 @@ const next = [
     <div class="shell grid-16 gap-y-12 pb-12 pt-2 lg:pb-20">
       <div class="col-span-full lg:col-span-10">
         <!--
-          The line under the title is the answer, written in when the
-          figures arrive. Its box holds two lines on a phone and one from
-          672px, so the answer takes the room the words before it did.
+          The line under the title is the answer, and the one under it when
+          the figures are from, both written in when the figures arrive.
+          Their box holds the words before them, two lines on a phone and
+          one from 672px, and an empty line under: 56 or 28px, 32 from
+          1584px, then 8 and 24. A shorter answer leaves its room below
+          both, so the time stays beside the answer and nothing under it
+          moves.
         -->
-        <p
-          data-status-summary
-          aria-live="polite"
-          class="min-h-14 max-w-[44rem] text-pretty type-heading-03 text-secondary md:min-h-7 2xl:min-h-8"
-        >
-          Whether we are up, and how we have been.
-        </p>
+        <div class="min-h-22 md:min-h-15 2xl:min-h-16">
+          <p
+            data-status-summary
+            aria-live="polite"
+            class="max-w-[44rem] text-pretty type-heading-03 text-secondary"
+          >
+            Whether we are up, and how we have been.
+          </p>
+          <p data-checked class="mt-2 max-w-[40rem] text-pretty text-secondary"></p>
+        </div>
         <StatusList machines={machines} />
       </div>
 

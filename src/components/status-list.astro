@@ -29,7 +29,6 @@ const legend = [
 ---
 
 <div data-status>
-  <p data-checked class="mt-2 min-h-6 max-w-[40rem] text-pretty text-secondary"></p>
   <noscript>
     <p class="max-w-[40rem] text-pretty text-secondary">
       The figures are fetched by JavaScript, so without it they are only on <a
@@ -141,7 +140,8 @@ const legend = [
   const list = root.querySelector<HTMLElement>("[data-list]")!;
   const pattern = root.querySelector<HTMLTemplateElement>("template[data-row]")!;
   const summary = document.querySelector<HTMLElement>("[data-status-summary]");
-  const checked = root.querySelector<HTMLElement>("[data-checked]")!;
+  // The answer and when the figures are from are under the page's title, above the list.
+  const checked = document.querySelector<HTMLElement>("[data-checked]")!;
   const hetrix = `<a href="${links.statusPage}" class="link">HetrixTools' own page</a>`;
 
   /* ------------------------------------------------------------------
@@ -174,18 +174,33 @@ const legend = [
     : uptime >= 99 ? "bg-support-warning data-point:bg-[#fddc69]"
     : "bg-support-error data-point:bg-red-40";
 
+  /** A figure and the words after it, as "100%" and " since 29 Nov". */
+  type Figure = { value: string; words: string };
+
+  /** Writes a figure in primary text, as the charts write theirs, and its words in the line's own. */
+  function writeFigure(box: Element, figure: Figure) {
+    if (!figure.value) {
+      box.textContent = figure.words;
+      return;
+    }
+    const value = document.createElement("span");
+    value.className = "text-primary";
+    value.textContent = figure.value;
+    box.replaceChildren(value, figure.words);
+  }
+
   /** A day as its bar reads when pointed at: its date, in UTC as the bars are, and its figure. */
-  function dayReading(entry: Day) {
+  function dayReading(entry: Day): { date: string; figure: Figure } {
     const date =
       entry.date.getUTCFullYear() === new Date().getUTCFullYear() ? utcDay.format(entry.date) : utcDayInYear.format(entry.date);
     const figure =
-      entry.uptime === null ? "No figures"
-      : `${percent(entry.uptime)}${entry.outages ? `, ${plural(entry.outages, "outage")}` : ""}`;
+      entry.uptime === null ? { value: "", words: "No figures" }
+      : { value: percent(entry.uptime), words: entry.outages ? `, ${plural(entry.outages, "outage")}` : "" };
     return { date, figure };
   }
 
   /** Each row's days, what its last line says when no day is pointed at, and the day that is. */
-  const strips = new WeakMap<Element, { days: Day[]; since: string; uptime: string; at: number | null }>();
+  const strips = new WeakMap<Element, { days: Day[]; since: string; uptime: Figure; at: number | null }>();
 
   /** Reads a day into the row's last line in place of its since and uptime, or with null puts them back. */
   function readDay(strip: Element, index: number | null) {
@@ -199,13 +214,13 @@ const legend = [
     const right = row.querySelector("[data-uptime]")!;
     if (index === null) {
       left.textContent = kept.since;
-      right.textContent = kept.uptime;
+      writeFigure(right, kept.uptime);
       return;
     }
     (bars[index] as HTMLElement).dataset.point = "";
     const day = dayReading(kept.days[index]);
     left.textContent = day.date;
-    right.textContent = day.figure;
+    writeFigure(right, day.figure);
   }
 
   function fillRow(row: HTMLDetailsElement, machine: Machine) {
@@ -245,9 +260,8 @@ const legend = [
       days,
       since: from ? `Since ${when(from)}` : "",
       uptime:
-        uptime === null || !counted.length ? ""
-        : start ? `${percent(uptime)} since ${utcDay.format(start)}`
-        : `${percent(uptime)} over 30 days`,
+        uptime === null || !counted.length ? { value: "", words: "" }
+        : { value: percent(uptime), words: start ? ` since ${utcDay.format(start)}` : " over 30 days" },
       at: strips.get(strip)?.at ?? null,
     });
     readDay(strip, strips.get(strip)!.at);
