@@ -114,8 +114,9 @@ const legend = [
   import { links } from "../data/site";
   import { rowId, type Machine, type ServiceStatus } from "../data/status";
   import {
-    aboutMachine,
+    about,
     countedFrom,
+    isInternal,
     minute,
     panel,
     percent,
@@ -157,11 +158,11 @@ const legend = [
       row.id = rowId(machine.name);
       row.dataset.machine = machine.name;
       row.querySelector("[data-name]")!.textContent = machine.name;
-      const about = aboutMachine(machine.name);
+      const words = about(machine.name);
       const where = row.querySelector("[data-where]")!;
       const country = where.querySelector("[data-country]")!;
-      country.textContent = about.country;
-      where.replaceChildren(about.city, country);
+      country.textContent = words.country;
+      where.replaceChildren(words.city, country);
       if (location.hash.slice(1) === row.id) row.open = true;
     }
     if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
@@ -354,14 +355,17 @@ const legend = [
   }
 
   function sentence(status: ServiceStatus) {
-    const all = status.machines;
+    // What customers use: a test machine or an internal site says what it is on its row, and is left out here.
+    const all = status.machines.filter((machine) => !isInternal(machine.name));
     const down = all.filter((machine) => machine.state === "down");
     const maintenance = all.filter((machine) => machine.state === "maintenance");
     if (down.length) return `${names(down, all.length)} ${down.length === 1 ? "is" : "are"} down.`;
     if (maintenance.length) {
       return `${names(maintenance, all.length)} ${maintenance.length === 1 ? "is" : "are"} in maintenance.`;
     }
-    if (all.length && all.every((machine) => machine.state === "up")) return "Everything is up.";
+    if (all.length && all.every((machine) => machine.state === "up")) {
+      return status.machines.every((machine) => machine.state === "up") ? "Everything is up." : "Everything customers use is up.";
+    }
     return "Everything that is checked is up.";
   }
 

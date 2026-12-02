@@ -9,7 +9,7 @@
  * it out of sight until the page has fresh figures), and in the page,
  * from the figures it fetches (status-list.astro).
  */
-import { machines } from "../data/machines";
+import { internalSites, machines } from "../data/machines";
 import type { Check, Load, Machine, State } from "../data/status";
 import { placeTile } from "./status-places";
 
@@ -20,14 +20,19 @@ export const states: Record<State, { label: string; tag: string }> = {
   paused: { label: "Not checked", tag: "bg-gray-70 text-gray-10" },
 };
 
+/** A test machine, or a site only we use: marked on its row, and left out of the line that says whether we are up. */
+export const isInternal = (name: string) =>
+  machines[name.toLowerCase()]?.test === true || internalSites.includes(name.toLowerCase());
+
 /**
- * What a machine's row says beside its name: where it is, and first that it is a test machine, when no customer's
- * server is on it. A site has no place of its own, and says nothing. The country is apart, as `country`, for the row
- * to leave out on a phone, where the line has room for the city only: "Test machine in Frankfurt", then ", Germany".
+ * What a row says beside its name: for a machine, where it is, and first that it is a test machine, when no
+ * customer's server is on it; for a site only we use, that it is internal; for any other site, nothing. The country
+ * is apart, as `country`, for the row to leave out on a phone, where the line has room for the city only: "Test
+ * machine in Frankfurt", then ", Germany".
  */
-export function aboutMachine(name: string) {
+export function about(name: string) {
   const machine = machines[name.toLowerCase()];
-  if (!machine) return { city: "", country: "" };
+  if (!machine) return { city: isInternal(name) ? "Internal" : "", country: "" };
   const comma = machine.where.lastIndexOf(", ");
   const city = comma === -1 ? machine.where : machine.where.slice(0, comma);
   const country = comma === -1 ? "" : machine.where.slice(comma);
