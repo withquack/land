@@ -315,7 +315,8 @@ function loadSection(charts: Chart[]) {
 }
 
 function outagesSection(machine: Machine) {
-  const several = machine.checks.length > 1;
+  // Which check each was on, when the machine's checks have names to tell them apart.
+  const several = new Set(machine.checks.map((check) => check.name)).size > 1;
   const outages = machine.checks
     .flatMap((check) => check.outages.map((outage) => ({ ...outage, check: check.name })))
     .sort((a, b) => (a.start < b.start ? 1 : -1));
@@ -327,21 +328,37 @@ function outagesSection(machine: Machine) {
       `<p class="mt-2 text-secondary">${from ? `None since ${utcDay.format(from)}.` : "None."}</p>`,
     );
   }
+  // Most are outages, so what kind each was is only said when some was planned maintenance.
+  const planned = outages.some((outage) => outage.maintenance);
   return section(
     "Outages in the last 30 days",
     table(
-      ["Started", "Lasted", ...(several ? ["Check"] : []), "Kind"],
+      ["Started", "Ended", "Lasted", ...(several ? ["Check"] : []), ...(planned ? ["Kind"] : [])],
       outages.map((outage) => {
-        const length = (outage.end ? Date.parse(outage.end) : Date.now()) - Date.parse(outage.start);
+        const start = new Date(outage.start);
+        const end = outage.end ? new Date(outage.end) : null;
+        const length = (end ?? new Date()).getTime() - start.getTime();
         return [
-          when(outage.start),
-          outage.end ? lasted(length) : `Not over: ${lasted(length)} so far`,
+          moment(start),
+          end ? (end.toDateString() === start.toDateString() ? time.format(end) : moment(end, true)) : "Not yet",
+          end ? lasted(length) : `${lasted(length)} so far`,
           ...(several ? [esc(outage.check)] : []),
-          outage.maintenance ? "Planned maintenance" : "Outage",
+          ...(planned ? [outage.maintenance ? "Planned maintenance" : "Outage"] : []),
         ];
       }),
     ),
   );
+}
+
+/**
+ * When an outage started or ended, in the reader's own time and always to the minute: 14:02 today, 29 Nov, 23:51
+ * this year, 29 Dec 2025, 23:51 before. An end on another day than its start always says its day.
+ */
+function moment(date: Date, withDay = false) {
+  const now = new Date();
+  if (!withDay && date.toDateString() === now.toDateString()) return time.format(date);
+  const onDay = date.getFullYear() === now.getFullYear() ? day.format(date) : dayInYear.format(date);
+  return `${onDay}, ${time.format(date)}`;
 }
 
 /**
