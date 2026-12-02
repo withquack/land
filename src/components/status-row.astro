@@ -12,6 +12,11 @@ import { rowId, type Machine } from "../data/status";
  * The row is 116px tall closed, its hairline included: 15 + 24 + 8 + 24 +
  * 8 + 20 + 16, plus the line, so the rows under it stay on whole pixels.
  *
+ * Its last line says, on the left, since when it is down, or back up after
+ * an outage, and on the right its uptime. Pointing at a day's bar reads
+ * that day in the same two places, its date and its figure, as pointing at
+ * a chart reads the chart, and lights the bar one step.
+ *
  * Its panel, what it shows opened, is drawn from the figures the API had
  * when the site was built, and kept out of sight (data-stale) until the
  * page has fresh ones: an old figure is never shown, but a row opened from
@@ -55,7 +60,7 @@ try {
     </span>
     <span
       data-days
-      class="mt-2 grid h-6 grid-cols-[repeat(30,minmax(0,1fr))]"
+      class="mt-2 grid h-6 touch-pan-y grid-cols-[repeat(30,minmax(0,1fr))]"
     >
       {Array.from({ length: 30 }, () => <span class="bg-gray-70" />)}
     </span>
@@ -83,17 +88,28 @@ try {
    * is the room left rounded down to whole screen pixels, and the row's
    * lines take the width of the 30 of them, which is at most 30 screen
    * pixels short of the row's, so its name, state and figures still end
-   * where the bars do.
+   * where the bars do. The panel takes the same width, so its tables and
+   * charts end there too: it is as wide as the row, less its padding of 1rem
+   * a side, which it adds back.
    */
   [data-days] {
     column-gap: 2px;
   }
 
   @supports (width: round(down, 1px, 1px)) {
-    [data-lines] {
+    [data-lines],
+    [data-panel] {
       --gap: max(var(--dp, 1px), round(nearest, 2px, var(--dp, 1px)));
+    }
+
+    [data-lines] {
       --bar: round(down, calc((100% - 29 * var(--gap)) / 30), var(--dp, 1px));
       width: calc(30 * var(--bar) + 29 * var(--gap));
+    }
+
+    [data-panel] {
+      --bar: round(down, calc((100% - 2rem - 29 * var(--gap)) / 30), var(--dp, 1px));
+      width: calc(30 * var(--bar) + 29 * var(--gap) + 2rem);
     }
 
     [data-days] {

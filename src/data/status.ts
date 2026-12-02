@@ -41,8 +41,6 @@ export type Check = {
   uptime: number | null;
   /** The last 30 days, oldest first; response times in milliseconds, by the place that checked. */
   days: { date: string; uptime: number | null; outages: number; response: Record<string, number> }[];
-  /** Oldest first, this month included. */
-  months: { month: string; uptime: number | null }[];
   /** The last 30 days', newest first. */
   outages: { start: string; end: string | null; maintenance: boolean }[];
 };

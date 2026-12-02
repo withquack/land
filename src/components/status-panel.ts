@@ -1,7 +1,7 @@
 /**
  * Service Status' words and figures, and what an opened machine shows:
- * its load over the last 24 hours, its outages, its uptime month by month
- * and how fast it answers, as design's plan for Service Status has it.
+ * its outages, how fast it answers and its load over the last 24 hours,
+ * as design's plan for Service Status has it.
  *
  * Plain functions that return HTML, so the same drawing is made in two
  * places: when the site is built, from the figures the API had then, to
@@ -34,7 +34,7 @@ export const time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 const dayInYear = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 export const utcDay = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const utcMonth = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+export const utcDayInYear = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** A moment in the reader's own time: 14:02 today, 29 Nov, 23:51 this year, 18 Nov 2025 before. */
 export function when(iso: string) {
@@ -105,7 +105,10 @@ export const last = (values: (number | null)[]) => [...values].reverse().find((v
  * A machine's figures, from its checks
  * ------------------------------------------------------------------- */
 
-/** The last 30 days to today, in UTC as HetrixTools counts them: each day's worst uptime of the machine's checks. */
+/**
+ * The last 30 days to today, in UTC as HetrixTools counts them: each day's worst uptime of the machine's checks, null
+ * on a day HetrixTools has no figures for, as before a check was made or while it was not checking.
+ */
 export function thirtyDays(machine: Machine) {
   const today = new Date();
   return Array.from({ length: 30 }, (_, index) => {
@@ -120,13 +123,27 @@ export function thirtyDays(machine: Machine) {
   });
 }
 
-/** Down since the first check went down; up since the last one came back. */
+/**
+ * The first of the 30 days with figures, when some of them have none: the row's uptime and its outages are counted
+ * from then. Null when every day has figures, or none has.
+ */
+export function countedFrom(days: ReturnType<typeof thirtyDays>) {
+  const counted = days.filter((entry) => entry.uptime !== null);
+  return counted.length && counted.length < days.length ? counted[0].date : null;
+}
+
+/**
+ * Down since the first check went down; up since the last one came back, but only from an outage in the last 30 days.
+ * Without one it would be when the check began, or a date older than any figure on the page, and the row's uptime
+ * already says it better.
+ */
 export function since(machine: Machine) {
   const times = machine.checks
     .filter((check) => check.state === machine.state && check.since)
     .map((check) => check.since!)
     .sort();
   if (!times.length || machine.state === "paused") return null;
+  if (machine.state === "up" && !machine.checks.some((check) => check.outages.length)) return null;
   return machine.state === "down" ? times[0] : times[times.length - 1];
 }
 
@@ -317,7 +334,12 @@ function outagesSection(machine: Machine) {
     .flatMap((check) => check.outages.map((outage) => ({ ...outage, check: check.name })))
     .sort((a, b) => (a.start < b.start ? 1 : -1));
   if (!outages.length) {
-    return section("Outages in the last 30 days", `<p class="mt-2 text-secondary">None.</p>`);
+    // Said as far back as there are figures, as the row's uptime is.
+    const from = countedFrom(thirtyDays(machine));
+    return section(
+      "Outages in the last 30 days",
+      `<p class="mt-2 text-secondary">${from ? `None since ${utcDay.format(from)}.` : "None."}</p>`,
+    );
   }
   return section(
     "Outages in the last 30 days",
@@ -333,33 +355,6 @@ function outagesSection(machine: Machine) {
         ];
       }),
     ),
-  );
-}
-
-/** The last twelve months, this one included, each the worst of the machine's checks; a month with none says so. */
-function monthsSection(machine: Machine) {
-  const now = new Date();
-  const months = Array.from({ length: 12 }, (_, index) => {
-    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + index, 1));
-    const key = date.toISOString().slice(0, 7);
-    return {
-      date,
-      uptime: worst(machine.checks.map((check) => check.months.find((month) => month.month === key)?.uptime ?? null)),
-    };
-  });
-  const first = months.findIndex((month) => month.uptime !== null);
-  if (first === -1) return "";
-  return section(
-    "Uptime by month",
-    `<dl class="mt-4 grid grid-cols-3 gap-4 md:grid-cols-6">${months
-      .slice(first)
-      .map(
-        (month) => `<div>
-          <dt class="type-label-01 text-helper">${utcMonth.format(month.date)}</dt>
-          <dd class="mt-1 type-code-02 ${month.uptime === null ? "text-helper" : ""}">${month.uptime === null ? "No figures" : percent(month.uptime)}</dd>
-        </div>`,
-      )
-      .join("")}</dl>`,
   );
 }
 
@@ -391,7 +386,6 @@ export function panel(machine: Machine) {
   const html = [
     outagesSection(machine),
     machine.checks.length > 1 ? checksSection(machine) : "",
-    monthsSection(machine),
     responseSection(machine),
     charts.length ? loadSection(charts) : "",
   ].join("");

@@ -115,6 +115,7 @@ const legend = [
   import { links } from "../data/site";
   import { rowId, type Machine, type ServiceStatus } from "../data/status";
   import {
+    countedFrom,
     minute,
     panel,
     percent,
@@ -126,6 +127,7 @@ const legend = [
     thirtyDays,
     time,
     utcDay,
+    utcDayInYear,
     when,
     worst,
     last,
@@ -159,6 +161,53 @@ const legend = [
     return row;
   }
 
+  type Day = ReturnType<typeof thirtyDays>[number];
+
+  /*
+   * Each day's fill, as the legend has it, and the step lighter it takes
+   * while pointed at. Carbon's Yellow 20 is written out: global.css has no
+   * yellow but the support colour.
+   */
+  const fill = (uptime: number | null) =>
+    uptime === null ? "bg-gray-70 data-point:bg-gray-60"
+    : uptime >= 100 ? "bg-support-success data-point:bg-green-30"
+    : uptime >= 99 ? "bg-support-warning data-point:bg-[#fddc69]"
+    : "bg-support-error data-point:bg-red-40";
+
+  /** A day as its bar reads when pointed at: its date, in UTC as the bars are, and its figure. */
+  function dayReading(entry: Day) {
+    const date =
+      entry.date.getUTCFullYear() === new Date().getUTCFullYear() ? utcDay.format(entry.date) : utcDayInYear.format(entry.date);
+    const figure =
+      entry.uptime === null ? "No figures"
+      : `${percent(entry.uptime)}${entry.outages ? `, ${plural(entry.outages, "outage")}` : ""}`;
+    return { date, figure };
+  }
+
+  /** Each row's days, what its last line says when no day is pointed at, and the day that is. */
+  const strips = new WeakMap<Element, { days: Day[]; since: string; uptime: string; at: number | null }>();
+
+  /** Reads a day into the row's last line in place of its since and uptime, or with null puts them back. */
+  function readDay(strip: Element, index: number | null) {
+    const kept = strips.get(strip);
+    if (!kept) return;
+    const bars = strip.children;
+    if (kept.at !== null) delete (bars[kept.at] as HTMLElement).dataset.point;
+    kept.at = index;
+    const row = strip.closest("details")!;
+    const left = row.querySelector("[data-since]")!;
+    const right = row.querySelector("[data-uptime]")!;
+    if (index === null) {
+      left.textContent = kept.since;
+      right.textContent = kept.uptime;
+      return;
+    }
+    (bars[index] as HTMLElement).dataset.point = "";
+    const day = dayReading(kept.days[index]);
+    left.textContent = day.date;
+    right.textContent = day.figure;
+  }
+
   function fillRow(row: HTMLDetailsElement, machine: Machine) {
     const state = row.querySelector<HTMLElement>("[data-state]")!;
     state.className = tagClass(machine.state);
@@ -167,16 +216,7 @@ const legend = [
     const days = thirtyDays(machine);
     const bars = row.querySelectorAll<HTMLElement>("[data-days] > span");
     days.forEach((entry, index) => {
-      const bar = bars[index];
-      bar.className =
-        entry.uptime === null ? "bg-gray-70"
-        : entry.uptime >= 100 ? "bg-support-success"
-        : entry.uptime >= 99 ? "bg-support-warning"
-        : "bg-support-error";
-      bar.title =
-        entry.uptime === null
-          ? `${utcDay.format(entry.date)}: no figures`
-          : `${utcDay.format(entry.date)}: ${percent(entry.uptime)}${entry.outages ? `, ${plural(entry.outages, "outage")}` : ""}`;
+      bars[index].className = `${fill(entry.uptime)} transition-colors duration-70 ease-productive`;
     });
 
     const counted = days.filter((entry) => entry.uptime !== null);
@@ -194,15 +234,23 @@ const legend = [
     );
 
     const from = since(machine);
-    row.querySelector("[data-since]")!.textContent = from ? `Since ${when(from)}` : "";
 
     // Over the last 30 days, or since the first of them HetrixTools has figures for: a new machine, or the days after
     // HetrixTools was not checking, says from when.
     const uptime = worst(machine.checks.map((check) => check.uptime));
-    row.querySelector("[data-uptime]")!.textContent =
-      uptime === null || !counted.length ? ""
-      : counted.length === days.length ? `${percent(uptime)} over 30 days`
-      : `${percent(uptime)} since ${utcDay.format(counted[0].date)}`;
+    const start = countedFrom(days);
+
+    // Drawn again with fresh figures while a day is pointed at, the line goes on reading that day.
+    strips.set(strip, {
+      days,
+      since: from ? `Since ${when(from)}` : "",
+      uptime:
+        uptime === null || !counted.length ? ""
+        : start ? `${percent(uptime)} since ${utcDay.format(start)}`
+        : `${percent(uptime)} over 30 days`,
+      at: strips.get(strip)?.at ?? null,
+    });
+    readDay(strip, strips.get(strip)!.at);
   }
 
   /** Charts drawn into the panels, by their figure, for the pointer to read. */
@@ -218,7 +266,9 @@ const legend = [
 
   /* ------------------------------------------------------------------
    * Reading a chart with the pointer: a line where it is, and the
-   * figures and time there in place of the present ones.
+   * figures and time there in place of the present ones. A row's days
+   * are read the same way, each from the edge of its bar to the next, so
+   * the gaps between them read too.
    * ---------------------------------------------------------------- */
 
   function point(figure: Element, index: number | null) {
@@ -239,7 +289,20 @@ const legend = [
       index === null ? "Now" : time.format(new Date(spec.from + (index + 1) * spec.step));
   }
 
+  function pointAtDay(event: PointerEvent) {
+    const strip = (event.target as Element).closest?.("[data-days]");
+    if (!strip) return false;
+    const box = strip.getBoundingClientRect();
+    const count = strip.children.length;
+    readDay(strip, Math.min(count - 1, Math.max(0, Math.floor(((event.clientX - box.left) / box.width) * count))));
+    return true;
+  }
+
+  // On a touch screen a press reads the day under it before the finger moves.
+  list.addEventListener("pointerdown", pointAtDay);
+
   list.addEventListener("pointermove", (event) => {
+    if (pointAtDay(event)) return;
     const plot = (event.target as Element).closest?.("[data-plot]");
     const figure = plot?.closest("[data-chart]");
     const spec = figure && charts.get(figure);
@@ -254,6 +317,7 @@ const legend = [
     (event) => {
       const target = event.target as Element;
       if (target.matches?.("[data-plot]")) point(target.closest("[data-chart]")!, null);
+      else if (target.matches?.("[data-days]")) readDay(target, null);
     },
     true,
   );
