@@ -23,7 +23,6 @@ export const states: Record<State, { label: string; tag: string }> = {
 export const tagClass = (state: State) =>
   `inline-flex h-6 items-center rounded-full px-2 type-label-01 ${states[state].tag}`;
 
-const tag = (state: State) => `<span class="${tagClass(state)}">${states[state].label}</span>`;
 
 export const esc = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -315,21 +314,6 @@ function loadSection(charts: Chart[]) {
   );
 }
 
-function checksSection(machine: Machine) {
-  return section(
-    "Checks",
-    table(
-      ["Check", "State", "Since", "Uptime"],
-      machine.checks.map((check) => [
-        esc(check.name),
-        tag(check.state),
-        check.since ? when(check.since) : "",
-        check.uptime === null ? "No figures" : percent(check.uptime),
-      ]),
-    ),
-  );
-}
-
 function outagesSection(machine: Machine) {
   const several = machine.checks.length > 1;
   const outages = machine.checks
@@ -389,14 +373,14 @@ function responseSection(machine: Machine) {
 
 /**
  * Everything an opened row shows, and its charts, for the pointer to read.
- * Every row shows the same parts in the same order; a machine's load,
- * which a site has none of, comes last.
+ * Every row shows the same parts in the same order, however many checks
+ * it has: its outages say which check a fault was on, so there is no
+ * table of checks. A machine's load, which a site has none of, comes last.
  */
 export function panel(machine: Machine) {
   const charts = machine.load ? loadCharts(machine.load) : [];
   const html = [
     outagesSection(machine),
-    machine.checks.length > 1 ? checksSection(machine) : "",
     responseSection(machine),
     charts.length ? loadSection(charts) : "",
   ].join("");
