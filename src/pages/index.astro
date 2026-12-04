@@ -14,6 +14,7 @@ import { hosts } from "../data/hosts";
 import { formatPrice, pricePerGb, priceOf, smallest } from "../data/plans";
 import {
   hardwareLine,
+  links,
   site,
   threadsLine,
   tones,
@@ -115,7 +116,7 @@ const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
       <Box title="DDoS protection" tone="blue" art="protection">
         Terabit-scale filtering keeps your server online during attacks. Our
         live{" "}
-        <a href="/service-status/" class="underline underline-offset-4">
+        <a href={links.status} class="underline underline-offset-4">
           service status
         </a>{" "}
         shows the track record.

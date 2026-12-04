@@ -5,7 +5,7 @@ import CtaBand from "../components/cta-band.astro";
 import CtaLink from "../components/cta-link.astro";
 import Lead from "../components/lead.astro";
 import { parts } from "../data/hardware";
-import { hardwareLine, site, threadsLine, tones } from "../data/site";
+import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
 
 /*
  * The specification, for the reader who wants to know what they are
@@ -70,7 +70,7 @@ import { hardwareLine, site, threadsLine, tones } from "../data/site";
           up, and how they have been, is on the status page.
         </p>
         <p class="mt-6">
-          <CtaLink href="/service-status/" onColor>See service status</CtaLink>
+          <CtaLink href={links.status} onColor>See service status</CtaLink>
         </p>
       </div>
     </div>

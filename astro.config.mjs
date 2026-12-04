@@ -4,12 +4,14 @@ import alpinejs from "@astrojs/alpinejs";
 import sitemap from "@astrojs/sitemap";
 
 // Short links that leave the site (keep these in step with the links in
-// src/data/site.ts), and the address of the old QuackPlane page, which
-// now leads to the section about it on the home page.
+// src/data/site.ts), the address of the old QuackPlane page, which now
+// leads to the section about it on the home page, and the address of
+// Service Status before it became a site of its own.
 const redirects = {
   "/quackplane": "/#quackplane",
   "/guides-&-tutorials": "https://vault.quack.host",
   "/discord-flock": "https://discord.gg/asMbYVQkWA",
+  "/service-status": "https://status.quack.host/",
 };
 
 // People type the short links without the closing slash. Cloudflare Pages
@@ -54,18 +56,6 @@ export default defineConfig({
       // package.json. When it is taken, the server stops rather than
       // moving onto another site's.
       strictPort: true,
-      // Service Status' figures come from api.quack.host, which answers
-      // only to pages on quack.host and status.quack.host. In dev the page
-      // asks the dev server, which asks the API: api.quack.host, or a copy
-      // of the api repository running on this computer, to try a change to
-      // both before either is deployed (STATUS_API=http://localhost:8080).
-      proxy: {
-        "/api/service-status/": {
-          target: process.env.STATUS_API ?? "https://api.quack.host",
-          changeOrigin: true,
-          rewrite: () => "/service-status",
-        },
-      },
     },
   },
 });

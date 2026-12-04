@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Terms of Service
 description: The terms that apply when you order or use a QuackHost service.
-updated: 2026-11-29
+updated: 2026-12-04
 ---
 
 These terms are the agreement between you and QuackHost ("we", "us") for the use of our hosting, our websites and QuackPlane. By ordering or using a QuackHost service you agree to them.
@@ -77,7 +77,7 @@ Each size comes with the resources described when you order it. A server that pe
 
 ## 10. Availability and support
 
-- We work to keep services online around the clock and publish their live status at [quack.host/service-status](/service-status/). We do not promise a specific level of uptime.
+- We work to keep services online around the clock and publish their live status at [status.quack.host](https://status.quack.host/). We do not promise a specific level of uptime.
 - We sometimes need to carry out maintenance. We will give notice of planned work where we can. Urgent security or stability work may happen without notice.
 - Support is available through our Discord server. We help with our own platform; we cannot always help with third-party mods and plugins.
 

@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-11-29
+updated: 2026-12-04
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
@@ -45,8 +45,8 @@ We do not sell personal data. We share it only with the companies that help us r
 - Our payment providers, including PayPal: taking payments.
 - The providers of our billing and email systems: invoices and the messages we send you.
 - Cloudflare: delivers this website.
-- Fly.io: hosts the Umami analytics described above.
-- HetrixTools: uptime monitoring, and the status shown at [quack.host/service-status](/service-status/). That part of the page is loaded from HetrixTools, so their servers receive your IP address when you open it.
+- Fly.io: hosts the Umami analytics described above, and the API that [Service Status](https://status.quack.host/) asks for its figures.
+- HetrixTools: uptime monitoring of our machines. Service Status gets its figures from our own API, which fetches them from HetrixTools, so HetrixTools receives nothing about you when you open the page.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
 
 We may also disclose data where the law requires it, or to establish or defend legal claims.
@@ -65,7 +65,7 @@ Servers, and the files and worlds on them, are hosted in Helsinki, Finland. Some
 
 ## 7. Cookies
 
-The quack.host website does not set cookies. The client portal and QuackPlane use only the cookies needed to keep you signed in and to remember your settings. The status shown on our service status page is served by HetrixTools, which may set its own.
+The quack.host website and Service Status at status.quack.host do not set cookies. The client portal and QuackPlane use only the cookies needed to keep you signed in and to remember your settings.
 
 ## 8. Your rights
 
