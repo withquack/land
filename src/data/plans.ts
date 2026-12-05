@@ -1,13 +1,13 @@
 /**
- * Pricing. Memory costs a flat rate per GB, so a server's price is its
+ * Pricing. Memory costs a flat rate per GiB, so a server's price is its
  * size times that rate and nothing else.
  *
  * Every server comes with a dedicated IP address, and addresses cost
- * money, so the smallest size is 4 GB.
+ * money, so the smallest size is 4 GiB.
  */
 import { links, site } from "./site";
 
-/** Price of one GB of memory for one month, in `currency`. */
+/** Price of one GiB of memory for one month, in `currency`. */
 export const pricePerGb = 4;
 
 /** ISO 4217 code used to format every price. */
@@ -26,7 +26,7 @@ export interface Tier {
    * the list of hosts, not for one game.
    */
   bestFor: string;
-  /** Memory in GB for each size in the tier, smallest first. */
+  /** Memory in GiB for each size in the tier, smallest first. */
   sizes: number[];
   /** The tier the page points newcomers to. */
   recommended?: boolean;
@@ -45,20 +45,21 @@ export const tiers: Tier[] = [
   },
 ];
 
-/** Every size, in GB, smallest first. */
+/** Every size, in GiB, smallest first. */
 export const sizes = tiers.flatMap((tier) => tier.sizes);
 
-/** The smallest size, in GB. */
+/** The smallest size, in GiB. */
 export const smallest = sizes[0];
 
 /**
- * Storage that comes with each GB of memory, in GB: the owner's figure. A
- * node has 2 TB of NVMe, 1800 GB of it shared out over the 120 GB of
- * memory it rents out.
+ * Storage that comes with each GiB of memory, in GiB: the owner's figure. A
+ * node has 2 TB of NVMe, which drive makers count in 1000s: 1863 GiB. 1800
+ * GiB of it is shared out over the 120 GiB of memory it rents out, which
+ * leaves about 63 GiB for the system and everything else.
  */
 export const storagePerGb = 15;
 
-/** The storage a size comes with, in GB. */
+/** The storage a size comes with, in GiB. */
 export const storageOf = (ram: number) => ram * storagePerGb;
 
 /** What a size costs for one month. */

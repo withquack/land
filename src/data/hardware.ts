@@ -29,7 +29,7 @@ export const parts: Part[] = [
   },
   {
     part: "Memory",
-    figure: `${smallest} to ${largest} GB`,
+    figure: `${smallest} to ${largest} GiB`,
     yours:
       "This is what you pick when you order. More memory means room for more players, mods and plugins.",
     machine:
@@ -37,8 +37,8 @@ export const parts: Part[] = [
   },
   {
     part: "Storage",
-    figure: `${smallest * storagePerGb} to ${largest * storagePerGb} GB`,
-    yours: `You get ${storagePerGb} GB of storage for every GB of memory, so a ${smallest} GB server has ${smallest * storagePerGb} GB.`,
+    figure: `${smallest * storagePerGb} to ${largest * storagePerGb} GiB`,
+    yours: `You get ${storagePerGb} GiB of storage for every GiB of memory, so a ${smallest} GiB server has ${smallest * storagePerGb} GiB.`,
     machine:
       "It is on NVMe solid-state drives, so worlds load, save and back up quickly. Databases you create are stored here too.",
   },

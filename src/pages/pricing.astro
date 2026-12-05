@@ -107,11 +107,11 @@ const billing: { title: string; text: string; tone: Tone }[] = [
 
 <Layout
   title="Pricing"
-  description={`${rate} per GB of memory, per month, from ${smallest} GB. Every size can use ${threadsLine} and comes with a dedicated IP address, DDoS protection and off-site backups. No contracts.`}
+  description={`${rate} per GiB of memory, per month, from ${smallest} GiB. Every size can use ${threadsLine} and comes with a dedicated IP address, DDoS protection and off-site backups. No contracts.`}
 >
   <Lead
     title="Pricing"
-    lead={`${rate} per GB of memory a month, in ${currencyName}. Every size can use the same ${threadsLine}, so memory is all you choose.`}
+    lead={`${rate} per GiB of memory a month, in ${currencyName}. Every size can use the same ${threadsLine}, so memory is all you choose.`}
   />
 
   <section id="sizes" aria-labelledby="sizes-title">
@@ -165,11 +165,11 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                         <span>
                           <span class="block font-semibold">
                             <span class="sr-only">Order </span>
-                            {ram} GB
+                            {ram} GiB
                             <span class="sr-only">, </span>
                           </span>
                           <span class="mt-1 block type-label-02 opacity-70">
-                            {storageOf(ram)} GB storage
+                            {storageOf(ram)} GiB storage
                             <span class="sr-only">, </span>
                           </span>
                         </span>
@@ -273,7 +273,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
               </span>
             </th>
             <td class="mt-1 block pl-16 md:mt-0 md:table-cell md:px-6 md:py-4 md:align-middle">
-              {host.startRam} GB
+              {host.startRam} GiB
             </td>
             <td class="block text-pretty pl-16 text-secondary md:table-cell md:px-6 md:py-4 md:align-middle">
               {host.sizing}

@@ -31,7 +31,7 @@ export interface Host {
   facts: { term: string; detail: string }[];
   /** The guides QuackVault has for it, in its own words. May be empty. */
   guides: Guide[];
-  /** Memory to start with, in GB: one of the sizes in plans.ts. */
+  /** Memory to start with, in GiB: one of the sizes in plans.ts. */
   startRam: number;
   /**
    * What that size is enough for and when to go bigger. Advice, not a
@@ -113,7 +113,7 @@ export const hosts: Host[] = [
     ],
     startRam: 4,
     sizing:
-      "Enough for vanilla and plugins. Modpacks usually want 8 GB or more.",
+      "Enough for vanilla and plugins. Modpacks usually want 8 GiB or more.",
   },
   {
     id: "bedrock",
@@ -196,7 +196,7 @@ export const hosts: Host[] = [
   },
   {
     // In early access since 13 January 2026. The figures are from Hytale's
-    // own server manual: 4 GB of memory at least, and mods that live on
+    // own server manual: 4 GiB of memory at least, and mods that live on
     // the server, so players install nothing.
     id: "hytale",
     name: "Hytale",
@@ -224,7 +224,7 @@ export const hosts: Host[] = [
     ],
     startRam: 6,
     sizing:
-      "Hytale's own minimum is 4 GB, so this leaves some room. With mods or a bigger group, think about 8 GB.",
+      "Hytale's own minimum is 4 GiB, so this leaves some room. With mods or a bigger group, think about 8 GiB.",
   },
   {
     id: "valheim",
@@ -242,7 +242,7 @@ export const hosts: Host[] = [
     ],
     guides: [],
     startRam: 4,
-    sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GB.",
+    sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GiB.",
   },
   {
     id: "container",
