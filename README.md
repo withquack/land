@@ -1,3 +1,5 @@
+![](https://quack.host/art/island.svg)
+
 Built with [Alpine.js], [Astro] and [Tailwind CSS]. Hosted on [Cloudflare Pages].
 
 [Alpine.js]: https://alpinejs.dev
