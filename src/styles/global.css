@@ -191,6 +191,8 @@
   --text-color-secondary: #c6c6c6; /* gray 30 */
   --text-color-helper: #a8a8a8; /* gray 40 */
   --text-color-inverse: #161616; /* gray 100 */
+  /* Words in the error colour, such as a field's fault: support-error is too faint for words on a layer. */
+  --text-color-error: #ff8389; /* red 40 */
   --text-color-link: #78a9ff; /* blue 40 */
   --text-color-link-hover: #a6c8ff; /* blue 30 */
 
@@ -287,6 +289,7 @@ html[data-theme="light"] main {
   --text-color-primary: #161616;
   --text-color-secondary: #525252;
   --text-color-helper: #6f6f6f;
+  --text-color-error: #da1e28;
   --text-color-link: #0f62fe;
   --text-color-link-hover: #0043ce;
   --border-color-subtle: #e0e0e0;
