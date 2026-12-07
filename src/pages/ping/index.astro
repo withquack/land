@@ -1,0 +1,136 @@
+---
+import Layout from "../../layouts/layout.astro";
+import CtaBand from "../../components/cta-band.astro";
+import Icon from "../../components/icon.astro";
+import Lead from "../../components/lead.astro";
+import PingBars from "../../components/ping-bars.astro";
+import { cities, lightBars, measuredOn, noticeOf, notices, zones } from "../../data/ping";
+import { site } from "../../data/site";
+
+/*
+ * What a player's ping will be. The reader picks where their players are,
+ * and the page says the round trip from there, as bars and in ms, what
+ * players notice at it, and where the figure comes from, in a line about
+ * their city: the page is about their players, not about us or how we
+ * measure. RIPE Atlas, whose figures they are, is credited in full on the
+ * credits page, which that line links to.
+ *
+ * It starts from the city in the address (/ping/#chicago-us), else the
+ * one the reader's clock is set to, read in the browser and sent nowhere,
+ * else New York. The script after the picker decides, before the page is
+ * first drawn. Without JavaScript there is nothing to pick with, so the
+ * picker is left out.
+ */
+const start = cities.find((city) => city.id === "new-york-us") ?? cities[0];
+
+// The cities by country, as a reader looks for one.
+const countries = [...new Set(cities.map((city) => city.country))].map((country) => ({
+  country,
+  cities: cities.filter((city) => city.country === country),
+}));
+
+const behave = `(function () {
+  var zones = ${JSON.stringify(zones)};
+  var notices = ${JSON.stringify(notices.map((notice) => notice.text))};
+  var select = document.getElementById("city");
+  var ms = document.getElementById("ping-ms");
+  var notice = document.getElementById("ping-notice");
+  var city = document.getElementById("ping-city");
+  var bars = document.getElementById("ping-bars");
+  ${lightBars}
+  function has(id) { return [].some.call(select.options, function (option) { return option.value === id; }); }
+  function show() {
+    var option = select.options[select.selectedIndex];
+    ms.textContent = option.dataset.ms + " ms";
+    notice.textContent = notices[option.dataset.notice];
+    city.textContent = option.textContent;
+    lightBars(bars, Number(option.dataset.notice));
+  }
+  var id = location.hash.slice(1), zone = "";
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (error) {}
+  if (!has(id)) id = zones[zone];
+  if (id && has(id)) select.value = id;
+  show();
+  select.addEventListener("change", function () {
+    show();
+    history.replaceState(null, "", "#" + select.value);
+  });
+})();`;
+---
+
+<Layout
+  title="Ping"
+  description={`Your players' ping to a game server in ${site.location}, from where they are: any of ${cities.length} cities.`}
+>
+  <Lead
+    title="Ping"
+    lead={`The round trip from where your players are to your server in ${site.location}.`}
+  />
+
+  <section aria-label="Your players’ ping" class="ping-needs-js">
+    <div class="shell pb-12 pt-8 lg:pb-20">
+      <div class="max-w-[30rem]">
+        <label for="city" class="block type-label-01 text-secondary">
+          Where your players are
+        </label>
+        <div class="relative mt-2">
+          <select
+            id="city"
+            class="block h-12 w-full cursor-pointer appearance-none bg-layer pl-4 pr-12 text-primary transition-colors duration-70 ease-productive hover:bg-layer-hover focus:outline-2 focus:-outline-offset-2 focus:outline-focus"
+          >
+            {countries.map((group) => (
+              <optgroup label={group.country}>
+                {group.cities.map((city) => (
+                  <option
+                    value={city.id}
+                    selected={city.id === start.id}
+                    data-ms={city.ms}
+                    data-notice={noticeOf(city.ms)}
+                  >
+                    {city.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <Icon
+            name="chevron--down"
+            size={16}
+            class="pointer-events-none absolute right-4 top-4"
+          />
+        </div>
+      </div>
+
+      {/* Read out when it changes. */}
+      <div aria-live="polite" class="mt-10">
+        <p class="flex items-baseline gap-4 type-display-01 lg:gap-6">
+          <PingBars id="ping-bars" notice={noticeOf(start.ms)} size={40} />
+          <span id="ping-ms">{start.ms} ms</span>
+        </p>
+        <p
+          id="ping-notice"
+          class="mt-4 max-w-[36rem] text-pretty type-heading-03 text-secondary"
+        >
+          {notices[noticeOf(start.ms)].text}
+        </p>
+      </div>
+      <p class="mt-6 max-w-[36rem] text-pretty type-body-01 text-helper">
+        Measured by <a href="/credits/#ping" class="link">RIPE Atlas</a> from
+        datacenters near{" "}
+        <span id="ping-city">{start.name}</span> on {measuredOn}. A home
+        connection adds a few milliseconds, more over Wi-Fi.
+      </p>
+
+      <script is:inline set:html={behave} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style is:global>
+  /* The picker needs JavaScript; without it, it is left out from the first frame. */
+  html:not(.js) .ping-needs-js {
+    display: none;
+  }
+</style>

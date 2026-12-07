@@ -1,0 +1,66 @@
+---
+import { barPaints } from "../data/ping";
+
+/**
+ * A ping as bars, as players know it from a game's list of servers: five
+ * for a ping nobody notices, one for a far one, in green, yellow or red,
+ * so good or bad reads at a glance. The count says it as well as the
+ * color, and the figure and its sentence always stand beside it, so it is
+ * hidden from screen readers.
+ *
+ * Our own drawing, square by square on a grid of 2px squares, as the
+ * arrow is: each bar two squares wide, a square apart, with its top square
+ * a step lighter, where light catches it. At 20px tall it keeps whole
+ * screen pixels by the arrow's rule (pixel-bars, in global.css); at 40px
+ * its squares are 4px, whole pixels at every scale already.
+ *
+ * A page's script lights it for another ping with lightBars, from
+ * src/data/ping.ts, which paints it as this does.
+ */
+interface Props {
+  /** The notice in src/data/ping.ts whose bars to light; none lit without one. */
+  notice?: number;
+  /** Rendered height in px: 20, or 40 beside a large figure. */
+  size?: 20 | 40;
+  id?: string;
+  class?: string;
+}
+
+const { notice, size = 20, id, class: className } = Astro.props;
+
+const lit = notice === undefined ? 0 : barPaints.length - notice;
+
+// From the shortest bar to the tallest, standing on one line: each as its body, then its top square.
+const parts = [0, 1, 2, 3, 4].flatMap((bar) => {
+  const x = bar * 6;
+  const height = (bar + 1) * 4;
+  const top = 20 - height;
+  return [
+    { bar, d: `M${x} ${top + 2}h4v${height - 2}h-4z` },
+    { bar, d: `M${x} ${top}h4v2h-4z` },
+  ];
+});
+---
+
+<svg
+  id={id}
+  viewBox="0 0 28 20"
+  width={size * 1.4}
+  height={size}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  class:list={["shrink-0", size === 20 && "pixel-bars", className]}
+>
+  {
+    parts.map((part, index) => {
+      const on = notice !== undefined && part.bar < lit;
+      return (
+        <path
+          d={part.d}
+          fill={on ? barPaints[notice!][index % 2] : "currentColor"}
+          fill-opacity={on ? "1" : "0.2"}
+        />
+      );
+    })
+  }
+</svg>

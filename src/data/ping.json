@@ -1,0 +1,2175 @@
+{
+ "measured": "2026-12-07",
+ "cities": [
+  {
+   "id": "abu-dhabi-ae",
+   "name": "Abu Dhabi",
+   "country": "AE",
+   "ms": 134
+  },
+  {
+   "id": "abuja-ng",
+   "name": "Abuja",
+   "country": "NG",
+   "ms": 145
+  },
+  {
+   "id": "accra-gh",
+   "name": "Accra",
+   "country": "GH",
+   "ms": 139
+  },
+  {
+   "id": "ahmedabad-in",
+   "name": "Ahmedabad",
+   "country": "IN",
+   "ms": 171
+  },
+  {
+   "id": "almaty-kz",
+   "name": "Almaty",
+   "country": "KZ",
+   "ms": 104
+  },
+  {
+   "id": "amiens-fr",
+   "name": "Amiens",
+   "country": "FR",
+   "ms": 39
+  },
+  {
+   "id": "amritsar-in",
+   "name": "Amritsar",
+   "country": "IN",
+   "ms": 167
+  },
+  {
+   "id": "amsterdam-nl",
+   "name": "Amsterdam",
+   "country": "NL",
+   "ms": 27
+  },
+  {
+   "id": "ancona-it",
+   "name": "Ancona",
+   "country": "IT",
+   "ms": 57
+  },
+  {
+   "id": "antananarivo-mg",
+   "name": "Antananarivo",
+   "country": "MG",
+   "ms": 226
+  },
+  {
+   "id": "aosta-it",
+   "name": "Aosta",
+   "country": "IT",
+   "ms": 41
+  },
+  {
+   "id": "aqtobe-kz",
+   "name": "Aqtobe",
+   "country": "KZ",
+   "ms": 84
+  },
+  {
+   "id": "arequipa-pe",
+   "name": "Arequipa",
+   "country": "PE",
+   "ms": 229
+  },
+  {
+   "id": "arusha-tz",
+   "name": "Arusha",
+   "country": "TZ",
+   "ms": 173
+  },
+  {
+   "id": "astana-kz",
+   "name": "Astana",
+   "country": "KZ",
+   "ms": 107
+  },
+  {
+   "id": "athens-gr",
+   "name": "Athens",
+   "country": "GR",
+   "ms": 66
+  },
+  {
+   "id": "atlanta-us",
+   "name": "Atlanta",
+   "country": "US",
+   "ms": 116
+  },
+  {
+   "id": "auckland-nz",
+   "name": "Auckland",
+   "country": "NZ",
+   "ms": 299
+  },
+  {
+   "id": "bahia-blanca-ar",
+   "name": "Bahía Blanca",
+   "country": "AR",
+   "ms": 262
+  },
+  {
+   "id": "baku-az",
+   "name": "Baku",
+   "country": "AZ",
+   "ms": 73
+  },
+  {
+   "id": "baltimore-us",
+   "name": "Baltimore",
+   "country": "US",
+   "ms": 104
+  },
+  {
+   "id": "bandung-id",
+   "name": "Bandung",
+   "country": "ID",
+   "ms": 194
+  },
+  {
+   "id": "bangkok-th",
+   "name": "Bangkok",
+   "country": "TH",
+   "ms": 217
+  },
+  {
+   "id": "barcelona-es",
+   "name": "Barcelona",
+   "country": "ES",
+   "ms": 58
+  },
+  {
+   "id": "beirut-lb",
+   "name": "Beirut",
+   "country": "LB",
+   "ms": 92
+  },
+  {
+   "id": "belgrade-rs",
+   "name": "Belgrade",
+   "country": "RS",
+   "ms": 46
+  },
+  {
+   "id": "belo-horizonte-br",
+   "name": "Belo Horizonte",
+   "country": "BR",
+   "ms": 261
+  },
+  {
+   "id": "bengaluru-in",
+   "name": "Bengaluru",
+   "country": "IN",
+   "ms": 172
+  },
+  {
+   "id": "bergen-no",
+   "name": "Bergen",
+   "country": "NO",
+   "ms": 18
+  },
+  {
+   "id": "berlin-de",
+   "name": "Berlin",
+   "country": "DE",
+   "ms": 25
+  },
+  {
+   "id": "bern-ch",
+   "name": "Bern",
+   "country": "CH",
+   "ms": 37
+  },
+  {
+   "id": "besancon-fr",
+   "name": "Besançon",
+   "country": "FR",
+   "ms": 42
+  },
+  {
+   "id": "birmingham-gb",
+   "name": "Birmingham",
+   "country": "GB",
+   "ms": 37
+  },
+  {
+   "id": "bishkek-kg",
+   "name": "Bishkek",
+   "country": "KG",
+   "ms": 71
+  },
+  {
+   "id": "blenheim-nz",
+   "name": "Blenheim",
+   "country": "NZ",
+   "ms": 307
+  },
+  {
+   "id": "bogota-co",
+   "name": "Bogotá",
+   "country": "CO",
+   "ms": 176
+  },
+  {
+   "id": "bombo-ug",
+   "name": "Bombo",
+   "country": "UG",
+   "ms": 176
+  },
+  {
+   "id": "bordeaux-fr",
+   "name": "Bordeaux",
+   "country": "FR",
+   "ms": 45
+  },
+  {
+   "id": "boston-us",
+   "name": "Boston",
+   "country": "US",
+   "ms": 99
+  },
+  {
+   "id": "bratislava-sk",
+   "name": "Bratislava",
+   "country": "SK",
+   "ms": 40
+  },
+  {
+   "id": "bridgeport-us",
+   "name": "Bridgeport",
+   "country": "US",
+   "ms": 99
+  },
+  {
+   "id": "brisbane-au",
+   "name": "Brisbane",
+   "country": "AU",
+   "ms": 304
+  },
+  {
+   "id": "brussels-be",
+   "name": "Brussels",
+   "country": "BE",
+   "ms": 30
+  },
+  {
+   "id": "bucharest-ro",
+   "name": "Bucharest",
+   "country": "RO",
+   "ms": 55
+  },
+  {
+   "id": "budapest-hu",
+   "name": "Budapest",
+   "country": "HU",
+   "ms": 40
+  },
+  {
+   "id": "buenos-aires-ar",
+   "name": "Buenos Aires",
+   "country": "AR",
+   "ms": 259
+  },
+  {
+   "id": "buffalo-us",
+   "name": "Buffalo",
+   "country": "US",
+   "ms": 113
+  },
+  {
+   "id": "bursa-tr",
+   "name": "Bursa",
+   "country": "TR",
+   "ms": 65
+  },
+  {
+   "id": "campinas-br",
+   "name": "Campinas",
+   "country": "BR",
+   "ms": 220
+  },
+  {
+   "id": "canberra-au",
+   "name": "Canberra",
+   "country": "AU",
+   "ms": 292
+  },
+  {
+   "id": "cape-town-za",
+   "name": "Cape Town",
+   "country": "ZA",
+   "ms": 179
+  },
+  {
+   "id": "caracas-ve",
+   "name": "Caracas",
+   "country": "VE",
+   "ms": 213
+  },
+  {
+   "id": "caxias-do-sul-br",
+   "name": "Caxias do Sul",
+   "country": "BR",
+   "ms": 259
+  },
+  {
+   "id": "cebu-ph",
+   "name": "Cebu",
+   "country": "PH",
+   "ms": 302
+  },
+  {
+   "id": "chicago-us",
+   "name": "Chicago",
+   "country": "US",
+   "ms": 113
+  },
+  {
+   "id": "chisinau-md",
+   "name": "Chișinău",
+   "country": "MD",
+   "ms": 61
+  },
+  {
+   "id": "chita-ru",
+   "name": "Chita",
+   "country": "RU",
+   "ms": 101
+  },
+  {
+   "id": "colombo-lk",
+   "name": "Colombo",
+   "country": "LK",
+   "ms": 179
+  },
+  {
+   "id": "colorado-springs-us",
+   "name": "Colorado Springs",
+   "country": "US",
+   "ms": 130
+  },
+  {
+   "id": "concepcion-cl",
+   "name": "Concepción",
+   "country": "CL",
+   "ms": 237
+  },
+  {
+   "id": "copenhagen-dk",
+   "name": "Copenhagen",
+   "country": "DK",
+   "ms": 16
+  },
+  {
+   "id": "cotonou-bj",
+   "name": "Cotonou",
+   "country": "BJ",
+   "ms": 143
+  },
+  {
+   "id": "cuenca-ec",
+   "name": "Cuenca",
+   "country": "EC",
+   "ms": 188
+  },
+  {
+   "id": "curitiba-br",
+   "name": "Curitiba",
+   "country": "BR",
+   "ms": 229
+  },
+  {
+   "id": "dallas-us",
+   "name": "Dallas",
+   "country": "US",
+   "ms": 139
+  },
+  {
+   "id": "damascus-sy",
+   "name": "Damascus",
+   "country": "SY",
+   "ms": 92
+  },
+  {
+   "id": "dar-es-salaam-tz",
+   "name": "Dar es Salaam",
+   "country": "TZ",
+   "ms": 155
+  },
+  {
+   "id": "davao-ph",
+   "name": "Davao",
+   "country": "PH",
+   "ms": 249
+  },
+  {
+   "id": "delhi-in",
+   "name": "Delhi",
+   "country": "IN",
+   "ms": 190
+  },
+  {
+   "id": "denver-us",
+   "name": "Denver",
+   "country": "US",
+   "ms": 139
+  },
+  {
+   "id": "detroit-us",
+   "name": "Detroit",
+   "country": "US",
+   "ms": 116
+  },
+  {
+   "id": "dispur-in",
+   "name": "Dispur",
+   "country": "IN",
+   "ms": 219
+  },
+  {
+   "id": "djibouti-dj",
+   "name": "Djibouti",
+   "country": "DJ",
+   "ms": 110
+  },
+  {
+   "id": "dnipro-ua",
+   "name": "Dnipro",
+   "country": "UA",
+   "ms": 47
+  },
+  {
+   "id": "donetsk-ua",
+   "name": "Donetsk",
+   "country": "UA",
+   "ms": 39
+  },
+  {
+   "id": "dongguan-cn",
+   "name": "Dongguan",
+   "country": "CN",
+   "ms": 221
+  },
+  {
+   "id": "douala-cm",
+   "name": "Douala",
+   "country": "CM",
+   "ms": 155
+  },
+  {
+   "id": "douglas-im",
+   "name": "Douglas",
+   "country": "IM",
+   "ms": 48
+  },
+  {
+   "id": "dresden-de",
+   "name": "Dresden",
+   "country": "DE",
+   "ms": 34
+  },
+  {
+   "id": "dubai-ae",
+   "name": "Dubai",
+   "country": "AE",
+   "ms": 137
+  },
+  {
+   "id": "dublin-ie",
+   "name": "Dublin",
+   "country": "IE",
+   "ms": 38
+  },
+  {
+   "id": "durban-za",
+   "name": "Durban",
+   "country": "ZA",
+   "ms": 196
+  },
+  {
+   "id": "dushanbe-tj",
+   "name": "Dushanbe",
+   "country": "TJ",
+   "ms": 104
+  },
+  {
+   "id": "el-calafate-ar",
+   "name": "El Calafate",
+   "country": "AR",
+   "ms": 295
+  },
+  {
+   "id": "faridabad-in",
+   "name": "Faridabad",
+   "country": "IN",
+   "ms": 190
+  },
+  {
+   "id": "feira-de-santana-br",
+   "name": "Feira de Santana",
+   "country": "BR",
+   "ms": 224
+  },
+  {
+   "id": "florence-it",
+   "name": "Florence",
+   "country": "IT",
+   "ms": 49
+  },
+  {
+   "id": "fort-worth-us",
+   "name": "Fort Worth",
+   "country": "US",
+   "ms": 139
+  },
+  {
+   "id": "fortaleza-br",
+   "name": "Fortaleza",
+   "country": "BR",
+   "ms": 126
+  },
+  {
+   "id": "frankfurt-de",
+   "name": "Frankfurt",
+   "country": "DE",
+   "ms": 27
+  },
+  {
+   "id": "freetown-sl",
+   "name": "Freetown",
+   "country": "SL",
+   "ms": 151
+  },
+  {
+   "id": "funafuti-tv",
+   "name": "Funafuti",
+   "country": "TV",
+   "ms": 342
+  },
+  {
+   "id": "gaza-city-ps",
+   "name": "Gaza City",
+   "country": "PS",
+   "ms": 89
+  },
+  {
+   "id": "gdansk-pl",
+   "name": "Gdańsk",
+   "country": "PL",
+   "ms": 21
+  },
+  {
+   "id": "general-santos-ph",
+   "name": "General Santos",
+   "country": "PH",
+   "ms": 237
+  },
+  {
+   "id": "geneva-ch",
+   "name": "Geneva",
+   "country": "CH",
+   "ms": 42
+  },
+  {
+   "id": "genoa-it",
+   "name": "Genoa",
+   "country": "IT",
+   "ms": 37
+  },
+  {
+   "id": "ghaziabad-in",
+   "name": "Ghaziabad",
+   "country": "IN",
+   "ms": 190
+  },
+  {
+   "id": "gifu-jp",
+   "name": "Gifu",
+   "country": "JP",
+   "ms": 275
+  },
+  {
+   "id": "gold-coast-au",
+   "name": "Gold Coast",
+   "country": "AU",
+   "ms": 304
+  },
+  {
+   "id": "guatemala-city-gt",
+   "name": "Guatemala City",
+   "country": "GT",
+   "ms": 162
+  },
+  {
+   "id": "guayaquil-ec",
+   "name": "Guayaquil",
+   "country": "EC",
+   "ms": 192
+  },
+  {
+   "id": "gujranwala-pk",
+   "name": "Gujranwala",
+   "country": "PK",
+   "ms": 167
+  },
+  {
+   "id": "guwahati-in",
+   "name": "Guwahati",
+   "country": "IN",
+   "ms": 219
+  },
+  {
+   "id": "hagatna-gu",
+   "name": "Hagåtña",
+   "country": "GU",
+   "ms": 269
+  },
+  {
+   "id": "hamburg-de",
+   "name": "Hamburg",
+   "country": "DE",
+   "ms": 30
+  },
+  {
+   "id": "hammerfest-no",
+   "name": "Hammerfest",
+   "country": "NO",
+   "ms": 28
+  },
+  {
+   "id": "helsinki-fi",
+   "name": "Helsinki",
+   "country": "FI",
+   "ms": 2
+  },
+  {
+   "id": "ho-chi-minh-city-vn",
+   "name": "Ho Chi Minh City",
+   "country": "VN",
+   "ms": 218
+  },
+  {
+   "id": "hong-kong-hk",
+   "name": "Hong Kong",
+   "country": "HK",
+   "ms": 221
+  },
+  {
+   "id": "houston-us",
+   "name": "Houston",
+   "country": "US",
+   "ms": 129
+  },
+  {
+   "id": "iasi-ro",
+   "name": "Iași",
+   "country": "RO",
+   "ms": 61
+  },
+  {
+   "id": "incheon-kr",
+   "name": "Incheon",
+   "country": "KR",
+   "ms": 301
+  },
+  {
+   "id": "indianapolis-us",
+   "name": "Indianapolis",
+   "country": "US",
+   "ms": 114
+  },
+  {
+   "id": "istanbul-tr",
+   "name": "Istanbul",
+   "country": "TR",
+   "ms": 65
+  },
+  {
+   "id": "izmir-tr",
+   "name": "Izmir",
+   "country": "TR",
+   "ms": 76
+  },
+  {
+   "id": "jakarta-id",
+   "name": "Jakarta",
+   "country": "ID",
+   "ms": 192
+  },
+  {
+   "id": "jeddah-sa",
+   "name": "Jeddah",
+   "country": "SA",
+   "ms": 100
+  },
+  {
+   "id": "jerusalem-il",
+   "name": "Jerusalem",
+   "country": "IL",
+   "ms": 89
+  },
+  {
+   "id": "jinja-ug",
+   "name": "Jinja",
+   "country": "UG",
+   "ms": 176
+  },
+  {
+   "id": "johannesburg-za",
+   "name": "Johannesburg",
+   "country": "ZA",
+   "ms": 196
+  },
+  {
+   "id": "kabul-af",
+   "name": "Kabul",
+   "country": "AF",
+   "ms": 176
+  },
+  {
+   "id": "kampala-ug",
+   "name": "Kampala",
+   "country": "UG",
+   "ms": 176
+  },
+  {
+   "id": "kandy-lk",
+   "name": "Kandy",
+   "country": "LK",
+   "ms": 179
+  },
+  {
+   "id": "kano-ng",
+   "name": "Kano",
+   "country": "NG",
+   "ms": 160
+  },
+  {
+   "id": "kansas-city-us",
+   "name": "Kansas City",
+   "country": "US",
+   "ms": 123
+  },
+  {
+   "id": "kaohsiung-tw",
+   "name": "Kaohsiung",
+   "country": "TW",
+   "ms": 227
+  },
+  {
+   "id": "kathmandu-np",
+   "name": "Kathmandu",
+   "country": "NP",
+   "ms": 198
+  },
+  {
+   "id": "kharkiv-ua",
+   "name": "Kharkiv",
+   "country": "UA",
+   "ms": 40
+  },
+  {
+   "id": "kirkuk-iq",
+   "name": "Kirkuk",
+   "country": "IQ",
+   "ms": 93
+  },
+  {
+   "id": "konya-tr",
+   "name": "Konya",
+   "country": "TR",
+   "ms": 81
+  },
+  {
+   "id": "krakow-pl",
+   "name": "Kraków",
+   "country": "PL",
+   "ms": 32
+  },
+  {
+   "id": "kuala-lumpur-my",
+   "name": "Kuala Lumpur",
+   "country": "MY",
+   "ms": 187
+  },
+  {
+   "id": "kyiv-ua",
+   "name": "Kyiv",
+   "country": "UA",
+   "ms": 40
+  },
+  {
+   "id": "kyoto-jp",
+   "name": "Kyoto",
+   "country": "JP",
+   "ms": 272
+  },
+  {
+   "id": "l-aquila-it",
+   "name": "L'Aquila",
+   "country": "IT",
+   "ms": 52
+  },
+  {
+   "id": "lagos-ng",
+   "name": "Lagos",
+   "country": "NG",
+   "ms": 184
+  },
+  {
+   "id": "lahore-pk",
+   "name": "Lahore",
+   "country": "PK",
+   "ms": 167
+  },
+  {
+   "id": "las-vegas-us",
+   "name": "Las Vegas",
+   "country": "US",
+   "ms": 155
+  },
+  {
+   "id": "lille-fr",
+   "name": "Lille",
+   "country": "FR",
+   "ms": 34
+  },
+  {
+   "id": "lima-pe",
+   "name": "Lima",
+   "country": "PE",
+   "ms": 200
+  },
+  {
+   "id": "lisbon-pt",
+   "name": "Lisbon",
+   "country": "PT",
+   "ms": 64
+  },
+  {
+   "id": "ljubljana-si",
+   "name": "Ljubljana",
+   "country": "SI",
+   "ms": 44
+  },
+  {
+   "id": "london-gb",
+   "name": "London",
+   "country": "GB",
+   "ms": 35
+  },
+  {
+   "id": "los-angeles-cl",
+   "name": "Los Angeles",
+   "country": "CL",
+   "ms": 237
+  },
+  {
+   "id": "los-angeles-us",
+   "name": "Los Angeles",
+   "country": "US",
+   "ms": 161
+  },
+  {
+   "id": "luanda-ao",
+   "name": "Luanda",
+   "country": "AO",
+   "ms": 158
+  },
+  {
+   "id": "lulea-se",
+   "name": "Luleå",
+   "country": "SE",
+   "ms": 20
+  },
+  {
+   "id": "luxembourg-lu",
+   "name": "Luxembourg",
+   "country": "LU",
+   "ms": 30
+  },
+  {
+   "id": "lyon-fr",
+   "name": "Lyon",
+   "country": "FR",
+   "ms": 44
+  },
+  {
+   "id": "macau-mo",
+   "name": "Macau",
+   "country": "MO",
+   "ms": 221
+  },
+  {
+   "id": "madrid-es",
+   "name": "Madrid",
+   "country": "ES",
+   "ms": 53
+  },
+  {
+   "id": "male-mv",
+   "name": "Malé",
+   "country": "MV",
+   "ms": 165
+  },
+  {
+   "id": "malmo-se",
+   "name": "Malmö",
+   "country": "SE",
+   "ms": 16
+  },
+  {
+   "id": "manama-bh",
+   "name": "Manama",
+   "country": "BH",
+   "ms": 117
+  },
+  {
+   "id": "manchester-gb",
+   "name": "Manchester",
+   "country": "GB",
+   "ms": 43
+  },
+  {
+   "id": "mandurah-au",
+   "name": "Mandurah",
+   "country": "AU",
+   "ms": 291
+  },
+  {
+   "id": "mangaluru-in",
+   "name": "Mangaluru",
+   "country": "IN",
+   "ms": 185
+  },
+  {
+   "id": "manila-ph",
+   "name": "Manila",
+   "country": "PH",
+   "ms": 240
+  },
+  {
+   "id": "manukau-nz",
+   "name": "Manukau",
+   "country": "NZ",
+   "ms": 299
+  },
+  {
+   "id": "maputo-mz",
+   "name": "Maputo",
+   "country": "MZ",
+   "ms": 207
+  },
+  {
+   "id": "maracaibo-ve",
+   "name": "Maracaibo",
+   "country": "VE",
+   "ms": 176
+  },
+  {
+   "id": "marseille-fr",
+   "name": "Marseille",
+   "country": "FR",
+   "ms": 46
+  },
+  {
+   "id": "meerut-in",
+   "name": "Meerut",
+   "country": "IN",
+   "ms": 190
+  },
+  {
+   "id": "melbourne-au",
+   "name": "Melbourne",
+   "country": "AU",
+   "ms": 340
+  },
+  {
+   "id": "melekeok-pw",
+   "name": "Melekeok",
+   "country": "PW",
+   "ms": 295
+  },
+  {
+   "id": "meru-ke",
+   "name": "Meru",
+   "country": "KE",
+   "ms": 200
+  },
+  {
+   "id": "mexico-city-mx",
+   "name": "Mexico City",
+   "country": "MX",
+   "ms": 179
+  },
+  {
+   "id": "miami-us",
+   "name": "Miami",
+   "country": "US",
+   "ms": 125
+  },
+  {
+   "id": "milan-it",
+   "name": "Milan",
+   "country": "IT",
+   "ms": 44
+  },
+  {
+   "id": "minneapolis-us",
+   "name": "Minneapolis",
+   "country": "US",
+   "ms": 127
+  },
+  {
+   "id": "minsk-by",
+   "name": "Minsk",
+   "country": "BY",
+   "ms": 33
+  },
+  {
+   "id": "mogadishu-so",
+   "name": "Mogadishu",
+   "country": "SO",
+   "ms": 186
+  },
+  {
+   "id": "montevideo-uy",
+   "name": "Montevideo",
+   "country": "UY",
+   "ms": 233
+  },
+  {
+   "id": "montreal-ca",
+   "name": "Montréal",
+   "country": "CA",
+   "ms": 111
+  },
+  {
+   "id": "moscow-ru",
+   "name": "Moscow",
+   "country": "RU",
+   "ms": 28
+  },
+  {
+   "id": "mosul-iq",
+   "name": "Mosul",
+   "country": "IQ",
+   "ms": 93
+  },
+  {
+   "id": "mumbai-in",
+   "name": "Mumbai",
+   "country": "IN",
+   "ms": 165
+  },
+  {
+   "id": "munich-de",
+   "name": "Munich",
+   "country": "DE",
+   "ms": 40
+  },
+  {
+   "id": "nairobi-ke",
+   "name": "Nairobi",
+   "country": "KE",
+   "ms": 186
+  },
+  {
+   "id": "nancy-fr",
+   "name": "Nancy",
+   "country": "FR",
+   "ms": 35
+  },
+  {
+   "id": "nantes-fr",
+   "name": "Nantes",
+   "country": "FR",
+   "ms": 47
+  },
+  {
+   "id": "naples-it",
+   "name": "Naples",
+   "country": "IT",
+   "ms": 53
+  },
+  {
+   "id": "nashville-us",
+   "name": "Nashville",
+   "country": "US",
+   "ms": 119
+  },
+  {
+   "id": "new-delhi-in",
+   "name": "New Delhi",
+   "country": "IN",
+   "ms": 190
+  },
+  {
+   "id": "new-york-us",
+   "name": "New York",
+   "country": "US",
+   "ms": 99
+  },
+  {
+   "id": "noumea-nc",
+   "name": "Nouméa",
+   "country": "NC",
+   "ms": 321
+  },
+  {
+   "id": "novi-sad-rs",
+   "name": "Novi Sad",
+   "country": "RS",
+   "ms": 46
+  },
+  {
+   "id": "novosibirsk-ru",
+   "name": "Novosibirsk",
+   "country": "RU",
+   "ms": 65
+  },
+  {
+   "id": "odesa-ua",
+   "name": "Odesa",
+   "country": "UA",
+   "ms": 52
+  },
+  {
+   "id": "olympia-us",
+   "name": "Olympia",
+   "country": "US",
+   "ms": 156
+  },
+  {
+   "id": "orleans-fr",
+   "name": "Orléans",
+   "country": "FR",
+   "ms": 39
+  },
+  {
+   "id": "osaka-jp",
+   "name": "Osaka",
+   "country": "JP",
+   "ms": 272
+  },
+  {
+   "id": "oskemen-kz",
+   "name": "Oskemen",
+   "country": "KZ",
+   "ms": 108
+  },
+  {
+   "id": "oslo-no",
+   "name": "Oslo",
+   "country": "NO",
+   "ms": 13
+  },
+  {
+   "id": "ouagadougou-bf",
+   "name": "Ouagadougou",
+   "country": "BF",
+   "ms": 153
+  },
+  {
+   "id": "palermo-it",
+   "name": "Palermo",
+   "country": "IT",
+   "ms": 61
+  },
+  {
+   "id": "palikir-fm",
+   "name": "Palikir",
+   "country": "FM",
+   "ms": 288
+  },
+  {
+   "id": "panama-city-pa",
+   "name": "Panama City",
+   "country": "PA",
+   "ms": 175
+  },
+  {
+   "id": "paris-fr",
+   "name": "Paris",
+   "country": "FR",
+   "ms": 36
+  },
+  {
+   "id": "pavlodar-kz",
+   "name": "Pavlodar",
+   "country": "KZ",
+   "ms": 112
+  },
+  {
+   "id": "perth-au",
+   "name": "Perth",
+   "country": "AU",
+   "ms": 291
+  },
+  {
+   "id": "perugia-it",
+   "name": "Perugia",
+   "country": "IT",
+   "ms": 49
+  },
+  {
+   "id": "philadelphia-us",
+   "name": "Philadelphia",
+   "country": "US",
+   "ms": 98
+  },
+  {
+   "id": "phnom-penh-kh",
+   "name": "Phnom Penh",
+   "country": "KH",
+   "ms": 210
+  },
+  {
+   "id": "phoenix-us",
+   "name": "Phoenix",
+   "country": "US",
+   "ms": 159
+  },
+  {
+   "id": "pittsburgh-us",
+   "name": "Pittsburgh",
+   "country": "US",
+   "ms": 102
+  },
+  {
+   "id": "poitiers-fr",
+   "name": "Poitiers",
+   "country": "FR",
+   "ms": 38
+  },
+  {
+   "id": "ponta-grossa-br",
+   "name": "Ponta Grossa",
+   "country": "BR",
+   "ms": 229
+  },
+  {
+   "id": "port-elizabeth-za",
+   "name": "Port Elizabeth",
+   "country": "ZA",
+   "ms": 198
+  },
+  {
+   "id": "port-louis-mu",
+   "name": "Port Louis",
+   "country": "MU",
+   "ms": 224
+  },
+  {
+   "id": "port-of-spain-tt",
+   "name": "Port-of-Spain",
+   "country": "TT",
+   "ms": 189
+  },
+  {
+   "id": "porto-alegre-br",
+   "name": "Porto Alegre",
+   "country": "BR",
+   "ms": 259
+  },
+  {
+   "id": "porto-novo-bj",
+   "name": "Porto-Novo",
+   "country": "BJ",
+   "ms": 143
+  },
+  {
+   "id": "potenza-it",
+   "name": "Potenza",
+   "country": "IT",
+   "ms": 53
+  },
+  {
+   "id": "prague-cz",
+   "name": "Prague",
+   "country": "CZ",
+   "ms": 34
+  },
+  {
+   "id": "pretoria-za",
+   "name": "Pretoria",
+   "country": "ZA",
+   "ms": 196
+  },
+  {
+   "id": "pristina-kosovo",
+   "name": "Pristina",
+   "country": "Kosovo",
+   "ms": 56
+  },
+  {
+   "id": "putrajaya-my",
+   "name": "Putrajaya",
+   "country": "MY",
+   "ms": 187
+  },
+  {
+   "id": "qaraghandy-kz",
+   "name": "Qaraghandy",
+   "country": "KZ",
+   "ms": 105
+  },
+  {
+   "id": "quito-ec",
+   "name": "Quito",
+   "country": "EC",
+   "ms": 200
+  },
+  {
+   "id": "qyzylorda-kz",
+   "name": "Qyzylorda",
+   "country": "KZ",
+   "ms": 97
+  },
+  {
+   "id": "raleigh-us",
+   "name": "Raleigh",
+   "country": "US",
+   "ms": 122
+  },
+  {
+   "id": "ramallah-ps",
+   "name": "Ramallah",
+   "country": "PS",
+   "ms": 89
+  },
+  {
+   "id": "reims-fr",
+   "name": "Reims",
+   "country": "FR",
+   "ms": 42
+  },
+  {
+   "id": "rennes-fr",
+   "name": "Rennes",
+   "country": "FR",
+   "ms": 43
+  },
+  {
+   "id": "reno-us",
+   "name": "Reno",
+   "country": "US",
+   "ms": 193
+  },
+  {
+   "id": "reykjavik-is",
+   "name": "Reykjavík",
+   "country": "IS",
+   "ms": 58
+  },
+  {
+   "id": "richmond-us",
+   "name": "Richmond",
+   "country": "US",
+   "ms": 100
+  },
+  {
+   "id": "riga-lv",
+   "name": "Riga",
+   "country": "LV",
+   "ms": 13
+  },
+  {
+   "id": "riyadh-sa",
+   "name": "Riyadh",
+   "country": "SA",
+   "ms": 104
+  },
+  {
+   "id": "rome-it",
+   "name": "Rome",
+   "country": "IT",
+   "ms": 46
+  },
+  {
+   "id": "sacramento-us",
+   "name": "Sacramento",
+   "country": "US",
+   "ms": 168
+  },
+  {
+   "id": "salt-lake-city-us",
+   "name": "Salt Lake City",
+   "country": "US",
+   "ms": 141
+  },
+  {
+   "id": "salvador-br",
+   "name": "Salvador",
+   "country": "BR",
+   "ms": 224
+  },
+  {
+   "id": "san-bernardino-us",
+   "name": "San Bernardino",
+   "country": "US",
+   "ms": 159
+  },
+  {
+   "id": "san-diego-us",
+   "name": "San Diego",
+   "country": "US",
+   "ms": 163
+  },
+  {
+   "id": "san-francisco-us",
+   "name": "San Francisco",
+   "country": "US",
+   "ms": 161
+  },
+  {
+   "id": "san-jose-cr",
+   "name": "San José",
+   "country": "CR",
+   "ms": 176
+  },
+  {
+   "id": "san-jose-us",
+   "name": "San Jose",
+   "country": "US",
+   "ms": 161
+  },
+  {
+   "id": "san-marino-sm",
+   "name": "San Marino",
+   "country": "SM",
+   "ms": 49
+  },
+  {
+   "id": "san-salvador-sv",
+   "name": "San Salvador",
+   "country": "SV",
+   "ms": 165
+  },
+  {
+   "id": "santa-barbara-us",
+   "name": "Santa Barbara",
+   "country": "US",
+   "ms": 176
+  },
+  {
+   "id": "santiago-cl",
+   "name": "Santiago",
+   "country": "CL",
+   "ms": 235
+  },
+  {
+   "id": "santiago-do",
+   "name": "Santiago",
+   "country": "DO",
+   "ms": 149
+  },
+  {
+   "id": "santo-domingo-do",
+   "name": "Santo Domingo",
+   "country": "DO",
+   "ms": 146
+  },
+  {
+   "id": "sao-paulo-br",
+   "name": "São Paulo",
+   "country": "BR",
+   "ms": 220
+  },
+  {
+   "id": "sarajevo-ba",
+   "name": "Sarajevo",
+   "country": "BA",
+   "ms": 51
+  },
+  {
+   "id": "saskatoon-ca",
+   "name": "Saskatoon",
+   "country": "CA",
+   "ms": 132
+  },
+  {
+   "id": "seattle-us",
+   "name": "Seattle",
+   "country": "US",
+   "ms": 155
+  },
+  {
+   "id": "semarang-id",
+   "name": "Semarang",
+   "country": "ID",
+   "ms": 202
+  },
+  {
+   "id": "semey-kz",
+   "name": "Semey",
+   "country": "KZ",
+   "ms": 101
+  },
+  {
+   "id": "seoul-kr",
+   "name": "Seoul",
+   "country": "KR",
+   "ms": 301
+  },
+  {
+   "id": "shenzhen-cn",
+   "name": "Shenzhen",
+   "country": "CN",
+   "ms": 221
+  },
+  {
+   "id": "shymkent-kz",
+   "name": "Shymkent",
+   "country": "KZ",
+   "ms": 97
+  },
+  {
+   "id": "singapore-sg",
+   "name": "Singapore",
+   "country": "SG",
+   "ms": 183
+  },
+  {
+   "id": "skopje-mk",
+   "name": "Skopje",
+   "country": "MK",
+   "ms": 51
+  },
+  {
+   "id": "sofia-bg",
+   "name": "Sofia",
+   "country": "BG",
+   "ms": 53
+  },
+  {
+   "id": "sorocaba-br",
+   "name": "Sorocaba",
+   "country": "BR",
+   "ms": 220
+  },
+  {
+   "id": "spokane-us",
+   "name": "Spokane",
+   "country": "US",
+   "ms": 154
+  },
+  {
+   "id": "sri-jayawardenepura-kotte-lk",
+   "name": "Sri Jayawardenepura Kotte",
+   "country": "LK",
+   "ms": 179
+  },
+  {
+   "id": "srinagar-in",
+   "name": "Srinagar",
+   "country": "IN",
+   "ms": 204
+  },
+  {
+   "id": "st-paul-us",
+   "name": "St. Paul",
+   "country": "US",
+   "ms": 127
+  },
+  {
+   "id": "st-petersburg-ru",
+   "name": "St. Petersburg",
+   "country": "RU",
+   "ms": 22
+  },
+  {
+   "id": "stockholm-se",
+   "name": "Stockholm",
+   "country": "SE",
+   "ms": 8
+  },
+  {
+   "id": "strasbourg-fr",
+   "name": "Strasbourg",
+   "country": "FR",
+   "ms": 35
+  },
+  {
+   "id": "surabaya-id",
+   "name": "Surabaya",
+   "country": "ID",
+   "ms": 279
+  },
+  {
+   "id": "surakarta-id",
+   "name": "Surakarta",
+   "country": "ID",
+   "ms": 202
+  },
+  {
+   "id": "sydney-au",
+   "name": "Sydney",
+   "country": "AU",
+   "ms": 285
+  },
+  {
+   "id": "taichung-tw",
+   "name": "Taichung",
+   "country": "TW",
+   "ms": 228
+  },
+  {
+   "id": "taipei-tw",
+   "name": "Taipei",
+   "country": "TW",
+   "ms": 230
+  },
+  {
+   "id": "tallinn-ee",
+   "name": "Tallinn",
+   "country": "EE",
+   "ms": 2
+  },
+  {
+   "id": "tampa-us",
+   "name": "Tampa",
+   "country": "US",
+   "ms": 136
+  },
+  {
+   "id": "tampere-fi",
+   "name": "Tampere",
+   "country": "FI",
+   "ms": 5
+  },
+  {
+   "id": "taraz-kz",
+   "name": "Taraz",
+   "country": "KZ",
+   "ms": 88
+  },
+  {
+   "id": "tashkent-uz",
+   "name": "Tashkent",
+   "country": "UZ",
+   "ms": 77
+  },
+  {
+   "id": "tbilisi-ge",
+   "name": "Tbilisi",
+   "country": "GE",
+   "ms": 84
+  },
+  {
+   "id": "tehran-ir",
+   "name": "Tehran",
+   "country": "IR",
+   "ms": 82
+  },
+  {
+   "id": "tel-aviv-il",
+   "name": "Tel Aviv",
+   "country": "IL",
+   "ms": 89
+  },
+  {
+   "id": "the-hague-nl",
+   "name": "The Hague",
+   "country": "NL",
+   "ms": 27
+  },
+  {
+   "id": "thessaloniki-gr",
+   "name": "Thessaloniki",
+   "country": "GR",
+   "ms": 61
+  },
+  {
+   "id": "tijuana-mx",
+   "name": "Tijuana",
+   "country": "MX",
+   "ms": 163
+  },
+  {
+   "id": "tirana-al",
+   "name": "Tirana",
+   "country": "AL",
+   "ms": 63
+  },
+  {
+   "id": "tokyo-jp",
+   "name": "Tokyo",
+   "country": "JP",
+   "ms": 260
+  },
+  {
+   "id": "tomsk-ru",
+   "name": "Tomsk",
+   "country": "RU",
+   "ms": 78
+  },
+  {
+   "id": "topeka-us",
+   "name": "Topeka",
+   "country": "US",
+   "ms": 123
+  },
+  {
+   "id": "toronto-ca",
+   "name": "Toronto",
+   "country": "CA",
+   "ms": 108
+  },
+  {
+   "id": "toulouse-fr",
+   "name": "Toulouse",
+   "country": "FR",
+   "ms": 50
+  },
+  {
+   "id": "trento-it",
+   "name": "Trento",
+   "country": "IT",
+   "ms": 48
+  },
+  {
+   "id": "trieste-it",
+   "name": "Trieste",
+   "country": "IT",
+   "ms": 47
+  },
+  {
+   "id": "tripoli-ly",
+   "name": "Tripoli",
+   "country": "LY",
+   "ms": 84
+  },
+  {
+   "id": "trondheim-no",
+   "name": "Trondheim",
+   "country": "NO",
+   "ms": 20
+  },
+  {
+   "id": "turin-it",
+   "name": "Turin",
+   "country": "IT",
+   "ms": 39
+  },
+  {
+   "id": "ulaanbaatar-mn",
+   "name": "Ulaanbaatar",
+   "country": "MN",
+   "ms": 128
+  },
+  {
+   "id": "vaduz-li",
+   "name": "Vaduz",
+   "country": "LI",
+   "ms": 34
+  },
+  {
+   "id": "valencia-ve",
+   "name": "Valencia",
+   "country": "VE",
+   "ms": 191
+  },
+  {
+   "id": "valparaiso-cl",
+   "name": "Valparaíso",
+   "country": "CL",
+   "ms": 247
+  },
+  {
+   "id": "vancouver-ca",
+   "name": "Vancouver",
+   "country": "CA",
+   "ms": 152
+  },
+  {
+   "id": "vatican-city-va",
+   "name": "Vatican City",
+   "country": "VA",
+   "ms": 46
+  },
+  {
+   "id": "venice-it",
+   "name": "Venice",
+   "country": "IT",
+   "ms": 42
+  },
+  {
+   "id": "victoria-ca",
+   "name": "Victoria",
+   "country": "CA",
+   "ms": 151
+  },
+  {
+   "id": "vienna-at",
+   "name": "Vienna",
+   "country": "AT",
+   "ms": 40
+  },
+  {
+   "id": "vilnius-lt",
+   "name": "Vilnius",
+   "country": "LT",
+   "ms": 21
+  },
+  {
+   "id": "vaasa-fi",
+   "name": "Vaasa",
+   "country": "FI",
+   "ms": 9
+  },
+  {
+   "id": "warsaw-pl",
+   "name": "Warsaw",
+   "country": "PL",
+   "ms": 42
+  },
+  {
+   "id": "washington-d-c-us",
+   "name": "Washington, D.C.",
+   "country": "US",
+   "ms": 104
+  },
+  {
+   "id": "wellington-nz",
+   "name": "Wellington",
+   "country": "NZ",
+   "ms": 307
+  },
+  {
+   "id": "willemstad-cw",
+   "name": "Willemstad",
+   "country": "CW",
+   "ms": 165
+  },
+  {
+   "id": "worcester-za",
+   "name": "Worcester",
+   "country": "ZA",
+   "ms": 179
+  },
+  {
+   "id": "yaroslavl-ru",
+   "name": "Yaroslavl",
+   "country": "RU",
+   "ms": 30
+  },
+  {
+   "id": "yerevan-am",
+   "name": "Yerevan",
+   "country": "AM",
+   "ms": 89
+  },
+  {
+   "id": "zagreb-hr",
+   "name": "Zagreb",
+   "country": "HR",
+   "ms": 49
+  },
+  {
+   "id": "zanzibar-tz",
+   "name": "Zanzibar",
+   "country": "TZ",
+   "ms": 155
+  },
+  {
+   "id": "zurich-ch",
+   "name": "Zürich",
+   "country": "CH",
+   "ms": 35
+  }
+ ],
+ "zones": {
+  "Asia/Dubai": "dubai-ae",
+  "Asia/Kabul": "kabul-af",
+  "Europe/Tirane": "tirana-al",
+  "Asia/Yerevan": "yerevan-am",
+  "Africa/Luanda": "luanda-ao",
+  "America/Argentina/Buenos_Aires": "buenos-aires-ar",
+  "America/Argentina/Rio_Gallegos": "el-calafate-ar",
+  "America/Argentina/Ushuaia": "el-calafate-ar",
+  "Europe/Vienna": "vienna-at",
+  "Australia/Hobart": "melbourne-au",
+  "Australia/Melbourne": "melbourne-au",
+  "Australia/Sydney": "sydney-au",
+  "Australia/Brisbane": "brisbane-au",
+  "Australia/Perth": "perth-au",
+  "Asia/Baku": "baku-az",
+  "Europe/Sarajevo": "sarajevo-ba",
+  "Europe/Brussels": "brussels-be",
+  "Africa/Ouagadougou": "ouagadougou-bf",
+  "Europe/Sofia": "sofia-bg",
+  "Asia/Bahrain": "manama-bh",
+  "Africa/Porto-Novo": "cotonou-bj",
+  "America/Fortaleza": "fortaleza-br",
+  "America/Maceio": "feira-de-santana-br",
+  "America/Bahia": "salvador-br",
+  "America/Sao_Paulo": "sao-paulo-br",
+  "Europe/Minsk": "minsk-by",
+  "America/Toronto": "toronto-ca",
+  "America/Regina": "saskatoon-ca",
+  "America/Swift_Current": "saskatoon-ca",
+  "America/Edmonton": "saskatoon-ca",
+  "America/Vancouver": "vancouver-ca",
+  "America/Creston": "vancouver-ca",
+  "Europe/Zurich": "geneva-ch",
+  "America/Santiago": "santiago-cl",
+  "Africa/Douala": "douala-cm",
+  "America/Bogota": "bogota-co",
+  "America/Costa_Rica": "san-jose-cr",
+  "America/Curacao": "willemstad-cw",
+  "Europe/Prague": "prague-cz",
+  "Europe/Berlin": "berlin-de",
+  "Europe/Busingen": "munich-de",
+  "Africa/Djibouti": "djibouti-dj",
+  "Europe/Copenhagen": "copenhagen-dk",
+  "America/Santo_Domingo": "santo-domingo-do",
+  "America/Guayaquil": "guayaquil-ec",
+  "Europe/Tallinn": "tallinn-ee",
+  "Europe/Madrid": "madrid-es",
+  "Africa/Ceuta": "madrid-es",
+  "Europe/Helsinki": "helsinki-fi",
+  "Pacific/Pohnpei": "palikir-fm",
+  "Pacific/Kosrae": "palikir-fm",
+  "Europe/Paris": "paris-fr",
+  "Europe/London": "london-gb",
+  "Asia/Tbilisi": "tbilisi-ge",
+  "Africa/Accra": "accra-gh",
+  "Europe/Athens": "athens-gr",
+  "America/Guatemala": "guatemala-city-gt",
+  "Pacific/Guam": "hagatna-gu",
+  "Asia/Hong_Kong": "hong-kong-hk",
+  "Europe/Zagreb": "zagreb-hr",
+  "Europe/Budapest": "budapest-hu",
+  "Asia/Jakarta": "jakarta-id",
+  "Europe/Dublin": "dublin-ie",
+  "Asia/Jerusalem": "tel-aviv-il",
+  "Europe/Isle_of_Man": "douglas-im",
+  "Asia/Kolkata": "mumbai-in",
+  "Asia/Baghdad": "mosul-iq",
+  "Asia/Tehran": "tehran-ir",
+  "Atlantic/Reykjavik": "reykjavik-is",
+  "Europe/Rome": "rome-it",
+  "Asia/Tokyo": "tokyo-jp",
+  "Africa/Nairobi": "nairobi-ke",
+  "Asia/Bishkek": "bishkek-kg",
+  "Asia/Phnom_Penh": "phnom-penh-kh",
+  "Asia/Seoul": "seoul-kr",
+  "Asia/Almaty": "almaty-kz",
+  "Asia/Qyzylorda": "qyzylorda-kz",
+  "Asia/Qostanay": "aqtobe-kz",
+  "Asia/Aqtobe": "aqtobe-kz",
+  "Asia/Atyrau": "aqtobe-kz",
+  "Asia/Oral": "aqtobe-kz",
+  "Asia/Beirut": "beirut-lb",
+  "Europe/Vaduz": "vaduz-li",
+  "Asia/Colombo": "colombo-lk",
+  "Europe/Vilnius": "vilnius-lt",
+  "Europe/Luxembourg": "luxembourg-lu",
+  "Europe/Riga": "riga-lv",
+  "Africa/Tripoli": "tripoli-ly",
+  "Europe/Chisinau": "chisinau-md",
+  "Indian/Antananarivo": "antananarivo-mg",
+  "Europe/Skopje": "skopje-mk",
+  "Asia/Ulaanbaatar": "ulaanbaatar-mn",
+  "Asia/Macau": "macau-mo",
+  "Indian/Mauritius": "port-louis-mu",
+  "Indian/Maldives": "male-mv",
+  "America/Mexico_City": "mexico-city-mx",
+  "America/Tijuana": "tijuana-mx",
+  "Asia/Kuala_Lumpur": "kuala-lumpur-my",
+  "Africa/Maputo": "maputo-mz",
+  "Pacific/Noumea": "noumea-nc",
+  "Africa/Lagos": "lagos-ng",
+  "Europe/Amsterdam": "the-hague-nl",
+  "Europe/Oslo": "oslo-no",
+  "Asia/Kathmandu": "kathmandu-np",
+  "Pacific/Auckland": "auckland-nz",
+  "America/Panama": "panama-city-pa",
+  "America/Lima": "lima-pe",
+  "Asia/Manila": "manila-ph",
+  "Asia/Karachi": "lahore-pk",
+  "Europe/Warsaw": "warsaw-pl",
+  "Asia/Gaza": "gaza-city-ps",
+  "Asia/Hebron": "ramallah-ps",
+  "Europe/Lisbon": "lisbon-pt",
+  "Pacific/Palau": "melekeok-pw",
+  "Europe/Bucharest": "bucharest-ro",
+  "Europe/Belgrade": "belgrade-rs",
+  "Europe/Moscow": "moscow-ru",
+  "Europe/Simferopol": "odesa-ua",
+  "Europe/Kirov": "yaroslavl-ru",
+  "Asia/Novosibirsk": "novosibirsk-ru",
+  "Asia/Barnaul": "novosibirsk-ru",
+  "Asia/Tomsk": "tomsk-ru",
+  "Asia/Novokuznetsk": "novosibirsk-ru",
+  "Asia/Krasnoyarsk": "tomsk-ru",
+  "Asia/Chita": "chita-ru",
+  "Asia/Riyadh": "riyadh-sa",
+  "Europe/Stockholm": "stockholm-se",
+  "Asia/Singapore": "singapore-sg",
+  "Europe/Ljubljana": "ljubljana-si",
+  "Europe/Bratislava": "bratislava-sk",
+  "Africa/Freetown": "freetown-sl",
+  "Europe/San_Marino": "san-marino-sm",
+  "Africa/Mogadishu": "mogadishu-so",
+  "America/El_Salvador": "san-salvador-sv",
+  "Asia/Damascus": "damascus-sy",
+  "Asia/Bangkok": "bangkok-th",
+  "Asia/Dushanbe": "dushanbe-tj",
+  "Europe/Istanbul": "istanbul-tr",
+  "America/Port_of_Spain": "port-of-spain-tt",
+  "Pacific/Funafuti": "funafuti-tv",
+  "Asia/Taipei": "taipei-tw",
+  "Africa/Dar_es_Salaam": "dar-es-salaam-tz",
+  "Europe/Kyiv": "kyiv-ua",
+  "Africa/Kampala": "kampala-ug",
+  "America/New_York": "new-york-us",
+  "America/Detroit": "detroit-us",
+  "America/Kentucky/Louisville": "indianapolis-us",
+  "America/Kentucky/Monticello": "nashville-us",
+  "America/Indiana/Indianapolis": "indianapolis-us",
+  "America/Indiana/Vincennes": "indianapolis-us",
+  "America/Indiana/Winamac": "chicago-us",
+  "America/Indiana/Marengo": "indianapolis-us",
+  "America/Indiana/Petersburg": "indianapolis-us",
+  "America/Indiana/Vevay": "indianapolis-us",
+  "America/Chicago": "chicago-us",
+  "America/Indiana/Tell_City": "nashville-us",
+  "America/Indiana/Knox": "chicago-us",
+  "America/Menominee": "chicago-us",
+  "America/Denver": "denver-us",
+  "America/Boise": "spokane-us",
+  "America/Phoenix": "phoenix-us",
+  "America/Los_Angeles": "los-angeles-us",
+  "America/Montevideo": "montevideo-uy",
+  "Asia/Samarkand": "tashkent-uz",
+  "Asia/Tashkent": "tashkent-uz",
+  "Europe/Vatican": "vatican-city-va",
+  "America/Caracas": "caracas-ve",
+  "Asia/Ho_Chi_Minh": "ho-chi-minh-city-vn",
+  "Africa/Johannesburg": "johannesburg-za",
+  "Australia/ACT": "sydney-au",
+  "Australia/NSW": "sydney-au",
+  "Australia/Queensland": "brisbane-au",
+  "Australia/Tasmania": "melbourne-au",
+  "Australia/Victoria": "melbourne-au",
+  "Australia/West": "perth-au",
+  "Brazil/East": "sao-paulo-br",
+  "CET": "brussels-be",
+  "Canada/Eastern": "toronto-ca",
+  "Canada/Mountain": "saskatoon-ca",
+  "Canada/Pacific": "vancouver-ca",
+  "Canada/Saskatchewan": "saskatoon-ca",
+  "Chile/Continental": "santiago-cl",
+  "EET": "athens-gr",
+  "EST": "panama-city-pa",
+  "Eire": "dublin-ie",
+  "GB": "london-gb",
+  "GB-Eire": "london-gb",
+  "Hongkong": "hong-kong-hk",
+  "Iran": "tehran-ir",
+  "Israel": "tel-aviv-il",
+  "Japan": "tokyo-jp",
+  "Libya": "tripoli-ly",
+  "MET": "brussels-be",
+  "MST": "phoenix-us",
+  "Mexico/BajaNorte": "tijuana-mx",
+  "Mexico/General": "mexico-city-mx",
+  "NZ": "auckland-nz",
+  "Navajo": "denver-us",
+  "Poland": "warsaw-pl",
+  "Portugal": "lisbon-pt",
+  "ROC": "taipei-tw",
+  "ROK": "seoul-kr",
+  "Singapore": "singapore-sg",
+  "Turkey": "istanbul-tr",
+  "US/Arizona": "phoenix-us",
+  "US/Central": "chicago-us",
+  "US/East-Indiana": "indianapolis-us",
+  "US/Eastern": "new-york-us",
+  "US/Indiana-Starke": "chicago-us",
+  "US/Michigan": "detroit-us",
+  "US/Mountain": "denver-us",
+  "US/Pacific": "los-angeles-us",
+  "W-SU": "moscow-ru",
+  "America/Buenos_Aires": "buenos-aires-ar",
+  "America/Indianapolis": "indianapolis-us",
+  "America/Knox_IN": "chicago-us",
+  "America/Louisville": "indianapolis-us",
+  "Africa/Addis_Ababa": "nairobi-ke",
+  "Africa/Asmara": "nairobi-ke",
+  "Africa/Bangui": "lagos-ng",
+  "Africa/Blantyre": "maputo-mz",
+  "Africa/Brazzaville": "lagos-ng",
+  "Africa/Bujumbura": "maputo-mz",
+  "Africa/Gaborone": "maputo-mz",
+  "Africa/Harare": "maputo-mz",
+  "Africa/Kigali": "maputo-mz",
+  "Africa/Kinshasa": "lagos-ng",
+  "Africa/Libreville": "lagos-ng",
+  "Africa/Lubumbashi": "maputo-mz",
+  "Africa/Lusaka": "maputo-mz",
+  "Africa/Malabo": "lagos-ng",
+  "Africa/Maseru": "johannesburg-za",
+  "Africa/Mbabane": "johannesburg-za",
+  "Africa/Niamey": "lagos-ng",
+  "America/Atikokan": "panama-city-pa",
+  "America/Cayman": "panama-city-pa",
+  "America/Nassau": "toronto-ca",
+  "Antarctica/McMurdo": "auckland-nz",
+  "Antarctica/Syowa": "riyadh-sa",
+  "Arctic/Longyearbyen": "berlin-de",
+  "Asia/Aden": "riyadh-sa",
+  "Asia/Kuwait": "riyadh-sa",
+  "Asia/Muscat": "dubai-ae",
+  "Asia/Vientiane": "bangkok-th",
+  "Europe/Guernsey": "london-gb",
+  "Europe/Jersey": "london-gb",
+  "Europe/Mariehamn": "helsinki-fi",
+  "Europe/Monaco": "paris-fr",
+  "Europe/Podgorica": "belgrade-rs",
+  "Indian/Christmas": "bangkok-th",
+  "Indian/Comoro": "nairobi-ke",
+  "Indian/Kerguelen": "male-mv",
+  "Indian/Mahe": "dubai-ae",
+  "Indian/Mayotte": "nairobi-ke",
+  "Indian/Reunion": "dubai-ae",
+  "Pacific/Saipan": "hagatna-gu",
+  "America/Coral_Harbour": "panama-city-pa",
+  "America/Ensenada": "tijuana-mx",
+  "America/Fort_Wayne": "indianapolis-us",
+  "America/Montreal": "toronto-ca",
+  "America/Nipigon": "toronto-ca",
+  "America/Santa_Isabel": "tijuana-mx",
+  "America/Shiprock": "denver-us",
+  "America/Thunder_Bay": "toronto-ca",
+  "America/Yellowknife": "saskatoon-ca",
+  "Antarctica/South_Pole": "auckland-nz",
+  "Asia/Choibalsan": "ulaanbaatar-mn",
+  "Asia/Tel_Aviv": "tel-aviv-il",
+  "Atlantic/Jan_Mayen": "berlin-de",
+  "Australia/Canberra": "sydney-au",
+  "Australia/Currie": "melbourne-au",
+  "Europe/Belfast": "london-gb",
+  "Europe/Tiraspol": "chisinau-md",
+  "Europe/Uzhgorod": "kyiv-ua",
+  "Europe/Zaporozhye": "kyiv-ua",
+  "WET": "lisbon-pt",
+  "Africa/Asmera": "nairobi-ke",
+  "Asia/Calcutta": "mumbai-in",
+  "Asia/Istanbul": "istanbul-tr",
+  "Asia/Katmandu": "kathmandu-np",
+  "Asia/Macao": "macau-mo",
+  "Asia/Saigon": "ho-chi-minh-city-vn",
+  "Asia/Ulan_Bator": "ulaanbaatar-mn",
+  "Europe/Kiev": "kyiv-ua"
+ }
+}

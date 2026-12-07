@@ -2,35 +2,51 @@
 import Layout from "../layouts/layout.astro";
 import CtaLink from "../components/cta-link.astro";
 import Lead from "../components/lead.astro";
+import { atlas, cities, measuredOn } from "../data/ping";
 import { goose, links, tones } from "../data/site";
 
 /*
- * Who drew our goose, for the reader who followed the credit in the
- * footer. The artist asked for the credit to say clearly that the goose
- * is from janky.tumblr.com; the line under the goose's name says it, and
- * the link at the foot goes there.
+ * Whose work the site shows that is not ours, for the reader who followed
+ * a credit: the goose, from the footer, and the ping figures, from the
+ * Ping page.
  *
- * Hung as in a gallery: the goose on a blue wall, and beside it, touching,
- * its label, with the work's name, the artist, the facts in rows and a
- * line of wall text. The two touch so they read as one thing. On a phone
- * the label hangs under the picture. The facts are in src/data/site.ts.
+ * Each is hung as in a gallery: the work on a wall, and beside it,
+ * touching, its label, with the work's name, whose it is, the facts in
+ * rows and a line of wall text. The two touch so they read as one thing.
+ * On a phone the label hangs under the picture.
+ *
+ * The goose's artist asked for the credit to say clearly that the goose
+ * is from janky.tumblr.com; the line under the goose's name says it, and
+ * the link at the foot goes there. RIPE Atlas lets us show its figures on
+ * condition that its logo, a link to it and its own description are on
+ * the site: its wall holds the logo, its wall text is the description,
+ * word for word, and the link at the foot goes there. The facts are in
+ * src/data/site.ts and src/data/ping.ts.
  */
-const rows = [
+const gooseRows = [
   { term: "Formerly", html: `<code class="type-code-02 text-primary">${goose.emoji}</code>, in the pack “${goose.pack}”` },
   { term: "On view", html: "The logo at the top of every page, and the icon on your browser tab" },
   { term: "Also on view", html: `Many more of ${goose.artist}’s emojis, in our <a href="${links.discord}" class="link">Discord flock</a>` },
   { term: "Credit", html: "Courtesy of the artist" },
 ];
+
+const pingRows = [
+  { term: "On view", html: `The ping from your city, on the <a href="/ping/" class="link">Ping page</a> and the home page` },
+  { term: "Measured", html: `On ${measuredOn}, from ${cities.length} cities to Helsinki` },
+  { term: "Credit", html: "Courtesy of the RIPE NCC" },
+];
+
+const [aboutBefore, aboutAfter] = atlas.about.split(atlas.href);
 ---
 
 <Layout
   title="Credits"
-  description={`The goose in the QuackHost logo is drawn by ${goose.artist}, of ${goose.home}.`}
+  description={`The goose in the QuackHost logo is drawn by ${goose.artist}, of ${goose.home}, and the ping figures are measured by RIPE Atlas.`}
 >
   <Lead title="Credits" />
 
   <section>
-    <div class="shell grid-16 pb-16 pt-8 lg:pb-24">
+    <div class="shell grid-16 gap-y-16 pb-16 pt-8 lg:gap-y-24 lg:pb-24">
       <div class="col-span-full grid lg:col-span-12 lg:grid-cols-2">
         <div
           class:list={[
@@ -54,7 +70,7 @@ const rows = [
           </p>
 
           <dl class="placard mt-8">
-            {rows.map((row) => (
+            {gooseRows.map((row) => (
               <div>
                 <dt class="type-heading-01">{row.term}</dt>
                 <dd class="text-pretty text-secondary" set:html={row.html} />
@@ -70,6 +86,39 @@ const rows = [
             <CtaLink href={goose.href}>
               More {goose.artist} emojis at {goose.home}
             </CtaLink>
+          </p>
+        </div>
+      </div>
+
+      <div id="ping" class="col-span-full grid lg:col-span-12 lg:grid-cols-2">
+        <div class="flex items-center justify-center bg-white px-6 py-12 lg:p-12">
+          <img
+            src={atlas.logo}
+            alt="RIPE NCC, RIPE Atlas"
+            width="293"
+            height="80"
+            class="h-auto w-[min(18.3125rem,80%)]"
+          />
+        </div>
+
+        <div class="flex flex-col bg-layer p-6 lg:p-8">
+          <h2 class="type-heading-04">Ping figures</h2>
+          <p class="mt-1 text-secondary">Measured by RIPE Atlas, of the RIPE NCC</p>
+
+          <dl class="placard mt-8">
+            {pingRows.map((row) => (
+              <div>
+                <dt class="type-heading-01">{row.term}</dt>
+                <dd class="text-pretty text-secondary" set:html={row.html} />
+              </div>
+            ))}
+          </dl>
+
+          <p class="mt-8 text-pretty text-secondary">
+            {aboutBefore}<a href={atlas.href} class="link">{atlas.href}</a>{aboutAfter}
+          </p>
+          <p class="mt-8 lg:mt-auto lg:pt-8">
+            <CtaLink href={atlas.href}>More at atlas.ripe.net</CtaLink>
           </p>
         </div>
       </div>

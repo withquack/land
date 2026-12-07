@@ -7,10 +7,12 @@ import Box from "../components/box.astro";
 import Button from "../components/button.astro";
 import CtaBand from "../components/cta-band.astro";
 import Icon from "../components/icon.astro";
+import PingBars from "../components/ping-bars.astro";
 import PlaneShowcase from "../components/plane-showcase.astro";
 import Section from "../components/section.astro";
 import { faqs } from "../data/faq";
 import { hosts } from "../data/hosts";
+import { cities, lightBars, noticeOf, zones } from "../data/ping";
 import { formatPrice, pricePerGb, priceOf, smallest } from "../data/plans";
 import {
   hardwareLine,
@@ -22,6 +24,33 @@ import {
 
 const from = formatPrice(priceOf(smallest));
 const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
+
+/*
+ * Under the price, the ping from the reader's own city, from the Ping
+ * page's figures: the first thing a player asks of a server in another
+ * country. The city is the one the reader's clock is set to, read in the
+ * browser and sent nowhere, before the hero is first drawn, and its ping
+ * is shown as bars too, as players know it from a game. Where the clock
+ * names no city we have a figure for, the line says where to find one, and
+ * the bars stay hidden.
+ */
+const startCities = [...new Set(Object.values(zones))];
+const byId = new Map(cities.map((city) => [city.id, city]));
+const pingScript = `(function () {
+  var zones = ${JSON.stringify(Object.fromEntries(Object.entries(zones).map(([zone, id]) => [zone, startCities.indexOf(id)])))};
+  var cities = ${JSON.stringify(startCities.map((id) => [id, byId.get(id)!.name, byId.get(id)!.ms, noticeOf(byId.get(id)!.ms)]))};
+  var zone = "";
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (error) {}
+  var city = cities[zones[zone]];
+  if (!city) return;
+  var link = document.getElementById("hero-ping");
+  link.href = "/ping/#" + city[0];
+  link.textContent = city[2] + " ms ping from " + city[1];
+  var bars = document.getElementById("hero-bars");
+  ${lightBars}
+  lightBars(bars, city[3]);
+  bars.classList.remove("hidden");
+})();`;
 ---
 
 <Layout
@@ -42,7 +71,18 @@ const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
         </h1>
         <p class="mt-6 max-w-[36rem] text-pretty type-heading-03 text-white/90">
           Game servers in {site.location}, from {from} a month.
+          <span class="mt-2 flex items-baseline gap-3">
+            <PingBars id="hero-bars" class="hidden text-white" />
+            <a
+              id="hero-ping"
+              href="/ping/"
+              class="text-white underline decoration-1 underline-offset-[0.2em] transition-colors duration-70 ease-productive hover:decoration-2"
+            >
+              See the ping from your city
+            </a>
+          </span>
         </p>
+        <script is:inline set:html={pingScript} />
         <div class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-auto lg:pt-10">
           <Button href="/pricing/" class="md:w-64">
             Launch your server

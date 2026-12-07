@@ -2,7 +2,7 @@
 
 Built with [Alpine.js], [Astro] and [Tailwind CSS]. Hosted on [Cloudflare Pages].
 
-The QuackHost website, with every game we host and what each size costs.
+The QuackHost website, with every game we host, what each size costs and the ping from your city.
 
 [Alpine.js]: https://alpinejs.dev
 [Astro]: https://astro.build
