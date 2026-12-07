@@ -24,7 +24,7 @@ type Props = MarkdownLayoutProps<{
 const { frontmatter, headings } = Astro.props;
 
 const sections = headings.filter((heading) => heading.depth === 2);
-const updated = new Date(frontmatter.updated).toLocaleDateString("en-GB", {
+const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   day: "numeric",
   month: "long",
   year: "numeric",

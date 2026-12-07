@@ -6,9 +6,9 @@ import { links, nav } from "../data/site";
 
 // Compare paths without their trailing slash, so "/pricing" and "/pricing/"
 // count as the same page.
-const normalise = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
-const path = normalise(Astro.url.pathname);
-const isCurrent = (href: string) => normalise(href) === path;
+const normalize = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
+const path = normalize(Astro.url.pathname);
+const isCurrent = (href: string) => normalize(href) === path;
 
 const item =
   "flex h-12 items-center px-3 transition-colors duration-70 ease-productive hover:bg-layer focus-inset";

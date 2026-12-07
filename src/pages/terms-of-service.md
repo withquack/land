@@ -43,7 +43,7 @@ Outside those two cases, time you have already paid for is not refunded, but you
 
 Nothing in these terms limits rights that the law gives you and that cannot be waived.
 
-## 6. Cancelling
+## 6. Canceling
 
 - There is no minimum term. You can cancel at any time from the client portal.
 - After you cancel, the service runs until the end of the period you have paid for.
@@ -61,7 +61,7 @@ You may not use our services to:
 - get around resource limits, or interfere with other customers' services;
 - resell or sublet the service without our written agreement.
 
-You must also follow the licence terms of whatever you run. For a Minecraft server that includes the Minecraft End User License Agreement and Mojang's usage guidelines, including their rules on how servers may charge players.
+You must also follow the license terms of whatever you run. For a Minecraft server that includes the Minecraft End User License Agreement and Mojang's usage guidelines, including their rules on how servers may charge players.
 
 If we believe a service breaks these rules, we may suspend it, remove the content concerned, or end the service. Where we reasonably can, we will warn you first and give you the chance to fix the problem. In serious cases, such as illegal content or an attack in progress, we may act immediately. To report abuse of a QuackHost server, write to [legal@quack.host](mailto:legal@quack.host).
 

@@ -40,7 +40,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 We do not sell personal data. We share it only with the companies that help us run the service, and only as far as they need it:
 
-- Our data centre provider in Helsinki, Finland: hosting for servers.
+- Our data center provider in Helsinki, Finland: hosting for servers.
 - Our backup storage provider: the off-site copies of your backups.
 - Our payment providers, including PayPal: taking payments.
 - The providers of our billing and email systems: invoices and the messages we send you.

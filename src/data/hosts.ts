@@ -70,7 +70,7 @@ export const hosts: Host[] = [
     facts: [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
       {
-        term: "Customise with",
+        term: "Customize with",
         detail: "Plugins on Paper or Spigot; mods on Fabric, NeoForge or Forge",
       },
     ],
@@ -134,7 +134,7 @@ export const hosts: Host[] = [
       },
       // Consoles have nowhere to type a server's address. The owner's word.
       { term: "On consoles", detail: "Players join through BedrockConnect" },
-      { term: "Customise with", detail: "Add-ons" },
+      { term: "Customize with", detail: "Add-ons" },
     ],
     guides: [
       guide(
@@ -188,14 +188,14 @@ export const hosts: Host[] = [
     points: ["Upload worlds, mods and configs with drag and drop"],
     facts: [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
-      { term: "Customise with", detail: "tModLoader mods or TShock plugins" },
+      { term: "Customize with", detail: "tModLoader mods or TShock plugins" },
     ],
     guides: [],
     startRam: 4,
     sizing: "Plenty for most worlds: Terraria is light on memory.",
   },
   {
-    // In early access since 13 January 2026. The figures are from Hytale's
+    // In early access since January 13, 2026. The figures are from Hytale's
     // own server manual: 4 GiB of memory at least, and mods that live on
     // the server, so players install nothing.
     id: "hytale",
@@ -206,14 +206,14 @@ export const hosts: Host[] = [
     summary:
       "A block world built for adventure, with mods nobody has to install.",
     intro:
-      "Hytale is a block game with adventure at its centre: explore, fight and build in a world made for it. It is in early access, and its servers came out with the game, so your community can have a world of its own from the start.",
+      "Hytale is a block game with adventure at its center: explore, fight and build in a world made for it. It is in early access, and its servers came out with the game, so your community can have a world of its own from the start.",
     points: [
       "Drop a mod into the mods folder and everyone who joins has it",
       "Take a backup before each early-access update, and roll back if it goes wrong",
     ],
     facts: [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
-      { term: "Customise with", detail: "Mods, kept on the server" },
+      { term: "Customize with", detail: "Mods, kept on the server" },
     ],
     guides: [
       guide(
@@ -238,7 +238,7 @@ export const hosts: Host[] = [
     points: ["Upload your existing world and carry on where you left off"],
     facts: [
       { term: "Plays on", detail: "PC and Xbox, with cross-play" },
-      { term: "Customise with", detail: "Mods" },
+      { term: "Customize with", detail: "Mods" },
     ],
     guides: [],
     startRam: 4,
