@@ -10,7 +10,7 @@ import "../styles/global.css";
 // fallback type.
 import plexLight from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-300-normal.woff2?url";
 import plexRegular from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
-import { site } from "../data/site";
+import { site, type LinkCard } from "../data/site";
 
 interface Props {
   /** Page name. The browser title becomes "QuackHost / {title}". */
@@ -19,13 +19,18 @@ interface Props {
   description: string;
   /** Keep the page out of search results. */
   noindex?: boolean;
+  /**
+   * The picture a link to the page shows where it is pasted: the page's
+   * own picture's card, or, for a page without one, the site's.
+   */
+  card?: LinkCard;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, card = "quack-host" } = Astro.props;
 
 const pageTitle = `${site.name} / ${title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialCard = new URL("/social-card.png", Astro.site);
+const socialCard = new URL(`/cards/${card}.png`, Astro.site);
 ---
 
 <!doctype html>

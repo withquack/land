@@ -7,6 +7,9 @@ import Lead from "../components/lead.astro";
 import { parts } from "../data/hardware";
 import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
 
+// The city alone, for the line under the place's name.
+const city = site.location.split(",")[0];
+
 /*
  * The specification, for the reader who wants to know what they are
  * ordering before they order it. One box for each part, and each part is
@@ -24,6 +27,7 @@ import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
 <Layout
   title="Hardware"
   description={`What a QuackHost server runs on: up to ${threadsLine} on every size, ${hardwareLine}, in ${site.location}.`}
+  card="hardware"
 >
   <Lead
     title="Hardware"
@@ -60,13 +64,14 @@ import { hardwareLine, links, site, threadsLine, tones } from "../data/site";
         <Art
           name="hardware"
           eager
-          class="mx-auto h-auto w-full max-w-[12rem] lg:max-w-[20rem]"
+          snap
+          class="mx-auto w-full max-w-[12rem] lg:max-w-[20rem]"
         />
         <h2 class="mt-6 type-heading-03 lg:mt-auto lg:pt-10">
           In {site.location}
         </h2>
         <p class="mt-2 text-pretty text-white/90">
-          Every machine is in Helsinki, our first location. Whether they are
+          Every machine is in {city}, our first location. Whether they are
           up, and how they have been, is on the status page.
         </p>
         <p class="mt-6">

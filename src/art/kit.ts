@@ -457,15 +457,6 @@ export function treasure(scene: Scene, [x, y, z]: Vec) {
     .box([x, y, z + 1.5], [2.6, 2.6, 0.9], gold); // heaped with gold
 }
 
-/** A signpost: an address of your own. */
-export function signpost(scene: Scene, [x, y, z]: Vec) {
-  scene
-    .box([x, y, z], [1, 1, 4], darkWood) // post
-    .box([x - 3, y, z + 4], [7, 1, 4], wood) // board
-    .patchLeft([x - 2, y + 1, z + 6.3], 5, 0.7, "#46301f") // lettering
-    .patchLeft([x - 2, y + 1, z + 5], 3.5, 0.7, "#46301f");
-}
-
 /** A shield, standing guard. */
 export function shield(scene: Scene, [x, y, z]: Vec) {
   const blue: Shade = { top: "#78a9ff", left: "#4589ff", right: "#0f62fe" };

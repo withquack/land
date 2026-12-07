@@ -4,7 +4,7 @@
  * there, so a figure that changes is changed here and nowhere else.
  */
 import { sizes, smallest, storagePerGb } from "./plans";
-import { threads } from "./site";
+import { threads, threadsLine } from "./site";
 
 export interface Part {
   part: string;
@@ -22,7 +22,7 @@ export const parts: Part[] = [
   {
     part: "Processor",
     figure: `${threads} threads`,
-    yours: `Every server runs on four processor threads, whichever size you pick.`,
+    yours: `Every server can use ${threadsLine}, whichever size you pick.`,
     // The model's speed is AMD's own figure for that processor.
     machine:
       "The processors are AMD Ryzen 9000 series, usually the Ryzen 9 9950X, at up to 5.7 GHz. A game server does most of its work on one thread, so that speed is what you feel.",

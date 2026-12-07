@@ -32,6 +32,12 @@ dependencies:
   astro:
     specifier: ^7.4.13
     version: 7.4.13
+  opentype.js:
+    specifier: ^2.0.0
+    version: 2.0.0
+  sharp:
+    specifier: ^0.35.6
+    version: 0.35.6
   tailwindcss:
     specifier: ^4.3.5
     version: 4.3.5
@@ -567,7 +573,6 @@ packages:
     engines: {node: '>=18'}
     requiresBuild: true
     dev: false
-    optional: true
 
   /@img/sharp-darwin-arm64@0.35.6:
     resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
@@ -2409,6 +2414,11 @@ packages:
       regex-recursion: 6.0.2
     dev: false
 
+  /opentype.js@2.0.0:
+    resolution: {integrity: sha512-kCyjv6xdDY1W/jLWZ/L3QhhTlKUqDZMQ5+Jdlw12b3dXkKNpYBqqlMMj0YDQPShWFTMwgZI1hG14kN3XUDSg/A==}
+    hasBin: true
+    dev: false
+
   /p-limit@7.3.3:
     resolution: {integrity: sha512-SKgVvDU5TNIxQ4r30U75BNLC6a+6GOEjngrk/ysM5+Zu3oJuk1SC5ApzIzY/7PjCEjoVPMWJ0zho/4QUiEB7TQ==}
     engines: {node: '>=20'}
@@ -2651,7 +2661,6 @@ packages:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
     dev: false
-    optional: true
 
   /shiki@4.6.0:
     resolution: {integrity: sha512-imjLsVHgPuWhvpU3P+zOekvMYqnel7QmKsFC4Sn0fCuAvaaalBsxwKEsrU8Ko5BdFnZA6Go/8a0RzahS634UgA==}

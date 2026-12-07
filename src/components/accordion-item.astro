@@ -11,8 +11,14 @@ interface Props {
 const { title, id, open = false } = Astro.props;
 ---
 
+{/*
+  The line above the row is the row's own, and it gives that pixel back
+  from its padding; the last row gives back the Accordion's line under it
+  too. So every row is a whole multiple of 4px tall, open or closed, and
+  at 125% each line falls on a whole screen pixel.
+*/}
 <details id={id} open={open} class="group border-t border-subtle">
-  <summary class="flex list-none items-start justify-between gap-6 px-4 py-4 transition-colors duration-70 ease-productive hover:bg-layer-hover focus-inset [&::-webkit-details-marker]:hidden">
+  <summary class="flex list-none items-start justify-between gap-6 px-4 pb-4 pt-[calc(1rem-1px)] transition-colors duration-70 ease-productive group-last:pb-[calc(1rem-1px)] group-last:group-open:pb-4 hover:bg-layer-hover focus-inset [&::-webkit-details-marker]:hidden">
     <span class="type-body-02 md:type-heading-03">{title}</span>
     <Icon
       name="chevron--down"
@@ -20,7 +26,7 @@ const { title, id, open = false } = Astro.props;
       class="mt-1 transition-transform duration-110 ease-productive group-open:rotate-180"
     />
   </summary>
-  <div class="max-w-[48rem] text-pretty px-4 pb-8 pt-2 type-body-02 text-secondary">
+  <div class="max-w-[48rem] text-pretty px-4 pb-8 pt-2 type-body-02 text-secondary group-last:pb-[calc(2rem-1px)]">
     <slot />
   </div>
 </details>

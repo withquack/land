@@ -57,7 +57,8 @@ const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
         <Art
           name="island"
           eager
-          class="mx-auto h-auto w-full max-w-[26rem] lg:mr-0 lg:max-w-[30rem]"
+          snap
+          class="mx-auto w-full max-w-[26rem] lg:mr-0 lg:max-w-[30rem]"
         />
       </div>
     </div>
@@ -79,7 +80,7 @@ const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
               tones[host.tone].hover,
             ]}
           >
-            <Art name={host.art} class="mx-auto h-auto w-full max-w-[15rem]" />
+            <Art name={host.art} snap class="mx-auto w-full max-w-[15rem]" />
             <span class="mt-4 type-heading-02 lg:mt-6 lg:type-heading-03">
               {host.name}
             </span>
