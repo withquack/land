@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
@@ -25,7 +25,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Support messages.** What you send us by email or on Discord.
 
-**Website analytics.** quack.host uses Umami, a privacy-focused analytics tool that we run ourselves, to count visits. It does not use cookies, does not build a profile of you and does not follow you across other websites.
+**Website analytics.** quack.host, Service Status and QuackVault use Cloudflare Web Analytics, a privacy-focused analytics tool, to count visits. It does not use cookies or store anything else in your browser, does not fingerprint you or build a profile of you, and does not follow you across other websites.
 
 ## 3. Why we use it
 
@@ -44,8 +44,8 @@ We do not sell personal data. We share it only with the companies that help us r
 - Our backup storage provider: the off-site copies of your backups.
 - Our payment providers, including PayPal: taking payments.
 - The providers of our billing and email systems: invoices and the messages we send you.
-- Cloudflare: delivers this website.
-- Fly.io: hosts the Umami analytics described above, and the API that [Service Status](https://status.quack.host/) asks for its figures.
+- Cloudflare: delivers this website, and provides the website analytics described above.
+- Fly.io: hosts the API that [Service Status](https://status.quack.host/) asks for its figures.
 - HetrixTools: uptime monitoring of our machines. Service Status gets its figures from our own API, which fetches them from HetrixTools, so HetrixTools receives nothing about you when you open the page.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
 
