@@ -1,7 +1,11 @@
 ---
-/** A small pill label, as in Carbon's tag component. */
+/**
+ * A small pill label, as in Carbon's tag component. For a state, its colour
+ * is the one the state's status takes (design, Colour, States): green fine,
+ * blue under way, yellow needs seeing to soon, red needs it now, gray at rest.
+ */
 interface Props {
-  color?: "gray" | "brand" | "green" | "red" | "blue" | "purple" | "teal";
+  color?: "gray" | "brand" | "green" | "yellow" | "red" | "blue" | "purple" | "teal";
   class?: string;
 }
 
@@ -11,6 +15,7 @@ const colors = {
   gray: "bg-gray-70 text-gray-10",
   brand: "bg-brand text-inverse",
   green: "bg-green-70 text-green-20",
+  yellow: "bg-yellow-70 text-yellow-20",
   red: "bg-red-70 text-red-20",
   blue: "bg-blue-70 text-blue-20",
   purple: "bg-purple-70 text-purple-20",
