@@ -2,12 +2,18 @@
 import Art from "./art.astro";
 import Button from "./button.astro";
 import type { SceneName } from "../art/scenes";
+import { site } from "../data/site";
 
 /**
  * The closing call to action, last thing before the footer: one panel in
  * the brand orange holding the words, the button and a picture. Pass an
  * "actions" slot to replace the default button, and `art` to change the
  * picture or `null` to leave it out.
+ *
+ * Until the Client Portal opens, it says so by default, and its button
+ * leads to the waitlist: no date and no speed, as we have neither yet.
+ * Its picture is the goose with a letter, the one email the waitlist
+ * promises, not the launch, whose board says 2:00.
  */
 interface Props {
   title?: string;
@@ -16,9 +22,9 @@ interface Props {
 }
 
 const {
-  title = "Launch in two minutes.",
-  lead = "Pick a size, check out, and start building. No contracts, and you can change size whenever your community does.",
-  art = "launch",
+  title = `Opening in ${site.location.split(",")[0]}.`,
+  lead = "Join the waitlist, and we email you once, when you can order.",
+  art = "email",
 } = Astro.props;
 ---
 
@@ -35,8 +41,8 @@ const {
         <p class="mt-6 max-w-[36rem] text-pretty type-heading-03">{lead}</p>
         <div class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-auto lg:pt-12">
           <slot name="actions">
-            <Button href="/pricing/" class="md:w-64">
-              Launch your server
+            <Button href="/waitlist/" class="md:w-64">
+              Join the waitlist
             </Button>
           </slot>
         </div>
