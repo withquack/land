@@ -1,6 +1,6 @@
 /**
  * Ping: how long a round trip takes between a player's city and the
- * machines in Helsinki, the figure a game shows as a player's ping. The
+ * machines in Amsterdam, the figure a game shows as a player's ping. The
  * Ping page says it for the city the reader picks, and the home page for
  * the reader's own.
  *

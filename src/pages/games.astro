@@ -7,7 +7,7 @@ import CtaBand from "../components/cta-band.astro";
 import CtaLink from "../components/cta-link.astro";
 import Lead from "../components/lead.astro";
 import { hosts } from "../data/hosts";
-import { formatPrice, orderUrl, pricePerGb } from "../data/plans";
+import { formatPrice, pricePerGb, waitlistUrl } from "../data/plans";
 import { links, tones } from "../data/site";
 
 /*
@@ -258,7 +258,7 @@ const behave = `(function () {
             </p>
           </div>
 
-          {/* The order box. Last in reading order, and at the top right on a wide screen so the button is in view on arrival. */}
+          {/* The order box, whose button leads to the waitlist until the Client Portal opens. Last in reading order, and at the top right on a wide screen so the button is in view on arrival. */}
           <div class="col-span-full mt-4 self-start bg-background p-6 lg:col-span-7 lg:col-start-10 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:p-8 xl:col-span-6 xl:col-start-11 xl:row-span-1">
             <h3 class="type-heading-03">A good size to start</h3>
             <dl class="mt-6 grid grid-cols-2 gap-x-8">
@@ -274,8 +274,8 @@ const behave = `(function () {
               </div>
             </dl>
             <p class="mt-6 text-pretty text-secondary">{host.sizing}</p>
-            <Button href={orderUrl} class="mt-8 w-full">
-              Order a {host.startRam} GiB server
+            <Button href={waitlistUrl(host.startRam, host.id)} class="mt-8 w-full">
+              Join the waitlist
             </Button>
             <CtaLink href="/pricing/" class="mt-6">
               Compare all sizes

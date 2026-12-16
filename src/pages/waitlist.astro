@@ -1,0 +1,225 @@
+---
+import Layout from "../layouts/layout.astro";
+import Button from "../components/button.astro";
+import Field from "../components/field.astro";
+import Lead from "../components/lead.astro";
+import { hosts } from "../data/hosts";
+import { formatPrice, priceOf, smallest, storageOf, tiers } from "../data/plans";
+import { site } from "../data/site";
+import { honeypot, questions, regions, words } from "../data/waitlist";
+
+/*
+ * Where every order button leads until the Client Portal opens. It asks
+ * four things, says why above them, and sends them to the function at
+ * /api/waitlist (functions/api/waitlist.ts), which keeps them in D1; the
+ * questions and every word said about them are in src/data/waitlist.ts.
+ *
+ * An order button says what it was for in the address, as
+ * /waitlist/?game=hytale&size=6, and the script after the form chooses
+ * them before the page is first drawn. Nothing is chosen otherwise: the
+ * answers are counted, and a choice made for the reader would count as
+ * theirs.
+ *
+ * A choice is a row, as the Client Portal's order page draws one: a radio
+ * button, hidden, and the row it is in marked as the current item is, with
+ * the lighter fill and the orange rail, from the radio button alone. Rows
+ * are 48px tall, the hairline between two included.
+ *
+ * Sent, the form is answered in the line under its button, which is on the
+ * page, empty, from the first frame, and a fault is said in place of its
+ * answer's hint, on a line kept for it, so nothing moves. Without
+ * JavaScript the browser sends the form, and the function answers with
+ * this page, the same words in the same places.
+ */
+const from = formatPrice(priceOf(smallest));
+
+const row =
+  "grid cursor-pointer items-center gap-4 bg-layer px-4 py-3 transition-colors duration-70 ease-productive not-first:border-t not-first:border-subtle-01 not-first:pt-[11px] hover:bg-layer-hover has-checked:bg-layer-02 has-checked:shadow-[inset_1px_0_0_var(--color-brand)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus";
+const note = "mt-2 min-h-4 type-label-01 text-helper";
+
+const behave = `(function () {
+  var form = document.getElementById("waitlist");
+  var answer = document.getElementById("waitlist-answer");
+  var button = form.querySelector("button[type=submit]");
+  var questions = ${JSON.stringify(questions)};
+  var words = ${JSON.stringify({ sending: words.sending, offline: words.offline, broken: words.broken })};
+
+  // What the button pressed was for, from the address.
+  var params = new URLSearchParams(location.search);
+  ["game", "size"].forEach(function (name) {
+    [].forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (input) {
+      if (input.value === params.get(name)) input.checked = true;
+    });
+  });
+
+  function say(text, wrong) {
+    answer.textContent = text;
+    answer.classList.toggle("text-error", wrong);
+    answer.classList.toggle("text-secondary", !wrong);
+  }
+
+  function mark(name, fault) {
+    var said = form.querySelector('[data-note="' + name + '"]');
+    said.textContent = fault || said.dataset.hint || "";
+    said.classList.toggle("text-error", Boolean(fault));
+    said.classList.toggle("text-helper", !fault);
+    var group = form.querySelector('[data-group="' + name + '"]');
+    if (group) group.toggleAttribute("data-invalid", Boolean(fault));
+    else if (fault) form.elements[name].setAttribute("aria-invalid", "true");
+    else form.elements[name].removeAttribute("aria-invalid");
+  }
+
+  // Changing an answer settles its fault, and the line under the button,
+  // which spoke of what was sent.
+  form.addEventListener("input", function (event) {
+    if (questions.indexOf(event.target.name) !== -1) mark(event.target.name, "");
+    if (!button.disabled) say("", false);
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    var slow = setTimeout(function () { say(words.sending, false); }, 1000);
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } })
+      .then(
+        function (response) {
+          return response.json().catch(function () { return { joined: false, answer: words.broken, faults: {} }; });
+        },
+        function () { return { joined: false, answer: words.offline, faults: {} }; }
+      )
+      .then(function (result) {
+        clearTimeout(slow);
+        questions.forEach(function (name) { mark(name, result.faults[name]); });
+        say(result.answer, !result.joined);
+        button.disabled = false;
+      });
+  });
+})();`;
+---
+
+<Layout
+  title="Waitlist"
+  description={`QuackHost is not taking orders yet. Join the waitlist for one email when it is: game servers in ${site.location}, from ${from} a month.`}
+>
+  <Lead
+    title="Waitlist"
+    lead="QuackHost is not taking orders yet. Join the waitlist, and we email you once, when it is."
+  />
+
+  <section>
+    <div class="shell pb-12 pt-8 lg:pb-20">
+      <form
+        id="waitlist"
+        action="/api/waitlist"
+        method="post"
+        novalidate
+        class="flex max-w-[34rem] flex-col gap-12"
+      >
+        <p class="text-pretty text-secondary">
+          Your answers tell us which sizes to have ready and where to put the
+          next machine. With them we keep the country your connection comes
+          from, for VAT. Once we have written to you, we delete them and your
+          address. The <a href="/privacy-policy/#2-what-we-collect" class="link">Privacy Policy</a> says the rest.
+        </p>
+
+        <fieldset aria-describedby="field-game-note">
+          <legend class="type-heading-03">What your server runs</legend>
+          <div data-group="game" class="mt-6">
+            {hosts.map((host) => (
+              <label class={row}>
+                <input type="radio" name="game" value={host.id} class="sr-only" />
+                <span>{host.name}</span>
+              </label>
+            ))}
+          </div>
+          <p id="field-game-note" data-note="game" class={note}></p>
+        </fieldset>
+
+        <fieldset aria-describedby="field-size-note" class="min-w-0">
+          <legend class="type-heading-03">Size</legend>
+          <div data-group="size" class="mt-6 flex flex-col gap-6">
+            {tiers.map((tier) => (
+              <fieldset class="min-w-0">
+                <legend class="type-label-01 text-helper">{tier.bestFor}</legend>
+                <div class="mt-2">
+                  {tier.sizes.map((ram) => (
+                    <label class:list={[row, "grid-cols-[auto_1fr] md:grid-cols-[4.5rem_1fr_auto]"]}>
+                      <input type="radio" name="size" value={ram} class="sr-only" />
+                      <span class="font-semibold">{ram} GiB</span>
+                      <span class="text-helper max-md:sr-only">
+                        {storageOf(ram)} GiB storage
+                      </span>
+                      <span class="text-right">
+                        {formatPrice(priceOf(ram))}{" "}
+                        <span class="type-body-01 text-helper">a month</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+          <p id="field-size-note" data-note="size" class={note}></p>
+        </fieldset>
+
+        <fieldset aria-describedby="field-players-note">
+          <legend class="type-heading-03">Where most of your players are</legend>
+          <div data-group="players" class="mt-6">
+            {regions.map((region) => (
+              <label class={row}>
+                <input type="radio" name="players" value={region.id} class="sr-only" />
+                <span>{region.name}</span>
+              </label>
+            ))}
+          </div>
+          <p id="field-players-note" data-note="players" class={note}></p>
+        </fieldset>
+
+        <Field
+          name="email"
+          type="email"
+          label="Email address"
+          autocomplete="email"
+          spellcheck="false"
+        />
+
+        {/* For bots, which fill in every field: out of sight, out of the tab order and hidden from screen readers. */}
+        <div aria-hidden="true" class="absolute -left-[10000px] h-px w-px overflow-hidden">
+          <label for={`field-${honeypot}`}>Leave this empty</label>
+          <input id={`field-${honeypot}`} type="text" name={honeypot} tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <Button type="submit" class="w-full md:w-80">Join the waitlist</Button>
+          <p
+            id="waitlist-answer"
+            role="status"
+            class="mt-4 min-h-10 text-pretty type-body-01 text-secondary"
+          ></p>
+        </div>
+      </form>
+
+      <script is:inline set:html={behave} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /*
+   * A question at fault: the 2px red line inside its rows' edge, as a
+   * field's, until one of its rows has focus and the focus outline takes
+   * its place.
+   */
+  [data-group][data-invalid]:not(:focus-within) {
+    outline: 2px solid var(--color-support-error);
+    outline-offset: -2px;
+  }
+
+  /* Out of use while the form is sent: a quieter fill, its words in secondary text. */
+  #waitlist button[type="submit"]:disabled {
+    background-color: var(--background-color-layer-02);
+    color: var(--text-color-secondary);
+    pointer-events: none;
+  }
+</style>

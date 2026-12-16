@@ -3,7 +3,7 @@ import Layout from "../layouts/layout.astro";
 import CtaLink from "../components/cta-link.astro";
 import Lead from "../components/lead.astro";
 import { atlas, cities, measuredOn } from "../data/ping";
-import { goose, links, tones } from "../data/site";
+import { goose, links, site, tones } from "../data/site";
 
 /*
  * Whose work the site shows that is not ours, for the reader who followed
@@ -32,7 +32,7 @@ const gooseRows = [
 
 const pingRows = [
   { term: "On view", html: `The ping from your city, on the <a href="/ping/" class="link">Ping page</a> and the home page` },
-  { term: "Measured", html: `On ${measuredOn}, from ${cities.length} cities to Helsinki` },
+  { term: "Measured", html: `On ${measuredOn}, from ${cities.length} cities to ${site.location.split(",")[0]}` },
   { term: "Credit", html: "Courtesy of the RIPE NCC" },
 ];
 

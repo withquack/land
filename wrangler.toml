@@ -1,0 +1,25 @@
+# quack.host on Cloudflare Pages: the site Astro builds into dist, and the function in functions/ that takes the
+# waitlist's form (src/pages/waitlist.astro) and keeps its answers in D1.
+#
+# This file is the Pages project's settings for the function, in place of the dashboard's: its D1 binding, its
+# compatibility date and its placement. The build command, the branch and Web Analytics stay in the dashboard. The
+# function's one secret, WAITLIST_KEY, is set with `npx wrangler pages secret put WAITLIST_KEY --project-name land`,
+# for production and again with `--env preview`; on this computer it comes from .dev.vars (see `npm run function`).
+#
+# Its name is the Pages project's.
+name = "land"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+send_metrics = false
+
+# Runs the function near the database rather than near the visitor, as the dashboard had it.
+[placement]
+mode = "smart"
+
+[[d1_databases]]
+binding = "WAITLIST"
+database_name = "land-waitlist"
+# Made with `npx wrangler d1 create land-waitlist --jurisdiction eu`, so its rows stay in the EU, as the privacy
+# policy says.
+database_id = "da7b362b-0494-469e-bac8-fe66e9c439f2"
+migrations_dir = "migrations"

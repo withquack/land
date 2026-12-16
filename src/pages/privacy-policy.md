@@ -2,10 +2,10 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-07
+updated: 2026-12-16
 ---
 
-This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
+This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
 
 ## 1. Who is responsible for your data
 
@@ -25,6 +25,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Support messages.** What you send us by email or on Discord.
 
+**The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, and the country your connection comes from, which Cloudflare tells us from your IP address. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
+
 **Website analytics.** quack.host, Service Status and QuackVault use Cloudflare Web Analytics, a privacy-focused analytics tool, to count visits. It does not use cookies or store anything else in your browser, does not fingerprint you or build a profile of you, and does not follow you across other websites.
 
 ## 3. Why we use it
@@ -35,16 +37,17 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | Keep the service secure, prevent abuse and fraud, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
 | Keep invoices and accounting records                                                  | A legal obligation                                          |
 | Send news or offers, if you asked for them                                            | Your consent, which you can withdraw at any time            |
+| Keep the waitlist: write to you once, when you can order, and learn from its answers which sizes to have ready, where to put our machines and what share of customers would pay EU or UK VAT | Your consent, given by joining, which you can withdraw at any time |
 
 ## 4. Who we share it with
 
 We do not sell personal data. We share it only with the companies that help us run the service, and only as far as they need it:
 
-- Our data center provider in Helsinki, Finland: hosting for servers.
+- Our data center provider in Amsterdam, Netherlands: hosting for servers.
 - Our backup storage provider: the off-site copies of your backups.
 - Our payment providers, including PayPal: taking payments.
 - The providers of our billing and email systems: invoices and the messages we send you.
-- Cloudflare: delivers this website, and provides the website analytics described above.
+- Cloudflare: delivers this website, keeps the waitlist in its D1 database, and provides the website analytics described above.
 - Fly.io: hosts the API that [Service Status](https://status.quack.host/) asks for its figures.
 - HetrixTools: uptime monitoring of our machines. Service Status gets its figures from our own API, which fetches them from HetrixTools, so HetrixTools receives nothing about you when you open the page.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
@@ -53,7 +56,7 @@ We may also disclose data where the law requires it, or to establish or defend l
 
 ## 5. Where your data is kept
 
-Servers, and the files and worlds on them, are hosted in Helsinki, Finland. Some of the companies listed above process data in other countries. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses.
+Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands. The waitlist is kept in the EU, in Cloudflare D1. Some of the companies listed above process data in other countries. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses.
 
 ## 6. How long we keep it
 
@@ -62,6 +65,7 @@ Servers, and the files and worlds on them, are hosted in Helsinki, Finland. Some
 - Invoices and payment records: for as long as accounting law requires, normally five years.
 - Security and access logs: up to 90 days.
 - Support messages: 12 months after the matter is closed.
+- The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
 
 ## 7. Cookies
 

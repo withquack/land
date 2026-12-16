@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "astro dev --port 4321",
     "start": "astro dev --port 4321",
-    "build": "astro check && astro build",
+    "build": "astro check && tsc -p functions && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "function": "wrangler d1 migrations apply land-waitlist --local --persist-to .wrangler/state && wrangler pages dev dist --persist-to .wrangler/state --port 8789"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^1.0.0",
@@ -24,5 +25,9 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "wrangler": "^4.175.0"
   }
 }

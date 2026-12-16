@@ -4,6 +4,7 @@ node_modules/
 # Build output
 dist/
 .astro/
+.wrangler/
 
 # Logs
 pnpm-debug.log*
@@ -11,6 +12,8 @@ pnpm-debug.log*
 # Secrets, which live in fly secrets or Cloudflare
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 
 # Editors and systems
 .idea/

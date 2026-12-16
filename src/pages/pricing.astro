@@ -13,47 +13,16 @@ import {
   currency,
   formatPrice,
   included,
-  orderUrl,
   priceOf,
   pricePerGb,
   smallest,
   storageOf,
   tiers,
+  waitlistUrl,
 } from "../data/plans";
 import { links, threadsLine, tones, type Tone } from "../data/site";
 
 const rate = formatPrice(pricePerGb);
-
-/*
- * The two places a customer logs in, in the order they meet them: first
- * the client portal, to order, then QuackPlane, to run what they ordered.
- * Each is a box in a color of its own, so the two are told apart at a
- * glance and the page is not one long run of gray under the sizes.
- */
-const signIns: {
-  name: string;
-  href: string;
-  does: string;
-  text: string;
-  tone: Tone;
-}[] = [
-  {
-    name: "Client Portal",
-    href: links.clientPortal,
-    does: "Order and pay",
-    text: "Pick a size and pay for it here. Your invoices live here too, and you can update your payment method at any time.",
-    tone: "teal",
-  },
-  {
-    name: "QuackPlane",
-    href: links.quackPlane,
-    does: "Run your server",
-    text: "Your server is ready in under two minutes, and your login details are sent to you. From then on the console, files, backups and staff are all here.",
-    tone: "purple",
-  },
-];
-
-const address = (href: string) => new URL(href).host;
 
 // The currency's name in words, as in "US dollars".
 const currencyName = new Intl.NumberFormat("en-US", {
@@ -73,7 +42,8 @@ const stackFor = (ram: number) =>
 
 /*
  * Choosing a size and ordering it are one step: each size in a tile is
- * its own order button, stacked into a single column. The first button of
+ * its own order button, stacked into a single column. Until the Client
+ * Portal opens, each leads to the waitlist with its size chosen. The first button of
  * the recommended tile is filled in the brand orange; the rest take that
  * fill when pointed at or focused.
  */
@@ -169,7 +139,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                   {tier.sizes.map((ram, n) => (
                     <li>
                       <a
-                        href={orderUrl}
+                        href={waitlistUrl(ram)}
                         class:list={[
                           sizeButton,
                           tier.recommended && n === 0
@@ -179,7 +149,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                       >
                         <span>
                           <span class="block font-semibold">
-                            <span class="sr-only">Order </span>
+                            <span class="sr-only">Join the waitlist for </span>
                             {ram} GiB
                             <span class="sr-only">, </span>
                           </span>
@@ -212,41 +182,6 @@ const billing: { title: string; text: string; tone: Tone }[] = [
       </ul>
     </div>
   </section>
-
-  <!-- From order to online: where each of the two steps happens -->
-  <Section
-    id="accounts"
-    title="Two places to log in"
-  >
-    <ol class="grid gap-4 md:grid-cols-2">
-      {signIns.map((signIn, index) => (
-        <li
-          class:list={["flex flex-col p-6 lg:p-10", tones[signIn.tone].box]}
-        >
-          <p class="type-heading-02 text-white/80">
-            {index + 1}. {signIn.does}
-          </p>
-          <h3 class="mt-2 type-heading-05">{signIn.name}</h3>
-          <p class="address mt-6 inline-flex items-center gap-2 self-start bg-background px-4 py-2 type-code-02 text-secondary">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M12 7h-1V4.5a3 3 0 0 0-6 0V7H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1ZM6 4.5a2 2 0 0 1 4 0V7H6Z" />
-            </svg>
-            {address(signIn.href)}
-          </p>
-          <p class="mb-10 mt-6 max-w-[32rem] text-pretty type-heading-03 text-white/90">
-            {signIn.text}
-          </p>
-          <Button
-            href={signIn.href}
-            variant="tertiary"
-            class="mt-auto self-start max-md:w-full md:w-80"
-          >
-            Log in to {signIn.name}
-          </Button>
-        </li>
-      ))}
-    </ol>
-  </Section>
 
   <Section
     id="choose"
@@ -374,13 +309,6 @@ const billing: { title: string; text: string; tone: Tone }[] = [
 </Layout>
 
 <style>
-  /* The padlock a browser shows beside an address. */
-  .address svg {
-    width: 0.875rem;
-    height: 0.875rem;
-    fill: currentColor;
-  }
-
   /*
    * The buttons are pushed to the bottom of their tile (mt-auto), so the
    * three stacks line up across the row even when one tile's heading

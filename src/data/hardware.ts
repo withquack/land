@@ -25,7 +25,7 @@ export const parts: Part[] = [
     yours: `Every server can use ${threadsLine}, whichever size you pick.`,
     // The model's speed is AMD's own figure for that processor.
     machine:
-      "The processors are AMD Ryzen 9000 series, usually the Ryzen 9 9950X, at up to 5.7 GHz. A game server does most of its work on one thread, so that speed is what you feel.",
+      "The processors are AMD Ryzen 9000 and EPYC 4005 series, at up to 5.7 GHz: the first machine has an EPYC 4565P. A game server does most of its work on one thread, so that speed is what you feel.",
   },
   {
     part: "Memory",

@@ -1,8 +1,7 @@
 ---
-import GooseAvatar from "./goose-avatar.astro";
 import Icon from "./icon.astro";
 import Logo from "./logo.astro";
-import { links, nav } from "../data/site";
+import { nav } from "../data/site";
 
 // Compare paths without their trailing slash, so "/pricing" and "/pricing/"
 // count as the same page.
@@ -12,29 +11,16 @@ const isCurrent = (href: string) => normalize(href) === path;
 
 const item =
   "flex h-12 items-center px-3 transition-colors duration-70 ease-productive hover:bg-layer focus-inset";
-// The two places to log in. Each says what it is for, here in the menu
-// that leads to them, so no page has to explain the difference.
-const signIns = [
-  {
-    name: "Client Portal",
-    does: "Orders and invoices",
-    href: links.clientPortal,
-    key: "C",
-  },
-  {
-    name: "QuackPlane",
-    does: "Run your server",
-    href: links.quackPlane,
-    key: "Q",
-  },
-];
+// The right of the header holds the ways out. Log in, with its menu of
+// the Client Portal and QuackPlane (and the keys L, C and Q), comes back
+// when they have an address: until then there is nothing to log in to.
 ---
 
 <header
   id="navbar"
-  x-data="{ menu: false, account: false }"
+  x-data="{ menu: false }"
   x-effect="document.documentElement.classList.toggle('overflow-hidden', menu)"
-  @keydown.escape.window="account && $refs.account.focus(); menu && $refs.menu.focus(); menu = false; account = false"
+  @keydown.escape.window="menu && $refs.menu.focus(); menu = false"
   @click.outside="menu = false"
   class="sticky top-0 z-50 bg-background text-primary"
 >
@@ -48,7 +34,7 @@ const signIns = [
       aria-controls="mobile-menu"
       aria-expanded="false"
       :aria-expanded="menu"
-      @click="menu = !menu; account = false"
+      @click="menu = !menu"
     >
       <span x-show="!menu" class="flex">
         <Icon name="menu" size={24} />
@@ -80,46 +66,6 @@ const signIns = [
         </a>
       ))}
     </nav>
-
-    <!-- Account menu -->
-    <div class="relative ml-auto flex" @click.outside="account = false">
-      <button
-        type="button"
-        id="account-button"
-        x-ref="account"
-        class:list={[item, "group gap-3 pl-2 pr-2 md:pl-3"]}
-        :class="account && 'bg-layer'"
-        aria-label="Log in"
-        aria-controls="account-menu"
-        aria-expanded="false"
-        :aria-expanded="account"
-        @click="account = !account; menu = false"
-      >
-        <span class="hidden md:inline">Log in</span>
-        <GooseAvatar />
-      </button>
-
-      <div
-        id="account-menu"
-        x-show="account"
-        x-cloak
-        x-transition.opacity.duration.110ms
-        class="absolute right-0 top-full w-64 bg-layer"
-      >
-        {signIns.map((signIn) => (
-          <a
-            href={signIn.href}
-            class="flex min-h-16 items-center justify-between gap-4 px-3 py-2 transition-colors duration-70 ease-productive hover:bg-layer-02 focus-inset"
-          >
-            <span>
-              <span class="block">{signIn.name}</span>
-              <span class="block type-body-01 text-helper">{signIn.does}</span>
-            </span>
-            <kbd class="type-code-01 text-helper">{signIn.key}</kbd>
-          </a>
-        ))}
-      </div>
-    </div>
   </div>
 
   <!--
@@ -149,16 +95,10 @@ const signIns = [
 </header>
 
 <script>
-  import { links } from "../data/site";
-
   /*
    * Single-key shortcuts:
    *   0      home
    *   1-9    the header links, in order
-   *   L      open or close the account menu
-   *   C      client portal
-   *   Q      QuackPlane
-   * With the account menu open, the arrow keys move between its links.
    */
   const isTyping = (target: EventTarget | null) =>
     target instanceof HTMLElement &&
@@ -170,27 +110,6 @@ const signIns = [
     if (isTyping(event.target)) return;
 
     const key = event.key.toLowerCase();
-    const accountButton = document.getElementById("account-button");
-
-    if (
-      (key === "arrowdown" || key === "arrowup") &&
-      accountButton?.getAttribute("aria-expanded") === "true"
-    ) {
-      const items = Array.from(
-        document.querySelectorAll<HTMLElement>("#account-menu a"),
-      );
-      const current = items.indexOf(document.activeElement as HTMLElement);
-      const step = key === "arrowdown" ? 1 : -1;
-      const next =
-        current === -1
-          ? step === 1
-            ? 0
-            : items.length - 1
-          : (current + step + items.length) % items.length;
-      items[next]?.focus();
-      event.preventDefault();
-      return;
-    }
 
     if (key === "0") {
       document.getElementById("nav-home")?.click();
@@ -200,12 +119,6 @@ const signIns = [
       );
       if (!link) return;
       link.click();
-    } else if (key === "l") {
-      accountButton?.click();
-    } else if (key === "c") {
-      window.location.href = links.clientPortal;
-    } else if (key === "q") {
-      window.location.href = links.quackPlane;
     } else {
       return;
     }

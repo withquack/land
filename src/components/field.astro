@@ -1,0 +1,48 @@
+---
+/**
+ * A text field, design's (src/components/Field.astro there), from gate: as
+ * Carbon draws one on Gray 100, its name above in 12px, a 48px box filled
+ * one layer up from the page, square, with no line under it, and the white
+ * focus outline drawn inside its edge. A hint, such as what a field is
+ * for, stands under it.
+ *
+ * A fault in what was sent takes the hint's place, in text-error, and a
+ * 2px red line is drawn inside the box's edge until it has focus, when the
+ * focus outline takes its place (design.md, Behavior). The hint is kept in
+ * data-hint, so a script that clears the fault puts it back.
+ *
+ * Here the line under the box is there even with nothing in it, a line
+ * tall, so a fault that a script writes in moves nothing on the page.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"input"> {
+  label: string;
+  hint?: string;
+  /** What is wrong with what was sent, and what to do about it. */
+  error?: string;
+}
+
+const { label, hint, error, class: className, id: given, ...input } = Astro.props;
+// A field that is not sent with its form has an id and no name.
+const id = given ?? `field-${input.name}`;
+---
+
+<div class={className}>
+  <label for={id} class="block type-label-01 text-secondary">{label}</label>
+  <input
+    id={id}
+    aria-describedby={`${id}-note`}
+    aria-invalid={error ? "true" : undefined}
+    class="mt-2 block h-12 w-full bg-layer px-4 text-primary placeholder:text-helper focus:outline-2 focus:-outline-offset-2 focus:outline-focus aria-invalid:not-focus:outline-2 aria-invalid:not-focus:-outline-offset-2 aria-invalid:not-focus:outline-support-error"
+    {...input}
+  />
+  <p
+    id={`${id}-note`}
+    data-note={input.name}
+    data-hint={hint}
+    class:list={["mt-2 min-h-4 type-label-01", error ? "text-error" : "text-helper"]}
+  >
+    {error ?? hint}
+  </p>
+</div>

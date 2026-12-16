@@ -5,7 +5,7 @@
  * Every server comes with a dedicated IP address, and addresses cost
  * money, so the smallest size is 4 GiB.
  */
-import { links, site } from "./site";
+import { site } from "./site";
 
 /** Price of one GiB of memory for one month, in `currency`. */
 export const pricePerGb = 4;
@@ -65,8 +65,14 @@ export const storageOf = (ram: number) => ram * storagePerGb;
 /** What a size costs for one month. */
 export const priceOf = (ram: number) => ram * pricePerGb;
 
-/** Where the order buttons go. */
-export const orderUrl = links.clientPortal;
+/**
+ * Where an order button leads until the Client Portal opens: the
+ * waitlist, with the size the button was for, and the game where it was
+ * for one, chosen from the first frame. The address says them as the
+ * Client Portal's order page will take them: /order/?game=hytale&size=6.
+ */
+export const waitlistUrl = (size: number, game?: string) =>
+  `/waitlist/?${game ? `game=${game}&` : ""}size=${size}`;
 
 export const formatPrice = (amount: number) =>
   new Intl.NumberFormat("en-US", {

@@ -9,7 +9,7 @@ export const site = {
   /** From the QuackHost GitHub profile. */
   signature: "Brought to you by ducks and geese from low and high places.",
   /** Where the servers are. */
-  location: "Helsinki, Finland",
+  location: "Amsterdam, Netherlands",
   foundedYear: 2023,
 } as const;
 
@@ -27,12 +27,16 @@ export const threadsLine = "four processor threads";
 
 /** The specification in one line, for the home page. */
 export const hardwareLine =
-  "AMD Ryzen 9000-series processors, DDR5 ECC memory and NVMe storage";
+  "AMD Ryzen 9000 and EPYC 4005 processors, DDR5 ECC memory and NVMe storage";
 
+/**
+ * The Client Portal (client.quack.host) and QuackPlane (plane.quack.host)
+ * have no address yet, so no page links to them: the order buttons lead to
+ * the waitlist (/waitlist/), and the header has no Log in. Link to them
+ * again once they answer.
+ */
 export const links = {
-  /** Billing, orders and account settings. */
-  clientPortal: "https://client.quack.host",
-  /** QuackPlane, the server control plane. */
+  /** QuackPlane, the server control plane: only the address its picture shows, until it answers. */
   quackPlane: "https://plane.quack.host",
   /** QuackVault, the guides and tutorials site. */
   guides: "https://vault.quack.host",
@@ -103,13 +107,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Service Status", href: links.status },
       { label: "Discord flock", href: links.discord },
       { label: "GitHub", href: links.github },
-    ],
-  },
-  {
-    title: "Account",
-    items: [
-      { label: "Client Portal", href: links.clientPortal },
-      { label: "QuackPlane", href: links.quackPlane },
     ],
   },
   {

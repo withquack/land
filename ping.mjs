@@ -1,12 +1,15 @@
-// Measures how long a round trip takes between Helsinki, where the machines are, and players around the world, and
+// Measures how long a round trip takes between Amsterdam, where the machines are, and players around the world, and
 // writes it to src/data/ping.json, which the Ping page and the home page read. Run it again to bring the figures up
 // to date: `node ping.mjs`. It needs nothing but Node.
 //
 // Where the figures come from:
 // - RIPE Atlas (atlas.ripe.net), run by the RIPE NCC: its anchors, machines in datacenters around the world, ping
-//   each other every four minutes and publish every result. This takes a day of the pings into the anchors in
-//   Helsinki, under RIPE Atlas's default permission for commercial use, which asks for its logo, a link and its
-//   description on the site: the credits page has them, and the Ping page links there.
+//   each other every four minutes and publish every result. This takes a day of the pings into the anchors within a
+//   kilometer of the machines, at Amsterdam Science Park, under RIPE Atlas's default permission for commercial use,
+//   which asks for its logo, a link and its description on the site: the credits page has them, and the Ping page
+//   links there. No anchor is in the machines' own network, so its neighbors stand in for it: on December 16, 2026,
+//   49 places around the world pinged the network's own test address and the nearest anchor, and the test address
+//   answered 0.8 ms sooner at the median, half of them within 5 ms sooner and 1 ms later.
 // - Natural Earth (naturalearthdata.com), in the public domain: the cities a reader can pick.
 // - The IANA time zone database, in the public domain: where each time zone's city is, so a page can start from the
 //   reader's own city without asking where they are.
@@ -21,8 +24,11 @@ const tzdb = 'https://data.iana.org/time-zones/tzdb';
 const cityReach = 100;
 // A time zone of several in a country starts from the city nearest the zone's own, if one is this close.
 const zoneReach = 600;
+// Where the machines are, at Amsterdam Science Park, and how near it an anchor is taken as being there, in km.
+const home = { lat: 52.3559, lon: 4.9531 };
+const homeReach = 1;
 // Light in glass fiber covers about 204 km a millisecond. An anchor that answers faster than that allows for the
-// distance it says it is from Helsinki is not where it says it is, and is left out.
+// distance it says it is from Amsterdam is not where it says it is, and is left out.
 const fiberKmPerMs = 204;
 
 const get = async (url, as = 'json') => {
@@ -48,7 +54,7 @@ const median = (values) => {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 
-// 1. The anchors, and the mesh of pings into each one in Helsinki.
+// 1. The anchors, and the mesh of pings into each one beside the machines.
 const anchors = [];
 for (let next = `${atlas}/anchors/?page_size=500&format=json`; next; ) {
   const page = await get(next);
@@ -57,12 +63,12 @@ for (let next = `${atlas}/anchors/?page_size=500&format=json`; next; ) {
 }
 const byProbe = new Map(anchors.map((anchor) => [anchor.probe, anchor]));
 const targets = [];
-for (const anchor of anchors.filter((a) => a.country === 'FI' && a.city === 'Helsinki')) {
+for (const anchor of anchors.filter((a) => distance({ lat: a.geometry.coordinates[1], lon: a.geometry.coordinates[0] }, home) <= homeReach)) {
   const found = await get(`${atlas}/measurements/?target=${anchor.fqdn}&type=ping&af=4&status=2&format=json&fields=id,description`);
   const mesh = found.results.find((m) => m.description.startsWith('Anchoring Mesh Measurement'));
   if (mesh) targets.push(mesh.id);
 }
-if (!targets.length) throw new Error('No mesh measurement into a Helsinki anchor is running.');
+if (!targets.length) throw new Error('No mesh measurement into an anchor beside the machines is running.');
 
 // 2. A day of their pings: six windows of twenty minutes, four hours apart, so every hour of a player's evening is in it.
 const now = Math.floor(Date.now() / 1000) - 10 * 60;
@@ -79,7 +85,6 @@ for (const target of targets) {
 }
 
 // 3. Each anchor's figure: the middle of its round trips, so a moment's hiccup does not count.
-const home = { lat: 60.1699, lon: 24.9384 };
 const sources = [];
 for (const [probe, times] of trips) {
   const anchor = byProbe.get(probe);
