@@ -25,7 +25,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Support messages.** What you send us by email or on Discord.
 
-**The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, and the country your connection comes from, which Cloudflare tells us from your IP address. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
+**The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, the country your connection comes from, which Cloudflare tells us from your IP address, and the code of the link you came by, if it had one (such as ?ref=some-plugin), which says which banner, creator or post brought you. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
 
 **Website analytics.** quack.host, Service Status and QuackVault use Cloudflare Web Analytics, a privacy-focused analytics tool, to count visits. It does not use cookies or store anything else in your browser, does not fingerprint you or build a profile of you, and does not follow you across other websites.
 
@@ -37,7 +37,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | Keep the service secure, prevent abuse and fraud, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
 | Keep invoices and accounting records                                                  | A legal obligation                                          |
 | Send news or offers, if you asked for them                                            | Your consent, which you can withdraw at any time            |
-| Keep the waitlist: write to you once, when you can order, and learn from its answers which sizes to have ready, where to put our machines and what share of customers would pay EU or UK VAT | Your consent, given by joining, which you can withdraw at any time |
+| Keep the waitlist: write to you once, when you can order, and learn from it which sizes to have ready, where to put our machines, what share of customers would pay EU or UK VAT, and which links bring people | Your consent, given by joining, which you can withdraw at any time |
 
 ## 4. Who we share it with
 

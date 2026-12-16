@@ -16,7 +16,9 @@ import { honeypot, questions, regions, words } from "../data/waitlist";
  *
  * An order button says what it was for in the address, as
  * /waitlist/?game=hytale&size=6, and the script after the form chooses
- * them before the page is first drawn. Nothing is chosen otherwise: the
+ * them before the page is first drawn. A link from a banner, a creator or
+ * a post says its code, as /waitlist/?ref=some-plugin, which the script
+ * puts in a hidden field, sent with the rest. Nothing is chosen otherwise: the
  * answers are counted, and a choice made for the reader would count as
  * theirs.
  *
@@ -44,8 +46,9 @@ const behave = `(function () {
   var questions = ${JSON.stringify(questions)};
   var words = ${JSON.stringify({ sending: words.sending, offline: words.offline, broken: words.broken })};
 
-  // What the button pressed was for, from the address.
+  // What the button pressed was for, and the code of the link followed, from the address.
   var params = new URLSearchParams(location.search);
+  form.elements.ref.value = params.get("ref") || "";
   ["game", "size"].forEach(function (name) {
     [].forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (input) {
       if (input.value === params.get(name)) input.checked = true;
@@ -100,7 +103,7 @@ const behave = `(function () {
 
 <Layout
   title="Waitlist"
-  description={`QuackHost is not taking orders yet. Join the waitlist for one email when it is: game servers in ${site.location}, from ${from} a month.`}
+  description={`QuackHost is not taking orders yet. Join the waitlist for one email when it is: game servers in ${site.location}, from ${from} a month, VAT included.`}
 >
   <Lead
     title="Waitlist"
@@ -119,7 +122,7 @@ const behave = `(function () {
         <p class="text-pretty text-secondary">
           Your answers tell us which sizes to have ready and where to put the
           next machine. With them we keep the country your connection comes
-          from, for VAT. Once we have written to you, we delete them and your
+          from, for VAT, and the code of the link you came by, if it had one. Once we have written to you, we delete them and your
           address. The <a href="/privacy-policy/#2-what-we-collect" class="link">Privacy Policy</a> says the rest.
         </p>
 
@@ -138,6 +141,7 @@ const behave = `(function () {
 
         <fieldset aria-describedby="field-size-note" class="min-w-0">
           <legend class="type-heading-03">Size</legend>
+          <p class="mt-2 text-secondary">Prices are a month, VAT included.</p>
           <div data-group="size" class="mt-6 flex flex-col gap-6">
             {tiers.map((tier) => (
               <fieldset class="min-w-0">
@@ -185,6 +189,8 @@ const behave = `(function () {
         />
 
         {/* For bots, which fill in every field: out of sight, out of the tab order and hidden from screen readers. */}
+        <input type="hidden" name="ref" value="" />
+
         <div aria-hidden="true" class="absolute -left-[10000px] h-px w-px overflow-hidden">
           <label for={`field-${honeypot}`}>Leave this empty</label>
           <input id={`field-${honeypot}`} type="text" name={honeypot} tabindex="-1" autocomplete="off" />

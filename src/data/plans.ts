@@ -7,7 +7,11 @@
  */
 import { site } from "./site";
 
-/** Price of one GiB of memory for one month, in `currency`. */
+/**
+ * Price of one GiB of memory for one month, in `currency`, with any VAT
+ * already in it: a customer pays the same wherever they are, and every page
+ * that shows a price says "VAT included" beside it.
+ */
 export const pricePerGb = 4;
 
 /** ISO 4217 code used to format every price. */
@@ -52,12 +56,11 @@ export const sizes = tiers.flatMap((tier) => tier.sizes);
 export const smallest = sizes[0];
 
 /**
- * Storage that comes with each GiB of memory, in GiB: the owner's figure. A
- * node has 2 TB of NVMe, which drive makers count in 1000s: 1863 GiB. 1800
- * GiB of it is shared out over the 120 GiB of memory it rents out, which
- * leaves about 63 GiB for the system and everything else.
+ * NVMe storage that comes with each GiB of memory, in GiB: the owner's
+ * figure, from opening. It is on the two 6.4 TB drives a node has for
+ * servers, beside the pair that holds its system.
  */
-export const storagePerGb = 15;
+export const storagePerGb = 30;
 
 /** The storage a size comes with, in GiB. */
 export const storageOf = (ram: number) => ram * storagePerGb;

@@ -1,7 +1,7 @@
 /**
  * quack.host/api/waitlist: takes the waitlist's form (src/pages/waitlist.astro) and keeps its answers in D1, one row
- * for each email address, with the country the form came from (migrations/0001_waitlist.sql). The answers are checked,
- * and said, in the words of src/data/waitlist.ts.
+ * for each email address, with the country the form came from and the code of the link the person came by
+ * (migrations/). The answers are checked, and said, in the words of src/data/waitlist.ts.
  *
  * The page sends the form itself and asks for JSON: what was done, in the words of the line under its button, and what
  * to do about each answer at fault, which it puts under that answer. Without JavaScript the browser sends it, and this
@@ -11,7 +11,7 @@
  * often one connection may send the form, counted in D1 under a keyed hash of its IP address, never the address
  * itself, with WAITLIST_KEY (wrangler.toml).
  */
-import { check, honeypot, limit, questions, words, type Faults } from "../../src/data/waitlist";
+import { check, honeypot, limit, questions, refOf, words, type Faults } from "../../src/data/waitlist";
 
 interface Env {
   WAITLIST: D1Database;
@@ -58,11 +58,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         const now = new Date().toISOString();
         const country = request.headers.get("cf-ipcountry") ?? request.cf?.country ?? null;
         await env.WAITLIST.prepare(
-          `INSERT INTO waitlist (email, game, size, players, country, joined, changed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
+          `INSERT INTO waitlist (email, game, size, players, country, ref, joined, changed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)
            ON CONFLICT (email) DO UPDATE SET game = excluded.game, size = excluded.size, players = excluded.players,
-             country = excluded.country, changed = excluded.changed`,
+             country = excluded.country, changed = excluded.changed,
+             ref = CASE WHEN waitlist.ref = '' THEN excluded.ref ELSE waitlist.ref END`,
         )
-          .bind(answers.email, answers.game, answers.size, answers.players, country ? String(country).slice(0, 2) : null, now)
+          .bind(answers.email, answers.game, answers.size, answers.players, country ? String(country).slice(0, 2) : null, refOf(sent.ref), now)
           .run();
         result = { joined: true, answer: words.joined(answers.email), faults: {} };
       }
@@ -124,6 +125,7 @@ async function page(request: Request, env: Env, sent: Record<string, string>, re
     .on("#waitlist input", {
       element(element) {
         const name = element.getAttribute("name") ?? "";
+        if (name === "ref") element.setAttribute("value", refOf(sent.ref));
         if (!(questions as readonly string[]).includes(name)) return;
         if (element.getAttribute("type") === "radio") {
           if (element.getAttribute("value") === sent[name]) element.setAttribute("checked", "");

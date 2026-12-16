@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Terms of Service
 description: The terms that apply when you order or use a QuackHost service.
-updated: 2026-12-04
+updated: 2026-12-16
 ---
 
 These terms are the agreement between you and QuackHost ("we", "us") for the use of our hosting, our websites and QuackPlane. By ordering or using a QuackHost service you agree to them.
@@ -27,7 +27,8 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 ## 4. Fees and payment
 
-- Services are billed monthly, in advance, in the currency shown at checkout. Any taxes that apply are shown at checkout before you pay.
+- Services are billed monthly, in advance, in the currency shown at checkout.
+- Our prices include VAT where it applies, so you pay the price shown, wherever you are.
 - When you change size part-way through a billing period, the difference is prorated.
 - If a payment fails, we will tell you and try again. If an invoice is still unpaid 7 days after its due date, we may suspend the service. If it is still unpaid 14 days after that, we may end the service and delete its data.
 - We may change our prices. We will give you at least 30 days' notice by email before a change affects a service you already have, and you may cancel before it takes effect.

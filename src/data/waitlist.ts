@@ -10,7 +10,8 @@
  * knows yet whether customers will be in Europe or Americans running a
  * server there; and an email address, written to once, when QuackHost
  * opens. The function also keeps the country the form came from, without
- * asking, which says what share would pay EU or UK VAT.
+ * asking, which says what share would pay EU or UK VAT, and the code of the
+ * link the person came by (refOf).
  */
 import { hosts } from "./hosts";
 import { sizes } from "./plans";
@@ -36,6 +37,18 @@ export interface Answers {
   /** In lower case, so one address is one row however it was typed. */
   email: string;
 }
+
+/**
+ * The code of the link someone came by, from ?ref= in the waitlist's
+ * address (/waitlist/?ref=some-plugin), which counts which banner, creator
+ * or post brought each person before money is spent on any of them. Short
+ * and plain: lowercase letters, digits and dashes, 32 at most. Anything
+ * else, or none, is kept as empty, as the reader cannot mend it.
+ */
+export const refOf = (text: string | null | undefined) => {
+  const ref = (text ?? "").trim().toLowerCase();
+  return /^[a-z0-9-]{1,32}$/.test(ref) ? ref : "";
+};
 
 /** How often one connection may send the form, and over how long. */
 export const limit = { tries: 5, minutes: 10 };
