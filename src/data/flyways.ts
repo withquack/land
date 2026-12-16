@@ -1,0 +1,42 @@
+/**
+ * Flyways: the short links handed to partners, the routes birds come in
+ * along. A banner or a creator's post links to quack.host/<name>, as
+ * quack.host/pebble, and the function at functions/[flyway].ts sends the
+ * visitor on, with a 302, to wherever people should land now, and counts
+ * the click in D1 by the flyway's name alone, with nothing about who
+ * followed it. Where every flyway leads is said once, in `landing`, so when
+ * the waitlist goes it changes here, and no partner changes a banner.
+ *
+ * A name is lowercase letters, digits and dashes, 32 at most, as the
+ * waitlist's ref is (src/data/waitlist.ts, refOf), and is never the name of
+ * a page: the build fails if it is (astro.config.mjs), and writes the
+ * flyways into _routes.json, so the function runs for them alone and never
+ * stands in front of a page.
+ *
+ * Room left for later: a flyway's banner, once there is a partner and a
+ * picture, goes at /banners/<name>.png, a file in public/ served with a
+ * short cache, so a banner can change without its partner doing anything.
+ * "banners" is kept out of the names for it.
+ */
+export interface Flyway {
+  /** The address: quack.host/<name>. */
+  name: string;
+  /** Who it is for: the partner, creator or post it was handed to. */
+  for: string;
+  /** Where it leads, if not where every flyway leads now (`landing`). */
+  to?: string;
+}
+
+/** Where every flyway leads now: the waitlist, with the flyway's name as its ref. */
+export const landing = (name: string) => `/waitlist/?ref=${name}`;
+
+export const flyways: Flyway[] = [{ name: "flyway-test", for: "A test, taken away once it is checked live" }];
+
+/** Where a flyway leads. */
+export const destinationOf = (flyway: Flyway) => flyway.to ?? landing(flyway.name);
+
+/** Names no flyway may take besides the pages', which the build reads from what it built. */
+export const reserved = ["api", "banners"];
+
+/** The shape a flyway's name must have. */
+export const flywayName = /^[a-z0-9-]{1,32}$/;

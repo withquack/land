@@ -2,6 +2,14 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import alpinejs from "@astrojs/alpinejs";
 import sitemap from "@astrojs/sitemap";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import {
+  destinationOf,
+  flywayName,
+  flyways,
+  reserved,
+} from "./src/data/flyways.ts";
 
 // Short links that leave the site (keep these in step with the links in
 // src/data/site.ts), the address of the old QuackPlane page, which now
@@ -12,6 +20,53 @@ const redirects = {
   "/guides-&-tutorials": "https://vault.quack.host",
   "/discord-flock": "https://discord.gg/asMbYVQkWA",
   "/service-status": "https://status.quack.host/",
+};
+
+// The flyways, the short links handed to partners (src/data/flyways.ts).
+// Once the site is built, each name is checked against what was built, so
+// a flyway can never take a page's address, and the flyways are written
+// into _routes.json: Cloudflare Pages then runs the function that sends
+// them on (functions/[flyway].ts) for those addresses and the waitlist's
+// API alone, and every page stays a plain file.
+const flywayRoutes = {
+  name: "flyways",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      const out = fileURLToPath(dir);
+      const taken = new Set([
+        ...reserved,
+        ...fs.readdirSync(out).map((entry) => entry.replace(/\.[^.]+$/, "")),
+      ]);
+      const seen = new Set();
+      for (const { name } of flyways) {
+        if (!flywayName.test(name)) {
+          throw new Error(`Flyway "${name}": a name is lowercase letters, digits and dashes, 32 at most.`);
+        }
+        if (taken.has(name)) {
+          throw new Error(`Flyway "${name}" has the address of a page or a reserved name: choose another.`);
+        }
+        if (seen.has(name)) throw new Error(`Flyway "${name}" is listed twice.`);
+        seen.add(name);
+      }
+      const routes = {
+        version: 1,
+        include: [
+          "/api/*",
+          ...flyways.flatMap(({ name }) => [`/${name}`, `/${name}/`]),
+        ],
+        exclude: [],
+      };
+      fs.writeFileSync(`${out}/_routes.json`, JSON.stringify(routes, null, 2));
+    },
+  },
+};
+
+// In dev, where no function runs, a flyway leads where it will, uncounted.
+const devLinks = {
+  ...redirects,
+  ...Object.fromEntries(
+    flyways.map((flyway) => [`/${flyway.name}`, destinationOf(flyway)]),
+  ),
 };
 
 // People type the short links without the closing slash. Cloudflare Pages
@@ -33,8 +88,9 @@ const shortLinksInDev = {
           } catch {
             return next();
           }
-          if (!Object.hasOwn(redirects, path)) return next();
-          res.writeHead(301, { Location: redirects[path] }).end();
+          path = path.replace(/(.)\/$/, "$1");
+          if (!Object.hasOwn(devLinks, path)) return next();
+          res.writeHead(Object.hasOwn(redirects, path) ? 301 : 302, { Location: devLinks[path] }).end();
         },
       });
     };
@@ -47,7 +103,7 @@ export default defineConfig({
   // Cloudflare Pages serves pages as /page/. Linking to that form directly
   // saves a redirect on every click.
   trailingSlash: "always",
-  integrations: [alpinejs(), sitemap()],
+  integrations: [alpinejs(), sitemap(), flywayRoutes],
   redirects,
   vite: {
     plugins: [tailwindcss(), shortLinksInDev],
