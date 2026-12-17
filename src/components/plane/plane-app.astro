@@ -1081,6 +1081,11 @@ const rest = (index: number, room: number) => index >= room && "rest";
     font-size: calc(11.5 * var(--u));
   }
 
+  /* The prompt's », in orange, as the drawing has it. */
+  .prompt > :first-child {
+    color: #ff9c20;
+  }
+
   .prompt .caret {
     margin-left: calc(-4 * var(--u));
   }
