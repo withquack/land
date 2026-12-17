@@ -6,11 +6,11 @@ import Lead from "../components/lead.astro";
 import { hosts } from "../data/hosts";
 import { formatPrice, priceOf, smallest, storageOf, tiers } from "../data/plans";
 import { site } from "../data/site";
-import { honeypot, questions, regions, words } from "../data/waitlist";
+import { honeypot, movingLength, questions, regions, words } from "../data/waitlist";
 
 /*
  * Where every order button leads until the Client Portal opens. It asks
- * four things, says why above them, and sends them to the function at
+ * five things, the fourth optional, says why above them, and sends them to the function at
  * /api/waitlist (functions/api/waitlist.ts), which keeps them in D1; the
  * questions and every word said about them are in src/data/waitlist.ts.
  *
@@ -179,6 +179,14 @@ const behave = `(function () {
           </div>
           <p id="field-players-note" data-note="players" class={note}></p>
         </fieldset>
+
+        <Field
+          name="moving"
+          label="The host you’re moving from (optional)"
+          hint="Write its name, and we move your server from it for you, free, once we open."
+          autocomplete="off"
+          maxlength={movingLength}
+        />
 
         <Field
           name="email"

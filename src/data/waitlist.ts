@@ -5,11 +5,13 @@
  * takes the form (functions/api/waitlist.ts) checks the answers here, so
  * the page and the function say the same words.
  *
- * It asks four things: what the server would run and its size, to know
+ * It asks five things: what the server would run and its size, to know
  * which sizes to have ready; where most of its players are, as nobody
  * knows yet whether customers will be in Europe or Americans running a
- * server there; and an email address, written to once, when QuackHost
- * opens. The function also keeps the country the form came from, without
+ * server there; the host they are moving from, if they write one, which
+ * says who would move in at opening and from which panels; and an email
+ * address, written to once, when QuackHost opens. Only the host may be
+ * left out. The function also keeps the country the form came from, without
  * asking, which says what share would pay EU or UK VAT, and the code of the
  * link the person came by (refOf).
  */
@@ -24,7 +26,10 @@ export const regions = [
 ];
 
 /** The questions, in the page's order, by the name each has in the form. */
-export const questions = ["game", "size", "players", "email"] as const;
+export const questions = ["game", "size", "players", "moving", "email"] as const;
+
+/** The most of the host's name kept, as written. */
+export const movingLength = 100;
 
 export type Question = (typeof questions)[number];
 
@@ -34,6 +39,8 @@ export interface Answers {
   game: string;
   size: number;
   players: string;
+  /** The host they are moving from, as written, or empty. */
+  moving: string;
   /** In lower case, so one address is one row however it was typed. */
   email: string;
 }
@@ -99,6 +106,7 @@ export function check(form: Record<string, string>): {
   const game = hosts.find((host) => host.id === form.game)?.id;
   const size = sizes.find((size) => String(size) === form.size);
   const players = regions.find((region) => region.id === form.players)?.id;
+  const moving = (form.moving ?? "").replace(/\s+/g, " ").trim().slice(0, movingLength);
   const email = (form.email ?? "").trim().toLowerCase();
 
   if (!game) faults.game = words.faults.game;
@@ -110,5 +118,5 @@ export function check(form: Record<string, string>): {
   }
 
   if (!game || !size || !players || faults.email) return { faults };
-  return { answers: { game, size, players, email }, faults };
+  return { answers: { game, size, players, moving, email }, faults };
 }

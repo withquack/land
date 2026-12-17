@@ -58,12 +58,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         const now = new Date().toISOString();
         const country = request.headers.get("cf-ipcountry") ?? request.cf?.country ?? null;
         await env.WAITLIST.prepare(
-          `INSERT INTO waitlist (email, game, size, players, country, ref, joined, changed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)
+          `INSERT INTO waitlist (email, game, size, players, moving, country, ref, joined, changed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8)
            ON CONFLICT (email) DO UPDATE SET game = excluded.game, size = excluded.size, players = excluded.players,
-             country = excluded.country, changed = excluded.changed,
+             moving = excluded.moving, country = excluded.country, changed = excluded.changed,
              ref = CASE WHEN waitlist.ref = '' THEN excluded.ref ELSE waitlist.ref END`,
         )
-          .bind(answers.email, answers.game, answers.size, answers.players, country ? String(country).slice(0, 2) : null, refOf(sent.ref), now)
+          .bind(answers.email, answers.game, answers.size, answers.players, answers.moving, country ? String(country).slice(0, 2) : null, refOf(sent.ref), now)
           .run();
         result = { joined: true, answer: words.joined(answers.email), faults: {} };
       }
