@@ -139,24 +139,30 @@ export const gauges: Gauge[] = [
       },
     ],
   },
+  /*
+   * Out is what the server sends its players, far more than they send it:
+   * a burst of the world's chunks as each joins (01:24:40, 01:25:02,
+   * 01:26:51), then a steady stream for each one on. Each line ends on its
+   * value now, on a scale of 2 Mbps.
+   */
   {
     label: "Network",
     flows: [
-      { name: "In", value: "1.5 Mbps", color: cyan },
-      { name: "Out", value: "57 kbps", color: magenta },
+      { name: "In", value: "57 kbps", color: cyan },
+      { name: "Out", value: "1.5 Mbps", color: magenta },
     ],
     series: [
       {
         color: cyan,
         filled: false,
         points:
-          "0,40 4.6,40 6,38 9,30 12,36 16,39 22,39.4 30,39.5 38,39.3 44,39.4 48,22 50,8 52,24 55,38.6 62,39.4 72,39.5 80,39.2 84,35 86,39 100,39.4",
+          "0,40 4.6,40 20,39.9 26.7,39.9 27.5,38.8 29,39.6 34,39.6 34.8,38.5 36.5,39.2 50,39.25 60,39.15 70.3,39.2 71,38.2 73,38.85 85,38.9 92,38.8 100,38.86",
       },
       {
         color: magenta,
         filled: false,
         points:
-          "0,40 4.6,40 8,39.2 14,39.6 30,39.7 46,39.6 49,36 51,31 53,37 56,39.6 70,39.7 84,38.8 86,39.6 100,39.7",
+          "0,40 4.6,40 8,39.6 20,39.5 26.7,39.4 27.5,6 29.5,22 31,30 34,30.5 35,3 37,14 39,20 46,19 54,21.5 62,19.5 70.3,20.5 71.5,1.5 73.5,6 76,10.5 82,9 88,11.5 94,9.5 100,10",
       },
     ],
   },
