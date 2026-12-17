@@ -60,7 +60,7 @@ export const smallest = sizes[0];
  * figure, from opening. It is on the two 6.4 TB drives a node has for
  * servers, beside the pair that holds its system.
  */
-export const storagePerGb = 30;
+export const storagePerGb = 9;
 
 /** The storage a size comes with, in GiB. */
 export const storageOf = (ram: number) => ram * storagePerGb;
