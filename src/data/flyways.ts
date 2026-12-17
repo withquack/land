@@ -30,7 +30,10 @@ export interface Flyway {
 /** Where every flyway leads now: the waitlist, with the flyway's name as its ref. */
 export const landing = (name: string) => `/waitlist/?ref=${name}`;
 
-export const flyways: Flyway[] = [];
+export const flyways: Flyway[] = [
+  { name: "reddit-feedthebeast", for: "Reddit's ads in r/feedthebeast" },
+  { name: "reddit-valheim", for: "Reddit's ads in r/valheim" },
+];
 
 /** Where a flyway leads. */
 export const destinationOf = (flyway: Flyway) => flyway.to ?? landing(flyway.name);
