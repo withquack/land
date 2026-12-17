@@ -643,7 +643,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
     align-items: center;
     justify-content: space-between;
     gap: calc(16 * var(--u));
-    padding: 0 calc(28 * var(--u));
+    /* The line's pixel given back above, so what is centered stays on whole units. */
+    padding: 1px calc(28 * var(--u)) 0;
     border-bottom: 1px solid #393939;
   }
 
@@ -725,7 +726,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
     padding-right: 0;
   }
 
+  /* A clear line of its own, so the three buttons share their room evenly. */
   .power .off {
+    border: 1px solid transparent;
     background: #393939;
     color: #c6c6c6;
   }
@@ -739,9 +742,14 @@ const rest = (index: number, room: number) => index >= room && "rest";
   }
 
   .btn {
-    height: calc(30 * var(--u));
+    height: calc(32 * var(--u));
     background: #ff9c20;
     color: #000000;
+  }
+
+  /* An outlined button is as wide as a whole number of units, so its lines are too. */
+  .btn.secondary {
+    width: calc(112 * var(--u));
   }
 
   .screens {
@@ -792,8 +800,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
     flex-shrink: 0;
     align-items: center;
     gap: calc(12 * var(--u));
-    height: calc(46 * var(--u));
-    padding: 0 calc(16 * var(--u));
+    height: calc(48 * var(--u));
+    padding: 1px calc(16 * var(--u)) 0;
     border-bottom: 1px solid #393939;
     font-weight: 600;
   }
@@ -821,14 +829,15 @@ const rest = (index: number, room: number) => index >= room && "rest";
   }
 
   .th {
-    height: calc(30 * var(--u));
+    height: calc(32 * var(--u));
     border-bottom: 1px solid #393939;
     color: #a8a8a8;
     font-size: calc(11 * var(--u));
   }
 
   .row {
-    height: calc(38 * var(--u));
+    height: calc(40 * var(--u));
+    padding-top: 1px;
     border-bottom: 1px solid #333333;
     font-size: calc(12.5 * var(--u));
   }
@@ -852,6 +861,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     gap: calc(10 * var(--u)) calc(12 * var(--u));
     padding: calc(16 * var(--u));
     font-size: calc(12.5 * var(--u));
+    line-height: calc(20 * var(--u));
   }
 
   .tag {
@@ -874,8 +884,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
   .check {
     position: relative;
     flex-shrink: 0;
-    width: calc(14 * var(--u));
-    height: calc(14 * var(--u));
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
     border: 1px solid #f4f4f4;
   }
 
@@ -1094,8 +1104,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
    * Files: the folder on the left, the open file on the right
    * ---------------------------------------------------------------- */
 
+  /* Widths in whole units, so the lines inside fall on them. */
   .s-files {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: calc(420 * var(--u)) minmax(0, 1fr);
   }
 
   .s-files .th,
@@ -1162,7 +1173,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
    * ---------------------------------------------------------------- */
 
   .s-backups {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) calc(352 * var(--u));
   }
 
   .s-backups .th,
@@ -1257,9 +1268,10 @@ const rest = (index: number, room: number) => index >= room && "rest";
   /* A field: its name above it, always shown, and a box one layer up with no line under it. */
   .field-name {
     grid-column: 1 / -1;
-    margin-bottom: calc(6 * var(--u));
+    margin-bottom: calc(8 * var(--u));
     color: #c6c6c6;
     font-size: calc(11 * var(--u));
+    line-height: calc(16 * var(--u));
   }
 
   .field {
@@ -1272,20 +1284,23 @@ const rest = (index: number, room: number) => index >= room && "rest";
     height: calc(48 * var(--u));
   }
 
+  /* Five equal columns, so each box starts on a whole unit whatever its words. */
   .ticks {
-    display: flex;
+    display: grid;
     grid-column: 1 / -1;
-    gap: calc(20 * var(--u));
-    margin-top: calc(14 * var(--u));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(16 * var(--u));
+    margin-top: calc(16 * var(--u));
   }
 
-  /* A tick box and what it allows. */
+  /* A tick box and what it allows, on a line as tall as the box. */
   .tick {
     display: flex;
-    flex-shrink: 0;
     align-items: center;
     gap: calc(8 * var(--u));
+    height: calc(16 * var(--u));
     font-size: calc(12.5 * var(--u));
+    white-space: nowrap;
   }
 
   /* ------------------------------------------------------------------
@@ -1347,7 +1362,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     }
 
     .head {
-      padding: 0 calc(20 * var(--u));
+      padding: 1px calc(20 * var(--u)) 0;
     }
 
     .screens {
@@ -1364,8 +1379,12 @@ const rest = (index: number, room: number) => index >= room && "rest";
       display: none;
     }
 
+    .s-files {
+      grid-template-columns: calc(360 * var(--u)) minmax(0, 1fr);
+    }
+
     .s-backups {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) calc(312 * var(--u));
     }
 
     .s-backups .th,
@@ -1478,10 +1497,13 @@ const rest = (index: number, room: number) => index >= room && "rest";
       grid-template-rows: auto minmax(0, 1fr);
     }
 
+    /* A whole number of units tall, the buttons at its foot. */
     .head {
       flex-direction: column;
       align-items: stretch;
+      justify-content: space-between;
       gap: calc(8 * var(--u));
+      height: calc(80 * var(--u));
       padding: calc(10 * var(--u)) calc(12 * var(--u)) 0;
       border-bottom: 0;
     }
@@ -1505,8 +1527,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
       font-size: calc(9.5 * var(--u));
     }
 
+    /* Three buttons of 72 units in the 222 the head has. */
     .power {
-      gap: calc(4 * var(--u));
+      gap: calc(3 * var(--u));
     }
 
     .power span {
@@ -1521,6 +1544,10 @@ const rest = (index: number, room: number) => index >= room && "rest";
       height: calc(22 * var(--u));
       padding: 0 calc(16 * var(--u)) 0 calc(8 * var(--u));
       font-size: calc(10 * var(--u));
+    }
+
+    .btn.secondary {
+      width: calc(80 * var(--u));
     }
 
     .screens {
@@ -1541,13 +1568,13 @@ const rest = (index: number, room: number) => index >= room && "rest";
     .panel-head {
       gap: calc(8 * var(--u));
       height: calc(30 * var(--u));
-      padding: 0 calc(10 * var(--u));
+      padding: 1px calc(10 * var(--u)) 0;
     }
 
     .row {
       column-gap: calc(8 * var(--u));
       height: calc(25 * var(--u));
-      padding: 0 calc(10 * var(--u));
+      padding: 1px calc(10 * var(--u)) 0;
       font-size: calc(10 * var(--u));
     }
 
@@ -1565,8 +1592,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
     }
 
     .check {
-      width: calc(11 * var(--u));
-      height: calc(11 * var(--u));
+      width: calc(10 * var(--u));
+      height: calc(10 * var(--u));
     }
 
     .caret {
@@ -1691,7 +1718,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
       gap: calc(8 * var(--u));
     }
 
+    /* No line, so no pixel to give back. */
     .auto .panel-head {
+      padding-top: 0;
       border-bottom: 0;
     }
 
@@ -1712,11 +1741,19 @@ const rest = (index: number, room: number) => index >= room && "rest";
       align-content: start;
     }
 
+    /* Each person on a row 28 units tall; the chosen one's is taller by
+       their five boxes, 18 units each. */
     .person {
       grid-template-columns: minmax(0, 1fr);
-      height: auto;
-      min-height: calc(27 * var(--u));
-      padding-block: calc(4 * var(--u));
+      height: calc(28 * var(--u));
+    }
+
+    .person.sel {
+      grid-template-rows: calc(16 * var(--u));
+      grid-auto-rows: calc(18 * var(--u));
+      align-content: start;
+      height: calc(118 * var(--u));
+      padding-top: calc(6 * var(--u));
     }
 
     .id {
@@ -1846,23 +1883,42 @@ const rest = (index: number, room: number) => index >= room && "rest";
   }
 
   /*
-   * A picture with some width: the laptop's panels, in a group 600 units
-   * wide on a canvas 680 across.
+   * A picture with some width: the laptop's panels, in a group 600 by 356,
+   * drawn at its own size rather than scaled, a unit to a pixel. Every
+   * line in it is a multiple of 4px from the group's corner, and the
+   * group is centered on a whole 4px, so at 125% every line falls on a
+   * whole screen pixel.
    */
-  @container plane-shot (min-width: 560px) {
+  @container plane-shot (min-width: 640px) {
     .crop .frame {
       width: 1376px;
     }
 
     .crop .canvas {
-      --u: calc(var(--plane-w) / 680);
+      --u: 1px;
     }
 
     .crop .win {
-      left: calc(50% - 300 * var(--u));
-      top: calc(50% - 178 * var(--u));
-      width: calc(600 * var(--u));
-      height: calc(356 * var(--u));
+      left: calc(50% - 300px);
+      top: calc(50% - 178px);
+      width: 600px;
+      height: 356px;
+    }
+
+    /* Staff's group is taller, 380, so it starts higher. */
+    .crop.k-staff .win {
+      top: calc(50% - 190px);
+    }
+
+    @supports (top: round(down, 1px, 4px)) {
+      .crop .win {
+        left: round(down, 50% - 300px, 4px);
+        top: round(down, 50% - 178px, 4px);
+      }
+
+      .crop.k-staff .win {
+        top: round(down, 50% - 190px, 4px);
+      }
     }
 
     /* Console: the header on the left, the buttons floating on their own
@@ -1878,7 +1934,12 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .crop.k-console .power {
       right: calc(-304 * var(--u));
-      top: calc(21 * var(--u));
+      top: calc(20 * var(--u));
+      gap: calc(8 * var(--u));
+    }
+
+    .crop.k-console .power span {
+      height: calc(36 * var(--u));
     }
 
     .crop .console {
@@ -1893,11 +1954,12 @@ const rest = (index: number, room: number) => index >= room && "rest";
     }
 
     /* Files: the folder, and the open file lifted out over it. */
+    /* Whole rows: the head, the drop, the headings and five files. */
     .crop.k-files .list {
       left: 0;
       top: 0;
       width: calc(340 * var(--u));
-      height: calc(356 * var(--u));
+      height: calc(344 * var(--u));
     }
 
     /* Names only: the lifted file would cut the other columns in half. */
@@ -1914,9 +1976,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .crop .editor {
       left: calc(256 * var(--u));
-      top: calc(118 * var(--u));
+      top: calc(120 * var(--u));
       width: calc(344 * var(--u));
-      height: calc(238 * var(--u));
+      height: calc(236 * var(--u));
     }
 
     /* Backups: the list, with the chosen backup and its button lifted
@@ -1925,7 +1987,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
       left: 0;
       top: 0;
       width: calc(404 * var(--u));
-      height: calc(342 * var(--u));
+      height: calc(320 * var(--u));
     }
 
     .crop .s-backups .th,
@@ -1937,9 +1999,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .crop .detail {
       left: calc(348 * var(--u));
-      top: calc(58 * var(--u));
+      top: calc(60 * var(--u));
       width: calc(252 * var(--u));
-      height: calc(206 * var(--u));
+      height: calc(208 * var(--u));
     }
 
     .crop .detail .facts,
@@ -1960,6 +2022,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     }
 
     .crop .auto .panel-head {
+      padding-top: 0;
       border-bottom: 0;
     }
 
@@ -1968,7 +2031,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
       left: 0;
       top: 0;
       width: calc(600 * var(--u));
-      height: calc(278 * var(--u));
+      height: calc(280 * var(--u));
     }
 
     .crop .s-staff .th,
@@ -1986,15 +2049,10 @@ const rest = (index: number, room: number) => index >= room && "rest";
       height: calc(48 * var(--u));
     }
 
-    /* The group is taller here, so it starts higher. */
-    .crop.k-staff .win {
-      top: calc(50% - 189 * var(--u));
-    }
-
     /* Lifted out over the foot of the list. */
     .crop .invite {
       left: calc(180 * var(--u));
-      top: calc(235 * var(--u));
+      top: calc(236 * var(--u));
       width: calc(420 * var(--u));
     }
 
@@ -2008,7 +2066,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
    * A small picture: the phone's panels, close to life size, in a group
    * 298 units wide.
    */
-  @container plane-shot (max-width: 559.98px) {
+  @container plane-shot (max-width: 639.98px) {
     .crop .frame {
       width: 320px;
     }
