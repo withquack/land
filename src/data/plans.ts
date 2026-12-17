@@ -56,9 +56,11 @@ export const sizes = tiers.flatMap((tier) => tier.sizes);
 export const smallest = sizes[0];
 
 /**
- * NVMe storage that comes with each GiB of memory, in GiB: the owner's
- * figure, from opening. It is on the two 6.4 TB drives a node has for
- * servers, beside the pair that holds its system.
+ * NVMe storage that comes with each GiB of memory, in GiB. All of it is
+ * on the node's own drives and none is given out twice, so no server can
+ * take another's room: 9 GiB is what mallard's mirrored pair of 1.92 TB
+ * drives holds for every GiB of memory it rents out. Design's Providers
+ * reads the figure from here and checks that the pair still holds it.
  */
 export const storagePerGb = 9;
 
@@ -114,12 +116,12 @@ export const included: Inclusion[] = [
   {
     name: "Off-site backups",
     detail:
-      "Scheduled or manual, and stored off-site, so your worlds are safe even if our datacenter goes down.",
+      "One every night, kept for 14 nights, and up to 5 more you take by hand. All are stored off-site, so your worlds are safe even if our datacenter goes down.",
   },
   {
-    name: "One-click restore",
+    name: "Restore any backup",
     detail:
-      "Roll the whole server back to any backup: worlds, configs, mods, the lot.",
+      "Choose a backup and press Restore this backup: the whole server goes back to it, worlds, configs, mods, the lot.",
   },
   {
     name: "QuackPlane control plane",

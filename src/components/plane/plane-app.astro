@@ -3,13 +3,19 @@ import { planeFeatures } from "../../data/plane";
 import { tones, type Tone } from "../../data/site";
 import {
   backups,
+  barColor,
   chosenBackup,
   chosenPerson,
   command,
   crash,
+  crashedSince,
   files,
   folder,
   gauges,
+  idleGauges,
+  inviteCan,
+  log,
+  menu,
   nextBackup,
   openFile,
   permissions,
@@ -18,13 +24,14 @@ import {
   schedule,
   server,
   staff,
-  startup,
 } from "./sample";
 
 /**
- * QuackPlane itself, drawn in HTML: the whole application with its four
- * screens, in a browser window on a field of color. Every picture of
- * QuackPlane on the site is this one drawing, so they cannot disagree.
+ * QuackPlane itself, drawn in HTML: the application in a browser window
+ * on a field of color, its menu naming the screens of QuackPlane's
+ * drawing in design (drawings/plane), which it follows, and four of those
+ * screens drawn. Every picture of QuackPlane on the site is this one
+ * drawing, so they cannot disagree.
  * It is hidden from screen readers; the text that goes with it says what
  * it shows.
  *
@@ -69,15 +76,11 @@ const {
   class: className,
 } = Astro.props;
 
-// The name each screen has in the menu.
-const names: Record<Screen, string> = {
-  console: "Console",
-  files: "Files",
-  backups: "Backups",
-  staff: "Staff",
-};
-const screens = planeFeatures.map((feature) => feature.id);
 const shown = (candidate: Screen) => candidate === screen;
+
+// A line of the log in the color of what it says: an error, or the start done.
+const kindOf = (line: string) =>
+  line.includes(" ERROR]") ? "error" : line.includes("]: Done (") ? "done" : undefined;
 
 // A setting is "key=value": the two halves get different colors.
 const settings = properties.map((line) => {
@@ -122,15 +125,15 @@ const rest = (index: number, room: number) => index >= room && "rest";
                 <span>QuackPlane</span>
               </div>
               <div class="navs">
-                {screens.map((candidate) => (
+                {menu.map((item) => (
                   <span
                     class:list={[
                       "nav",
-                      `nav-${candidate}`,
-                      candidate === screen && "current",
+                      !("shown" in item) && "more",
+                      "shown" in item && item.shown === screen && "current",
                     ]}
                   >
-                    {names[candidate]}
+                    {item.name}
                   </span>
                 ))}
               </div>
@@ -148,8 +151,11 @@ const rest = (index: number, room: number) => index >= room && "rest";
                     <span class="state">{crashed ? "Crashed" : "Running"}</span>
                   </div>
                   <div class="meta">
-                    <span class="mono">{server.address}</span>
-                    <span>{crashed ? "Stopped 02:08" : `Uptime ${server.uptime}`}</span>
+                    <span class="address">
+                      <span class="mono">{server.address}</span>
+                      <span class="copy">Copy</span>
+                    </span>
+                    <span>{crashed ? crashedSince : server.since}</span>
                   </div>
                 </div>
                 <div class="power">
@@ -163,7 +169,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
                 {shown("console") && (
                   <div class="screen s-console">
                     <div class="gauges">
-                      {gauges.map((gauge) => (
+                      {(crashed ? idleGauges : gauges).map((gauge) => (
                         <div
                           class:list={[
                             "gauge",
@@ -171,16 +177,13 @@ const rest = (index: number, room: number) => index >= room && "rest";
                             gauge.flows && "net",
                           ]}
                         >
-                          <span class="label">
-                            {gauge.label}
-                            {gauge.flows &&
-                              ` ${gauge.flows.map((flow) => flow.name.toLowerCase()).join(" / ")}`}
-                          </span>
+                          <span class="label">{gauge.label}</span>
                           {gauge.flows ? (
                             <span class="value key">
                               {gauge.flows.map((flow) => (
                                 <span>
                                   <i style={`background:${flow.color}`} />
+                                  <span class="faint">{flow.name}</span>
                                   <span>{flow.value}</span>
                                 </span>
                               ))}
@@ -213,7 +216,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
                           )}
                           {gauge.fill !== undefined && (
                             <span class="meter">
-                              <span style={`width:${gauge.fill}%`} />
+                              <span style={`width:${gauge.fill}%;background:${barColor}`} />
                             </span>
                           )}
                         </div>
@@ -222,13 +225,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
                     <div class="console">
                       <div class="log mono">
-                        {(crashed ? crash : startup).map((line, index) => (
-                          <p
-                            class:list={[
-                              index < 3 && "rest",
-                              line.includes("ERROR]") && "error",
-                            ]}
-                          >
+                        {(crashed ? crash : log).map((line, index) => (
+                          <p class:list={[index < 3 && "rest", kindOf(line)]}>
                             {line}
                           </p>
                         ))}
@@ -297,7 +295,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
                       <div class="panel-head">
                         <span>Backups</span>
                         <span class="tag">Stored off-site</span>
-                        <span class="btn ghost">Back up now</span>
+                        <span class="btn secondary">Back up now</span>
                       </div>
                       <div class="th">
                         <span>Name</span>
@@ -347,7 +345,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
                       <div class="panel auto">
                         <div class="panel-head">
                           <span>Automatic backups</span>
-                          <span class="toggle on" />
+                          <i class="check on" />
                         </div>
                         <div class="facts">
                           <span class="faint">Runs</span>
@@ -390,14 +388,14 @@ const rest = (index: number, room: number) => index >= room && "rest";
                           </span>
                           {permissions.map((permission, index) => (
                             <span class="may">
-                              <span class="may-what">{permission}</span>
-                              <span
+                              <i
                                 class:list={[
-                                  "toggle",
+                                  "check",
                                   person.can[index] && "on",
                                   person.owner && "fixed",
                                 ]}
                               />
+                              <span class="may-what">{permission}</span>
                             </span>
                           ))}
                         </div>
@@ -412,14 +410,17 @@ const rest = (index: number, room: number) => index >= room && "rest";
                         </span>
                       </div>
                       <div class="invite-form">
-                        <span class="field">Their email address</span>
-                        {permissions.map((permission, index) => (
-                          <span class="tick">
-                            <i class:list={[index !== 1 && "on"]} />
-                            <span>{permission}</span>
-                          </span>
-                        ))}
+                        <span class="field-name">Their email address</span>
+                        <span class="field" />
                         <span class="btn">Send invite</span>
+                        <span class="ticks">
+                          {permissions.map((permission, index) => (
+                            <span class="tick">
+                              <i class:list={["check", inviteCan[index] && "on"]} />
+                              <span>{permission}</span>
+                            </span>
+                          ))}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -496,8 +497,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
    */
   .canvas {
     --u: calc(var(--plane-w) / 1376);
-    /* Where a menu item shows it is the current one: its left edge. */
-    --mark: inset calc(3 * var(--u)) 0 0 #ff9c20;
+    /* Where a menu item shows it is the current one: a 1px rail down its left edge. */
+    --mark: inset max(1px, calc(1 * var(--u))) 0 0 #ff9c20;
     position: relative;
     width: var(--plane-w);
     min-height: 100%;
@@ -654,20 +655,18 @@ const rest = (index: number, room: number) => index >= room && "rest";
     font-weight: 600;
   }
 
+  /* The state, as a tag in its status color: green, running. */
   .state {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: calc(6 * var(--u));
-    font-size: calc(12.5 * var(--u));
+    height: calc(20 * var(--u));
+    padding: 0 calc(8 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background: #0e6027;
+    color: #a7f0ba;
+    font-size: calc(11 * var(--u));
     font-weight: 400;
-  }
-
-  .state::before {
-    content: "";
-    width: calc(8 * var(--u));
-    height: calc(8 * var(--u));
-    border-radius: 50%;
-    background: #42be65;
   }
 
   .meta {
@@ -675,8 +674,23 @@ const rest = (index: number, room: number) => index >= room && "rest";
     align-items: center;
     gap: calc(16 * var(--u));
     margin-top: calc(4 * var(--u));
-    color: #a8a8a8;
+    color: #c6c6c6;
     font-size: calc(12 * var(--u));
+  }
+
+  /* The address as players type it, and Copy beside it. */
+  .address {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+  }
+
+  .address .mono {
+    color: #f4f4f4;
+  }
+
+  .copy {
+    color: #78a9ff;
   }
 
   .power {
@@ -700,36 +714,34 @@ const rest = (index: number, room: number) => index >= room && "rest";
     font-weight: 400;
   }
 
+  /*
+   * The button to press is the orange one. A running server has two of
+   * equal weight, Restart and Stop, white outlines, and none in orange,
+   * as neither is the thing to do; Start is out of use: the same shape,
+   * its fill gray and its label quieter, still readable.
+   */
   .power span {
     width: calc(88 * var(--u));
     padding-right: 0;
-    color: #ffffff;
   }
 
-  /* The server is running, so Start is out of use: quieter, still readable. */
   .power .off {
-    background: #1b3d7d;
+    background: #393939;
     color: #c6c6c6;
   }
 
-  .power .restart {
-    background: #6f6f6f;
-  }
-
-  .power .stop {
-    background: #da1e28;
+  .power .restart,
+  .power .stop,
+  .btn.secondary {
+    border: 1px solid #ffffff;
+    background: none;
+    color: #ffffff;
   }
 
   .btn {
     height: calc(30 * var(--u));
     background: #ff9c20;
     color: #000000;
-  }
-
-  .btn.ghost {
-    border: 1px solid #8d8d8d;
-    background: none;
-    color: #f4f4f4;
   }
 
   .screens {
@@ -827,10 +839,10 @@ const rest = (index: number, room: number) => index >= room && "rest";
     text-overflow: ellipsis;
   }
 
-  /* The row that is open beside the list. */
+  /* The row that is open beside the list: the lighter fill and the rail. */
   .row.sel {
-    background: #353535;
-    box-shadow: inset calc(3 * var(--u)) 0 0 #ff9c20;
+    background: #393939;
+    box-shadow: inset max(1px, calc(1 * var(--u))) 0 0 #ff9c20;
   }
 
   /* A label and its value, pair after pair. */
@@ -855,37 +867,41 @@ const rest = (index: number, room: number) => index >= room && "rest";
     font-weight: 400;
   }
 
-  .toggle {
+  /*
+   * A choice that is on or off: a square box, as every corner here is
+   * square. Ticked, it is filled white with a dark tick.
+   */
+  .check {
     position: relative;
     flex-shrink: 0;
-    width: calc(32 * var(--u));
-    height: calc(16 * var(--u));
-    border-radius: calc(8 * var(--u));
-    background: #6f6f6f;
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+    border: 1px solid #f4f4f4;
   }
 
-  .toggle::after {
+  .check.on {
+    background: #f4f4f4;
+  }
+
+  .check.on::after {
     content: "";
     position: absolute;
-    top: calc(2 * var(--u));
-    left: calc(2 * var(--u));
-    width: calc(12 * var(--u));
-    height: calc(12 * var(--u));
-    border-radius: 50%;
-    background: #ffffff;
+    left: 30%;
+    top: 4%;
+    width: 30%;
+    height: 60%;
+    border: solid #161616;
+    border-width: 0 max(1px, calc(1.6 * var(--u))) max(1px, calc(1.6 * var(--u))) 0;
+    transform: rotate(45deg);
   }
 
-  .toggle.on {
-    background: #198038;
+  /* The owner may do everything, and nobody can change that: out of use, gray. */
+  .check.fixed {
+    border-color: #6f6f6f;
   }
 
-  .toggle.on::after {
-    left: calc(18 * var(--u));
-  }
-
-  /* The owner may do everything, and nobody can change that. */
-  .toggle.fixed {
-    opacity: 0.45;
+  .check.fixed.on {
+    background: #6f6f6f;
   }
 
   .caret {
@@ -968,8 +984,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
   .meter span {
     display: block;
+    min-width: max(1px, calc(2 * var(--u)));
     height: 100%;
-    background: #33b1ff;
   }
 
   /* Where there is room for a line, the line is the figure. */
@@ -977,31 +993,39 @@ const rest = (index: number, room: number) => index >= room && "rest";
     display: none;
   }
 
-  /* A value in two parts: a dot the color of its line, then the number. */
+  /* A value in two parts: a square the color of its line, its name, then the number. */
   .key,
   .key > span {
     display: flex;
     align-items: center;
   }
 
+  /* Where the tile is narrow, Out goes under In. */
   .key {
-    gap: calc(10 * var(--u));
+    flex-wrap: wrap;
+    gap: calc(2 * var(--u)) calc(14 * var(--u));
   }
 
   .key > span {
-    gap: calc(5 * var(--u));
+    gap: calc(6 * var(--u));
   }
 
   .key i {
-    width: calc(7 * var(--u));
-    height: calc(7 * var(--u));
-    border-radius: 50%;
+    flex-shrink: 0;
+    width: calc(8 * var(--u));
+    height: calc(8 * var(--u));
   }
 
+  /* The log keeps its end in view, over the prompt, as a console does. */
   .console {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     overflow: hidden;
-    background: #0b0b0b;
+    padding-bottom: var(--prompt);
+    background: #000000;
+    --prompt: calc(38 * var(--u));
   }
 
   .log {
@@ -1016,32 +1040,32 @@ const rest = (index: number, room: number) => index >= room && "rest";
     text-overflow: ellipsis;
   }
 
-  .log p:last-child {
+  .log p.done {
     color: #42be65;
   }
 
-  /* A server that crashed: the errors in red, the last line plain, the
-     state red, and Start lit because it is the button to press. */
+  /*
+   * A server that crashed: the errors in red, the state a red tag, and
+   * Start in orange, because it is the button to press. Restart and Stop
+   * are out of use: their outlines gray, their labels quieter.
+   */
   .log p.error {
     color: #ff8389;
   }
 
-  .crashed .log p:last-child {
-    color: inherit;
-  }
-
-  .crashed .state::before {
-    background: #fa4d56;
+  .crashed .state {
+    background: #a2191f;
+    color: #ffd7d9;
   }
 
   .crashed .power .off {
-    background: #0f62fe;
-    color: #ffffff;
+    background: #ff9c20;
+    color: #000000;
   }
 
   .crashed .power .restart,
   .crashed .power .stop {
-    background: #393939;
+    border-color: #6f6f6f;
     color: #c6c6c6;
   }
 
@@ -1051,7 +1075,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     display: flex;
     align-items: center;
     gap: calc(10 * var(--u));
-    height: calc(38 * var(--u));
+    height: var(--prompt);
     padding: 0 calc(16 * var(--u));
     background: #262626;
     font-size: calc(11.5 * var(--u));
@@ -1093,7 +1117,7 @@ const rest = (index: number, room: number) => index >= room && "rest";
     flex: 1;
     min-height: 0;
     padding: calc(12 * var(--u)) 0;
-    background: #0b0b0b;
+    background: #000000;
     font-size: calc(12 * var(--u));
   }
 
@@ -1175,11 +1199,21 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
   .s-staff .th,
   .person {
-    grid-template-columns: minmax(0, 1fr) repeat(3, calc(150 * var(--u)));
+    grid-template-columns: minmax(0, 1fr) repeat(5, calc(124 * var(--u)));
+  }
+
+  /* Five permissions' names: each may take two lines. */
+  .s-staff .th > * {
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .s-staff .th {
+    height: calc(36 * var(--u));
   }
 
   .person {
-    height: calc(58 * var(--u));
+    height: calc(54 * var(--u));
   }
 
   .id {
@@ -1196,31 +1230,48 @@ const rest = (index: number, room: number) => index >= room && "rest";
   .may {
     display: flex;
     align-items: center;
+    gap: calc(10 * var(--u));
   }
 
-  /* On a wide screen the column heading says what each switch is for. */
+  /* On a wide screen the column heading says what each box is for. */
   .may-what {
     display: none;
   }
 
+  /*
+   * Invite someone: the field, its name above it, with the button beside
+   * it, and under them what the invite allows.
+   */
   .invite-form {
-    display: flex;
-    align-items: center;
-    gap: calc(20 * var(--u));
-    padding: calc(16 * var(--u));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(12 * var(--u));
+    padding: calc(14 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+  }
+
+  /* A field: its name above it, always shown, and a box one layer up with no line under it. */
+  .field-name {
+    grid-column: 1 / -1;
+    margin-bottom: calc(6 * var(--u));
+    color: #c6c6c6;
+    font-size: calc(11 * var(--u));
   }
 
   .field {
-    display: flex;
-    flex: 1;
-    align-items: center;
     min-width: 0;
-    height: calc(34 * var(--u));
-    padding: 0 calc(12 * var(--u));
-    border-bottom: 1px solid #8d8d8d;
-    background: #161616;
-    color: #8d8d8d;
-    font-size: calc(12.5 * var(--u));
+    height: calc(48 * var(--u));
+    background: #393939;
+  }
+
+  .invite-form .btn {
+    height: calc(48 * var(--u));
+  }
+
+  .ticks {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: calc(20 * var(--u));
+    margin-top: calc(14 * var(--u));
   }
 
   /* A tick box and what it allows. */
@@ -1230,34 +1281,6 @@ const rest = (index: number, room: number) => index >= room && "rest";
     align-items: center;
     gap: calc(8 * var(--u));
     font-size: calc(12.5 * var(--u));
-  }
-
-  .tick i {
-    position: relative;
-    width: calc(14 * var(--u));
-    height: calc(14 * var(--u));
-    border: 1px solid #c6c6c6;
-  }
-
-  .tick i.on {
-    border-color: #f4f4f4;
-    background: #f4f4f4;
-  }
-
-  .tick i.on::after {
-    content: "";
-    position: absolute;
-    left: calc(3.6 * var(--u));
-    top: calc(0.4 * var(--u));
-    width: calc(4 * var(--u));
-    height: calc(8 * var(--u));
-    border: solid #161616;
-    border-width: 0 calc(1.6 * var(--u)) calc(1.6 * var(--u)) 0;
-    transform: rotate(45deg);
-  }
-
-  .invite-form .btn {
-    height: calc(34 * var(--u));
   }
 
   /* ------------------------------------------------------------------
@@ -1303,6 +1326,11 @@ const rest = (index: number, room: number) => index >= room && "rest";
       padding: 0 calc(16 * var(--u));
     }
 
+    /* A menu along the top has room for the four screens the picture draws. */
+    .nav.more {
+      display: none;
+    }
+
     .user {
       height: auto;
       margin: 0 0 0 auto;
@@ -1344,15 +1372,16 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .s-staff .th,
     .person {
-      grid-template-columns: minmax(0, 1fr) repeat(3, calc(132 * var(--u)));
+      grid-template-columns: minmax(0, 1fr) repeat(5, calc(108 * var(--u)));
     }
 
-    .invite .count {
+    .person {
+      height: calc(48 * var(--u));
+    }
+
+    .invite .count,
+    .ticks {
       display: none;
-    }
-
-    .invite-form {
-      gap: calc(14 * var(--u));
     }
   }
 
@@ -1431,6 +1460,10 @@ const rest = (index: number, room: number) => index >= room && "rest";
       font-size: calc(10 * var(--u));
     }
 
+    .nav.more {
+      display: none;
+    }
+
     .user {
       display: none;
     }
@@ -1455,13 +1488,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
     }
 
     .state {
-      gap: calc(5 * var(--u));
-      font-size: calc(10 * var(--u));
-    }
-
-    .state::before {
-      width: calc(6 * var(--u));
-      height: calc(6 * var(--u));
+      height: calc(16 * var(--u));
+      padding: 0 calc(6 * var(--u));
+      font-size: calc(9.5 * var(--u));
     }
 
     .meta {
@@ -1517,10 +1546,6 @@ const rest = (index: number, room: number) => index >= room && "rest";
       font-size: calc(10 * var(--u));
     }
 
-    .row.sel {
-      box-shadow: inset calc(2 * var(--u)) 0 0 #ff9c20;
-    }
-
     .facts {
       grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr);
       gap: calc(5 * var(--u)) calc(8 * var(--u));
@@ -1534,21 +1559,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
       font-size: calc(9.5 * var(--u));
     }
 
-    .toggle {
-      width: calc(24 * var(--u));
-      height: calc(12 * var(--u));
-      border-radius: calc(6 * var(--u));
-    }
-
-    .toggle::after {
-      top: calc(2 * var(--u));
-      left: calc(2 * var(--u));
-      width: calc(8 * var(--u));
-      height: calc(8 * var(--u));
-    }
-
-    .toggle.on::after {
-      left: calc(14 * var(--u));
+    .check {
+      width: calc(11 * var(--u));
+      height: calc(11 * var(--u));
     }
 
     .caret {
@@ -1575,9 +1588,12 @@ const rest = (index: number, room: number) => index >= room && "rest";
       line-height: 1.9;
     }
 
+    .console {
+      --prompt: calc(26 * var(--u));
+    }
+
     .prompt {
       gap: calc(6 * var(--u));
-      height: calc(26 * var(--u));
       padding: 0 calc(10 * var(--u));
       font-size: calc(9.5 * var(--u));
     }
@@ -1709,8 +1725,8 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .may {
       display: none;
-      justify-content: space-between;
-      height: calc(21 * var(--u));
+      gap: calc(8 * var(--u));
+      height: calc(18 * var(--u));
       padding-left: calc(24 * var(--u));
     }
 
@@ -1723,24 +1739,9 @@ const rest = (index: number, room: number) => index >= room && "rest";
       color: #c6c6c6;
     }
 
-    .invite .panel-head,
-    .tick {
+    /* No room for an invitation under the five boxes. */
+    .invite {
       display: none;
-    }
-
-    .invite-form {
-      gap: calc(8 * var(--u));
-      padding: calc(8 * var(--u)) calc(10 * var(--u));
-    }
-
-    .field {
-      height: calc(22 * var(--u));
-      padding: 0 calc(8 * var(--u));
-      font-size: calc(10 * var(--u));
-    }
-
-    .invite-form .btn {
-      height: calc(22 * var(--u));
     }
   }
 
@@ -1823,9 +1824,11 @@ const rest = (index: number, room: number) => index >= room && "rest";
     background: #161616;
   }
 
+  /* On the page's own background, so the outlined buttons read on any color. */
   .crop.k-console .power {
     position: absolute;
     z-index: 1;
+    background: #161616;
     box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.4);
   }
 
@@ -1965,11 +1968,17 @@ const rest = (index: number, room: number) => index >= room && "rest";
 
     .crop .s-staff .th,
     .crop .person {
-      grid-template-columns: minmax(0, 1fr) repeat(3, calc(128 * var(--u)));
+      grid-template-columns: minmax(0, 1fr) repeat(5, calc(76 * var(--u)));
+      column-gap: calc(8 * var(--u));
+    }
+
+    /* Room for a permission's name on three lines. */
+    .crop .s-staff .th {
+      height: calc(40 * var(--u));
     }
 
     .crop .person {
-      height: calc(50 * var(--u));
+      height: calc(48 * var(--u));
     }
 
     /* The group is taller here, so it starts higher. */
@@ -1977,14 +1986,15 @@ const rest = (index: number, room: number) => index >= room && "rest";
       top: calc(50% - 189 * var(--u));
     }
 
+    /* Lifted out over the foot of the list. */
     .crop .invite {
       left: calc(180 * var(--u));
-      top: calc(266 * var(--u));
+      top: calc(235 * var(--u));
       width: calc(420 * var(--u));
     }
 
     .crop .invite .count,
-    .crop .tick {
+    .crop .ticks {
       display: none;
     }
   }

@@ -427,8 +427,8 @@ export function pickaxe(scene: Scene, [x, y, z]: Vec) {
   scene
     .box([x, y, z], [1, 1, 5], darkWood) // handle
     .box([x - 2, y, z + 4], [1, 1, 1], steel) // far tip
-    .box([x - 2, y, z + 5], [5, 1, 1], iron) // head
-    .box([x + 2, y, z + 4], [1, 1, 1], steel); // near tip
+    .box([x + 2, y, z + 4], [1, 1, 1], steel) // near tip
+    .box([x - 2, y, z + 5], [5, 1, 1], iron); // head
 }
 
 /** A sword planted point-down. */
@@ -464,7 +464,9 @@ export function shield(scene: Scene, [x, y, z]: Vec) {
     .box([x + 2, y, z], [1, 1, 1], blue) // point
     .box([x + 1, y, z + 1], [3, 1, 1], blue)
     .box([x, y, z + 2], [5, 1, 4], blue) // face
-    .patchLeft([x + 2.5, y + 1, z + 0.4], 2.5, 5.6, "#0f62fe") // darker half
+    .patchLeft([x + 2.5, y + 1, z + 2], 2.5, 4, "#0f62fe") // darker half, down the face
+    .patchLeft([x + 2.5, y + 1, z + 1], 1.5, 1, "#0f62fe") // and the point
+    .patchLeft([x + 2.5, y + 1, z + 0.4], 0.5, 0.6, "#0f62fe")
     .patchLeft([x + 1.7, y + 1, z + 3.2], 1.6, 1.6, "#ffffff"); // boss
 }
 
@@ -988,12 +990,27 @@ export function toolbox(scene: Scene, [x, y, z]: Vec) {
 /**
  * A door, drawn on the front of a wall: `at` is its lower corner there. It
  * is shut, with a lock that takes a key; or shut for good, two boards
- * nailed across it.
+ * nailed across it; or open, swung out on its hinges, with the light from
+ * inside falling on the ground before it.
  */
-export function door(scene: Scene, [x, y, z]: Vec, boarded = false) {
-  scene
-    .patchLeft([x - 0.7, y, z], 8.4, 9.7, "#393939") // the stone it is set in
-    .patchLeft([x, y, z], 7, 9, darkWood.left);
+export function door(scene: Scene, [x, y, z]: Vec, how: boolean | "open" = false) {
+  scene.patchLeft([x - 0.7, y, z], 8.4, 9.7, "#393939"); // the stone it is set in
+  if (how === "open") {
+    scene
+      .patchLeft([x, y, z], 7, 9, "#f1c21b") // the light inside
+      .patchLeft([x + 1.2, y, z], 4.6, 7.6, "#fddc69")
+      .patchTop([x, y, z], 7, 5, "#f1c21b", 0.35) // and on the ground before it
+      .box([x - 0.6, y, z], [0.6, 6.4, 9], darkWood); // the door, swung out
+    for (const plank of [1.6, 3.2, 4.8]) {
+      scene.patchRight([x, y + plank - 0.1, z], 0.2, 9, darkWood.top);
+    }
+    scene
+      .patchRight([x, y, z + 1.6], 6.4, 0.7, steel.right) // iron bands
+      .patchRight([x, y, z + 6.6], 6.4, 0.7, steel.right);
+    return;
+  }
+  const boarded = how === true;
+  scene.patchLeft([x, y, z], 7, 9, darkWood.left);
   for (const plank of [1.75, 3.5, 5.25]) {
     scene.patchLeft([x + plank - 0.1, y, z], 0.2, 9, darkWood.right);
   }

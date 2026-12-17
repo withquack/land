@@ -209,7 +209,6 @@
   html {
     color-scheme: dark;
     background-color: var(--background-color-background);
-    scroll-behavior: smooth;
     /* Keeps anchored headings clear of the sticky header. */
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
@@ -257,10 +256,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     ::before,
     ::after {

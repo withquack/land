@@ -102,7 +102,7 @@ function island(): Art {
 /* Why QuackHost                                                       */
 /* ------------------------------------------------------------------ */
 
-/** The machine room: three racks, lights on, and the goose who minds them. */
+/** The machine room: three racks, lights on, and the goose in its hard hat who mends them. */
 function hardware(): Scene {
   const scene = new Scene();
   const floor = 2;
@@ -188,6 +188,12 @@ function address(): Scene {
 /* ------------------------------------------------------------------ */
 /* The closing call: launch in two minutes                             */
 /* ------------------------------------------------------------------ */
+
+/*
+ * On no page while ordering is not open: its 2:00 board promises a speed,
+ * so quack.host's closing panel shows `email`, for the waitlist's one
+ * email, until the Client Portal takes orders (land d947885).
+ */
 
 function launch(): Art {
   const scene = new Scene();
@@ -710,6 +716,39 @@ function works(): Scene {
   return scene;
 }
 
+/* ------------------------------------------------------------------ */
+/* Moments: joining someone's server                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Come and play: the server's island, its rack lit, the goose in its
+ * headset minding it, and a second goose come to join, at its edge.
+ */
+function arrive(): Scene {
+  const scene = new Scene().blocks(isle());
+  const top = topOf();
+  rack(scene, rackAt, 3);
+  goose(scene, gooseAt, { facing: "right", wears: "headset" });
+  goose(scene, [16.5, 9, top]);
+  return scene;
+}
+
+/** Asked to join: the door in the wall, shut, and the goose at it with its letter. */
+function knock(): Scene {
+  const scene = new Scene().blocks(wall());
+  door(scene, [1.2, 4, topOf()]);
+  goose(scene, [11, 4.4, topOf()], { holds: "letter" });
+  return scene;
+}
+
+/** Let in: the same door, open, the light from inside on the path, and the goose in it. */
+function welcome(): Scene {
+  const scene = new Scene().blocks(wall());
+  door(scene, [1.2, 4, topOf()], "open");
+  goose(scene, [3, 4.6, topOf()]);
+  return scene;
+}
+
 /**
  * Pictures that are shown side by side share one frame, so they come out
  * at the same scale and stand on the same line. The frame is the widest
@@ -803,6 +842,9 @@ const moments = framed(
     up,
     down,
     works,
+    arrive,
+    knock,
+    welcome,
   },
   cards.frame,
 );

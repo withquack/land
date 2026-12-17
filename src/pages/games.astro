@@ -26,18 +26,12 @@ import { links, tones } from "../data/site";
  */
 const ids = hosts.map((host) => host.id);
 
-// Runs in the <head>. On arrival the browser moves the chosen panel into
-// view by itself; that should be a jump, so smooth scrolling is held off
-// until the page has loaded.
+// Runs in the <head>: the chosen host, from the address, before the
+// first frame.
 const choose = `(function () {
   var ids = ${JSON.stringify(ids)};
-  var root = document.documentElement;
   var id = location.hash.slice(1);
-  root.dataset.host = ids.indexOf(id) === -1 ? ids[0] : id;
-  root.style.scrollBehavior = "auto";
-  addEventListener("load", function () {
-    setTimeout(function () { root.style.scrollBehavior = ""; }, 300);
-  });
+  document.documentElement.dataset.host = ids.indexOf(id) === -1 ? ids[0] : id;
 })();`;
 
 // One panel at a time, and the chosen tab in its host's color. The scroll
@@ -63,7 +57,6 @@ const behave = `(function () {
   var list = document.getElementById("host-tabs");
   var tabs = [].slice.call(list.querySelectorAll("[data-tab]"));
   var ids = tabs.map(function (tab) { return tab.dataset.tab; });
-  var calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   list.setAttribute("role", "tablist");
   tabs.forEach(function (tab) {
@@ -87,10 +80,11 @@ const behave = `(function () {
     mark(id);
     history.replaceState(null, "", "#" + id);
     // If the panel starts low on the screen, as it can on a phone, bring
-    // it up under the tabs.
+    // it up under the tabs, in one jump: motion is over in a tenth of a
+    // second, and a scroll would take longer.
     var panel = document.getElementById(id);
     if (panel.getBoundingClientRect().top > innerHeight * 0.6) {
-      panel.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
     }
     if (focus) document.getElementById("tab-" + id).focus();
   }
@@ -136,13 +130,6 @@ const behave = `(function () {
 >
   <script is:inline slot="head" set:html={choose} />
   <style is:inline slot="head" set:html={chosen}></style>
-  <noscript slot="head">
-    <style is:inline>
-      html {
-        scroll-behavior: auto;
-      }
-    </style>
-  </noscript>
 
   <Lead
     title="Games"
