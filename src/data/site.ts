@@ -10,7 +10,13 @@ export const site = {
   signature: "Brought to you by ducks and geese from low and high places.",
   /** Where the servers are. */
   location: "Amsterdam, Netherlands",
+  /**
+   * The first year in the footer's copyright line. Not a founding date:
+   * QuackHost is not founded yet, so nothing may call it one.
+   */
   foundedYear: 2023,
+  /** The address people write to. The legal pages and the FAQ spell it out too. */
+  email: "legal@quack.host",
 } as const;
 
 /**
