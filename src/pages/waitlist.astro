@@ -141,17 +141,17 @@ const behave = `(function () {
 
         <fieldset aria-describedby="field-size-note" class="min-w-0">
           <legend class="type-heading-03">Size</legend>
-          <p class="mt-2 text-secondary">Prices are a month, VAT included.</p>
+          <p class="mt-2 text-secondary">A size is your server’s memory. Prices are a month, VAT included.</p>
           <div data-group="size" class="mt-6 flex flex-col gap-6">
             {tiers.map((tier) => (
               <fieldset class="min-w-0">
                 <legend class="type-label-01 text-helper">{tier.bestFor}</legend>
                 <div class="mt-2">
                   {tier.sizes.map((ram) => (
-                    <label class:list={[row, "grid-cols-[auto_1fr] md:grid-cols-[4.5rem_1fr_auto]"]}>
+                    <label class:list={[row, "grid-cols-[3.5rem_1fr_auto] max-md:gap-x-3 md:grid-cols-[4.5rem_1fr_auto]"]}>
                       <input type="radio" name="size" value={ram} class="sr-only" />
                       <span class="font-semibold">{ram} GiB</span>
-                      <span class="text-helper max-md:sr-only">
+                      <span class="text-helper">
                         {storageOf(ram)} GiB storage
                       </span>
                       <span class="text-right">
