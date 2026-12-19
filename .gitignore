@@ -7,7 +7,7 @@ dist/
 .wrangler/
 
 # Logs
-pnpm-debug.log*
+npm-debug.log*
 
 # Secrets, which live in fly secrets or Cloudflare
 .env
