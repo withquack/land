@@ -16,7 +16,7 @@ export const faqs: Faq[] = [
     id: "setup-time",
     question: "How quickly can I get my server online?",
     answer:
-      "In under two minutes. Once you have paid, the server is set up automatically and the login details are sent to you.",
+      "In under two minutes. Once you have paid, the server is set up by itself, and an email says when it is ready, with the address players join at.",
   },
   {
     id: "migration",

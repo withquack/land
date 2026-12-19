@@ -5,7 +5,7 @@
  * Every server comes with a dedicated IP address, and addresses cost
  * money, so the smallest size is 4 GiB.
  */
-import { site } from "./site";
+import { hardwareLine, site } from "./site";
 
 /**
  * Price of one GiB of memory for one month, in `currency`, with any VAT
@@ -109,8 +109,8 @@ export const included: Inclusion[] = [
     detail: "Keeps your server online during attacks.",
   },
   {
-    name: "High-performance hardware",
-    detail: `Every size runs on the same machines, in ${site.location}.`,
+    name: "The same machines for every size",
+    detail: `${hardwareLine}, in ${site.location}.`,
     more: { label: "See the hardware", href: "/hardware/" },
   },
   {
@@ -121,7 +121,7 @@ export const included: Inclusion[] = [
   {
     name: "Restore any backup",
     detail:
-      "Choose a backup and press Restore this backup: the whole server goes back to it, worlds, configs, mods, the lot.",
+      "Choose a backup and press Restore: the whole server goes back to it, worlds, configs, plugins and mods.",
   },
   {
     name: "QuackPlane control plane",
