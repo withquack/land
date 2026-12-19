@@ -219,7 +219,8 @@ export const hosts: Host[] = [
       "Terraria is a 2D sandbox adventure: dig deep, fight bosses and build a base together. A hosted server keeps the world there for everyone, whether or not its owner is playing.",
     points: ["Upload a world of your own, or start a new one from a seed"],
     // Since Terraria 1.4.6 (November 24, 2026), by Re-Logic's own words on
-    // Steam. The server is Terraria's own, which runs no mods or plugins.
+    // Steam. Mods are tModLoader's, which its owner turns on in QuackPlane and
+    // only computers can join.
     facts: [
       {
         term: "Plays on",
@@ -229,12 +230,18 @@ export const hosts: Host[] = [
         term: "On Nintendo Switch",
         detail: "Can't join a hosted server, as Nintendo doesn't allow it.",
       },
+      { term: "Customize with", detail: "Mods, with tModLoader" },
     ],
     guides: [
       guide(
         "Inviting Friends",
         "Get friends onto your server from PC, console or phone",
         "terraria/inviting",
+      ),
+      guide(
+        "Installing Mods",
+        "Play with tModLoader and its mods",
+        "terraria/mods",
       ),
       guide(
         "Uploading a World",
@@ -332,12 +339,18 @@ export const hosts: Host[] = [
         term: "Plays on",
         detail: "PC, Xbox, PlayStation 5 and Nintendo Switch 2, with cross-play",
       },
+      { term: "Customize with", detail: "Mods, with BepInEx" },
     ],
     guides: [
       guide(
         "Inviting Friends",
         "Get friends onto your server from PC or console",
         "valheim/inviting",
+      ),
+      guide(
+        "Installing Mods",
+        "Change the game with mods from Thunderstore",
+        "valheim/mods",
       ),
       guide(
         "Uploading a World",
@@ -356,7 +369,7 @@ export const hosts: Host[] = [
       ),
     ],
     startRam: 4,
-    sizing: "Enough for a crew of friends. Big worlds can want 8 GiB.",
+    sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GiB.",
   },
   {
     id: "container",
