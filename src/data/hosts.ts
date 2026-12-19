@@ -212,12 +212,41 @@ export const hosts: Host[] = [
     summary: "A 2D world to dig, fight and build in with friends.",
     intro:
       "Terraria is a 2D sandbox adventure: dig deep, fight bosses and build a base together. A hosted server keeps the world there for everyone, whether or not its owner is playing.",
-    points: ["Upload worlds, mods and configs with drag and drop"],
+    points: ["Upload a world of your own, or start a new one from a seed"],
+    // Since Terraria 1.4.6 (November 24, 2026), by Re-Logic's own words on
+    // Steam. The server is Terraria's own, which runs no mods or plugins.
     facts: [
-      { term: "Plays on", detail: "Windows, macOS, Linux" },
-      { term: "Customize with", detail: "tModLoader mods or TShock plugins" },
+      {
+        term: "Plays on",
+        detail: "Windows, macOS, Linux, iOS, Android, Xbox and PlayStation",
+      },
+      {
+        term: "On Nintendo Switch",
+        detail: "Can't join a hosted server, as Nintendo doesn't allow it.",
+      },
     ],
-    guides: [],
+    guides: [
+      guide(
+        "Inviting Friends",
+        "Get friends onto your server from PC, console or phone",
+        "terraria/inviting",
+      ),
+      guide(
+        "Uploading a World",
+        "Carry on your own world on your server",
+        "terraria/worlds",
+      ),
+      guide(
+        "Starting a New World",
+        "Start over, and keep the old world to go back to",
+        "terraria/new-world",
+      ),
+      guide(
+        "Updating Your Server",
+        "Catch up with Terraria's updates, so players can keep joining",
+        "terraria/updating",
+      ),
+    ],
     startRam: 4,
     sizing: "Plenty for most worlds: Terraria is light on memory.",
   },
@@ -298,17 +327,31 @@ export const hosts: Host[] = [
         term: "Plays on",
         detail: "PC, Xbox, PlayStation 5 and Nintendo Switch 2, with cross-play",
       },
-      { term: "Customize with", detail: "Mods" },
     ],
     guides: [
       guide(
         "Inviting Friends",
-        "Set the password and send friends the address or join code",
+        "Get friends onto your server from PC or console",
         "valheim/inviting",
+      ),
+      guide(
+        "Uploading a World",
+        "Carry on your own world on your server",
+        "valheim/worlds",
+      ),
+      guide(
+        "Setting Up a Whitelist",
+        "Choose exactly who can join your server",
+        "valheim/whitelist",
+      ),
+      guide(
+        "Making a Player an Admin",
+        "Let a player kick and ban others in-game",
+        "valheim/admins",
       ),
     ],
     startRam: 4,
-    sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GiB.",
+    sizing: "Enough for a crew of friends. Big worlds can want 8 GiB.",
   },
   {
     id: "container",
