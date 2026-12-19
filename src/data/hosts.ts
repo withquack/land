@@ -126,19 +126,26 @@ export const hosts: Host[] = [
     kind: "Game",
     art: "bedrock",
     tone: "blue",
-    summary: "For consoles, phones, tablets and Windows, with cross-play.",
+    summary: "For phones, tablets and Windows, with cross-play.",
     intro:
-      "Bedrock Edition is the version on Xbox, PlayStation, Nintendo Switch, iOS, Android and Windows. Players on all of them can share one world, so it suits groups who play on different devices.",
+      "Bedrock Edition is the Minecraft on phones, tablets and Windows. Players on all of them can share one world, so it suits groups who play on different devices.",
     points: [
       "Manage the server from any device, including the one you play on",
     ],
     facts: [
       {
         term: "Plays on",
-        detail: "Windows, Xbox, PlayStation, Nintendo Switch, iOS, Android",
+        detail: "Windows, iOS, Android",
       },
-      // Consoles have nowhere to type a server's address. The owner's word.
-      { term: "On consoles", detail: "Players join through BedrockConnect" },
+      // Since 26.70 a console takes only a server whose port answers HTTPS
+      // with a certificate a browser would trust, and a Bedrock server has
+      // none. QuackVault's guide says why, below. Once each server has one,
+      // this, the summary, the intro and the guide say consoles again.
+      {
+        term: "On consoles",
+        detail:
+          "Can't join yet. Since Minecraft 26.70, the December 2026 update, Xbox, PlayStation and Nintendo Switch only join servers with a security certificate.",
+      },
       { term: "Customize with", detail: "Add-ons" },
     ],
     guides: [
@@ -154,7 +161,7 @@ export const hosts: Host[] = [
       ),
       guide(
         "Joining From a Console",
-        "Get players on Xbox, PlayStation and Nintendo Switch onto your server",
+        "Why players on Xbox, PlayStation and Nintendo Switch can't join yet",
         "minecraft/bedrock-edition/consoles",
       ),
       guide(
@@ -272,7 +279,10 @@ export const hosts: Host[] = [
       "Valheim is a co-op survival game set in a Viking afterlife. A hosted server means the world is there whenever any of your crew wants to sail, not only when the host is playing.",
     points: ["Upload your existing world and carry on where you left off"],
     facts: [
-      { term: "Plays on", detail: "PC and Xbox, with cross-play" },
+      {
+        term: "Plays on",
+        detail: "PC, Xbox, PlayStation 5 and Nintendo Switch 2, with cross-play",
+      },
       { term: "Customize with", detail: "Mods" },
     ],
     guides: [

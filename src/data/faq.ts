@@ -41,6 +41,6 @@ export const faqs: Faq[] = [
     id: "help",
     question: "Where do I get help?",
     answer:
-      "Start with Guides & Tutorials on QuackVault, which take the common jobs one step at a time: plugins, mods, worlds, whitelists, and getting console players onto a Bedrock server. For anything else, ask our Discord flock, where fellow server administrators are happy to share what they know.",
+      "Start with Guides & Tutorials on QuackVault, which take the common jobs one step at a time: plugins, mods, worlds, whitelists and inviting friends. For anything else, ask our Discord flock, where fellow server administrators are happy to share what they know.",
   },
 ];
