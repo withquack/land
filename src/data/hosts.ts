@@ -91,6 +91,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/mods",
       ),
       guide(
+        "Installing a Modpack",
+        "Play a whole modpack with your friends",
+        "minecraft/java-edition/modpacks",
+      ),
+      guide(
         "Uploading a World",
         "Bring your singleplayer world or a downloaded map to your server",
         "minecraft/java-edition/worlds",
