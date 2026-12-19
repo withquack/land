@@ -64,7 +64,7 @@ export const hosts: Host[] = [
     intro:
       "Java Edition is where Minecraft's plugin and mod scenes live. Run a plain vanilla world, add plugins for ranks, economies and minigames, or load a full modpack.",
     points: [
-      "Upload mods, plugins and resource packs with drag and drop",
+      "Upload mods, plugins and worlds with drag and drop",
       "Tweak configs in the browser with the built-in text editor",
     ],
     facts: [
@@ -114,6 +114,11 @@ export const hosts: Host[] = [
         "Making a Player an Operator",
         "Let a player use commands in-game",
         "minecraft/java-edition/operators",
+      ),
+      guide(
+        "Adding a Resource Pack",
+        "Give every player the same textures and sounds",
+        "minecraft/java-edition/resource-pack",
       ),
       guide(
         "Changing the Minecraft Version",
