@@ -203,7 +203,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   /*
    * Tables, as in a guide and as design's Table: the header row on Layer
    * 02 in 14px semibold, rows on Layer in 14px on 20px, a hairline above
-   * each row and one under the last, 20px in from the sides. Each line
+   * each row and one under the last, 16px in from the sides. Each line
    * belongs to the row below it, which gives that pixel back from its
    * padding, so every row is a whole multiple of 4px tall and at 125% each
    * line falls on the same footing; the borders are separate, since a
@@ -219,7 +219,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   }
 
   .legal :global(thead th) {
-    padding: 0.75rem 1.25rem;
+    padding: 0.75rem 1rem;
     background-color: var(--background-color-layer-02);
     color: var(--text-color-primary);
     font-weight: 600;
@@ -228,7 +228,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   }
 
   .legal :global(tbody :is(th, td)) {
-    padding: calc(1rem - 1px) 1.25rem 1rem;
+    padding: calc(1rem - 1px) 1rem;
     border-top: 1px solid var(--border-color-subtle);
     background-color: var(--background-color-layer);
     font-weight: 400;
