@@ -81,19 +81,24 @@ export const hosts: Host[] = [
         "minecraft/java-edition/inviting",
       ),
       guide(
-        "Installing Custom Plugins",
-        "Add new features to your Paper or Spigot server",
+        "Installing Plugins",
+        "Add new features that players don't have to install",
         "minecraft/java-edition/plugins",
       ),
       guide(
-        "Installing Custom Mods",
-        "Add new blocks, items and creatures with Fabric, NeoForge or Forge",
+        "Installing Mods",
+        "Add new blocks, items and creatures with Fabric or NeoForge",
         "minecraft/java-edition/mods",
       ),
       guide(
-        "Uploading a Custom World",
+        "Uploading a World",
         "Bring your singleplayer world or a downloaded map to your server",
         "minecraft/java-edition/worlds",
+      ),
+      guide(
+        "Starting a New World",
+        "Start over, and keep the old world to go back to",
+        "minecraft/java-edition/new-world",
       ),
       guide(
         "Setting Up a Whitelist",
@@ -150,19 +155,29 @@ export const hosts: Host[] = [
     ],
     guides: [
       guide(
-        "Installing Add-Ons",
-        "Add behavior packs and resource packs to your server",
-        "minecraft/bedrock-edition/addons",
-      ),
-      guide(
-        "Uploading a Custom World",
-        "Upload a world from your own game to your server",
-        "minecraft/bedrock-edition/worlds",
+        "Inviting Friends",
+        "Get friends onto your server, whatever Minecraft says",
+        "minecraft/bedrock-edition/inviting",
       ),
       guide(
         "Joining From a Console",
         "Why players on Xbox, PlayStation and Nintendo Switch can't join yet",
         "minecraft/bedrock-edition/consoles",
+      ),
+      guide(
+        "Installing Add-Ons",
+        "Add behavior packs and resource packs to your server",
+        "minecraft/bedrock-edition/addons",
+      ),
+      guide(
+        "Uploading a World",
+        "Upload a world from your own game to your server",
+        "minecraft/bedrock-edition/worlds",
+      ),
+      guide(
+        "Starting a New World",
+        "Start over, and keep the old world to go back to",
+        "minecraft/bedrock-edition/new-world",
       ),
       guide(
         "Setting Up an Allowlist",
@@ -239,7 +254,7 @@ export const hosts: Host[] = [
         "hytale/mods",
       ),
       guide(
-        "Uploading a Custom World",
+        "Uploading a World",
         "Bring your singleplayer world to your server",
         "hytale/worlds",
       ),
