@@ -102,7 +102,7 @@ export const included: Inclusion[] = [
   {
     name: "Dedicated IP address",
     detail:
-      "An address your server shares with no one. Players join without a port number on the end.",
+      "An address your server shares with no one. Players join Minecraft without a port number on the end.",
   },
   {
     name: "Terabit-scale DDoS protection",

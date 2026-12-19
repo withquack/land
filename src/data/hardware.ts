@@ -46,7 +46,7 @@ export const parts: Part[] = [
     part: "Network",
     figure: "Dedicated IP",
     yours:
-      "Every server has an address of its own, so players join without a port number on the end.",
+      "Every server has an address of its own, so players join Minecraft without a port number on the end.",
     machine:
       "The connection is 1 Gbps, behind terabit-scale DDoS protection that filters an attack out before it reaches your server.",
   },
