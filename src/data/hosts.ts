@@ -76,6 +76,11 @@ export const hosts: Host[] = [
     ],
     guides: [
       guide(
+        "Inviting Friends",
+        "Get friends onto your server, whatever Minecraft says",
+        "minecraft/java-edition/inviting",
+      ),
+      guide(
         "Installing Custom Plugins",
         "Add new features to your Paper or Spigot server",
         "minecraft/java-edition/plugins",
@@ -217,9 +222,39 @@ export const hosts: Host[] = [
     ],
     guides: [
       guide(
+        "Inviting Friends",
+        "Connect your Hytale account and send friends the address",
+        "hytale/inviting",
+      ),
+      guide(
         "Installing Mods",
         "Add mods that every player gets without installing anything",
         "hytale/mods",
+      ),
+      guide(
+        "Uploading a Custom World",
+        "Bring your singleplayer world to your server",
+        "hytale/worlds",
+      ),
+      guide(
+        "Setting Up a Whitelist",
+        "Choose exactly who can join your server",
+        "hytale/whitelist",
+      ),
+      guide(
+        "Changing Server Settings",
+        "Change the name, password, player limit, PvP and more",
+        "hytale/settings",
+      ),
+      guide(
+        "Making a Player an Operator",
+        "Let a player use commands in-game",
+        "hytale/operators",
+      ),
+      guide(
+        "Updating Your Server",
+        "Catch up with Hytale's updates, so players can keep joining",
+        "hytale/updating",
       ),
     ],
     startRam: 6,
@@ -240,7 +275,13 @@ export const hosts: Host[] = [
       { term: "Plays on", detail: "PC and Xbox, with cross-play" },
       { term: "Customize with", detail: "Mods" },
     ],
-    guides: [],
+    guides: [
+      guide(
+        "Inviting Friends",
+        "Set the password and send friends the address or join code",
+        "valheim/inviting",
+      ),
+    ],
     startRam: 4,
     sizing: "Enough for a crew of friends. Big or modded worlds can want 8 GiB.",
   },
