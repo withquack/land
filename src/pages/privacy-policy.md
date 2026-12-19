@@ -68,7 +68,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 
 ## 7. Cookies
 
-The quack.host website and Service Status at status.quack.host do not set cookies. The client portal and QuackPlane use only the cookies needed to keep you signed in and to remember your settings.
+The quack.host website and Service Status at status.quack.host do not set cookies. The client portal and QuackPlane use only the cookies needed to keep you logged in and to remember your settings.
 
 ## 8. Your rights
 

@@ -1,5 +1,5 @@
 ---
-import PlaneGraphic from "./plane-graphic.astro";
+import PlaneApp from "./plane/plane-app.astro";
 import { planeFeatures } from "../data/plane";
 
 /**
@@ -12,7 +12,7 @@ import { planeFeatures } from "../data/plane";
 <ul class="grid gap-x-4 gap-y-12 md:grid-cols-2">
   {planeFeatures.map((feature) => (
     <li>
-      <PlaneGraphic kind={feature.id} tone={feature.tone} />
+      <PlaneApp screen={feature.id} tone={feature.tone} />
       <h3 class="mt-6 type-heading-03">{feature.title}</h3>
       <p class="mt-2 max-w-[36rem] text-pretty text-secondary">
         {feature.text}

@@ -116,7 +116,7 @@ export const included: Inclusion[] = [
   {
     name: "Off-site backups",
     detail:
-      "One every night, kept for 14 nights, and up to 5 more you take by hand. All are stored off-site, so your worlds are safe even if our datacenter goes down.",
+      "One every night, kept for 14 nights, and up to 5 more you take by hand. All are stored off-site, so your worlds are safe even if our data center goes down.",
   },
   {
     name: "Restore any backup",
@@ -136,7 +136,7 @@ export const included: Inclusion[] = [
   {
     name: "Staff accounts",
     detail:
-      "Give friends and moderators their own access, without sharing your main login.",
+      "Give friends and moderators their own access, without sharing your login.",
   },
   {
     name: "Help moving in",
