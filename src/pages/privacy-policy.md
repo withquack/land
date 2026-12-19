@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
@@ -47,9 +47,8 @@ We do not sell personal data. We share it only with the companies that help us r
 - Our backup storage provider: the off-site copies of your backups.
 - Our payment providers, including PayPal: taking payments.
 - The providers of our billing and email systems: invoices and the messages we send you.
-- Cloudflare: delivers this website, keeps the waitlist in its D1 database, and provides the website analytics described above.
-- Fly.io: hosts the API that [Service Status](https://status.quack.host/) asks for its figures.
-- HetrixTools: uptime monitoring of our machines. Service Status gets its figures from our own API, which fetches them from HetrixTools, so HetrixTools receives nothing about you when you open the page.
+- Cloudflare: delivers this website and [Service Status](https://status.quack.host/), keeps the waitlist and the figures Service Status shows in its D1 database, and provides the website analytics described above.
+- HetrixTools: uptime monitoring of our machines. We fetch its figures and Service Status shows our copy, so HetrixTools receives nothing about you when you open the page.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
 
 We may also disclose data where the law requires it, or to establish or defend legal claims.

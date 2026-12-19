@@ -82,6 +82,9 @@ const behave = `(function () {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (button.disabled) return;
+    // A button out of use loses the focus, so a reader using keys would
+    // start again from the top: it gets it back with the answer.
+    var pressed = document.activeElement === button;
     button.disabled = true;
     var slow = setTimeout(function () { say(words.sending, false); }, 1000);
     fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } })
@@ -96,6 +99,7 @@ const behave = `(function () {
         questions.forEach(function (name) { mark(name, result.faults[name]); });
         say(result.answer, !result.joined);
         button.disabled = false;
+        if (pressed && document.activeElement === document.body) button.focus({ preventScroll: true });
       });
   });
 })();`;

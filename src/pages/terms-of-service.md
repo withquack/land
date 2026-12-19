@@ -58,7 +58,7 @@ You may not use our services to:
 - attack, scan or disrupt other systems or networks, including denial-of-service attacks, or host tools made for that purpose;
 - distribute malware, run phishing pages or send spam or other bulk email;
 - mine cryptocurrency, or run open proxies, VPN or Tor exit nodes, or file-sharing nodes;
-- harass, threaten or exploit other people, or host content that sexualises minors;
+- harass, threaten or exploit other people, or host content that sexualizes minors;
 - get around resource limits, or interfere with other customers' services;
 - resell or sublet the service without our written agreement.
 

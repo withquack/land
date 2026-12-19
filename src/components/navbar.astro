@@ -19,7 +19,7 @@ const item =
 <header
   id="navbar"
   x-data="{ menu: false }"
-  x-effect="document.documentElement.classList.toggle('overflow-hidden', menu)"
+  x-effect="document.documentElement.classList.toggle('max-md:overflow-hidden', menu)"
   @keydown.escape.window="menu && $refs.menu.focus(); menu = false"
   @click.outside="menu = false"
   class="sticky top-0 z-50 bg-background text-primary"
@@ -72,7 +72,8 @@ const item =
     The menu on a narrow screen, drawn as QuackVault's is: the whole screen
     under the navigation, rows 48px tall, and the current page marked with
     the lighter fill and the orange rail. The page behind does not scroll
-    while it is open.
+    while it is open, on a narrow screen alone: a phone turned on its side
+    is wide enough to hide the menu, and the page scrolls again.
   -->
   <nav
     id="mobile-menu"
