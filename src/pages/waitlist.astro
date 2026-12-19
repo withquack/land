@@ -44,7 +44,7 @@ const behave = `(function () {
   var answer = document.getElementById("waitlist-answer");
   var button = form.querySelector("button[type=submit]");
   var questions = ${JSON.stringify(questions)};
-  var words = ${JSON.stringify({ sending: words.sending, offline: words.offline, broken: words.broken })};
+  var words = ${JSON.stringify({ sending: words.sending, late: words.late, offline: words.offline, broken: words.broken })};
 
   // What the button pressed was for, and the code of the link followed, from the address.
   var params = new URLSearchParams(location.search);
@@ -72,6 +72,8 @@ const behave = `(function () {
     else form.elements[name].removeAttribute("aria-invalid");
   }
 
+  function failed(text) { return { joined: false, answer: text, faults: {} }; }
+
   // Changing an answer settles its fault, and the line under the button,
   // which spoke of what was sent.
   form.addEventListener("input", function (event) {
@@ -87,15 +89,20 @@ const behave = `(function () {
     var pressed = document.activeElement === button;
     button.disabled = true;
     var slow = setTimeout(function () { say(words.sending, false); }, 1000);
-    fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } })
-      .then(
-        function (response) {
-          return response.json().catch(function () { return { joined: false, answer: words.broken, faults: {} }; });
-        },
-        function () { return { joined: false, answer: words.offline, faults: {} }; }
-      )
+    var waiting = new AbortController();
+    var late = setTimeout(function () { waiting.abort(); }, 10000);
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" }, signal: waiting.signal })
+      .then(function (response) {
+        // An error of Cloudflare's, as when the function breaks, is JSON too, but not an answer of ours.
+        return response.json().then(
+          function (result) { return result.faults ? result : failed(words.broken); },
+          function () { return failed(words.broken); }
+        );
+      }, function () { return failed(words.offline); })
       .then(function (result) {
+        if (waiting.signal.aborted) result = failed(words.late);
         clearTimeout(slow);
+        clearTimeout(late);
         questions.forEach(function (name) { mark(name, result.faults[name]); });
         say(result.answer, !result.joined);
         button.disabled = false;
@@ -200,9 +207,9 @@ const behave = `(function () {
           spellcheck="false"
         />
 
-        {/* For bots, which fill in every field: out of sight, out of the tab order and hidden from screen readers. */}
         <input type="hidden" name="ref" value="" />
 
+        {/* For bots, which fill in every field: out of sight, out of the tab order and hidden from screen readers. */}
         <div aria-hidden="true" class="absolute -left-[10000px] h-px w-px overflow-hidden">
           <label for={`field-${honeypot}`}>Leave this empty</label>
           <input id={`field-${honeypot}`} type="text" name={honeypot} tabindex="-1" autocomplete="off" />

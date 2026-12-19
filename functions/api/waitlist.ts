@@ -83,17 +83,31 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   return page(request, env, sent, result, status);
 };
 
-/** Counts this try against the connection, and says whether it has now sent the form too often. */
+/**
+ * Counts this try against the connection, and says whether it has now sent the form too often. Once it has, its tries
+ * are refused without being kept, so a flood from one connection does not use up what D1 may write in a day.
+ */
 async function tooOften(request: Request, env: Env) {
   if (!env.WAITLIST_KEY) throw new Error("WAITLIST_KEY is not set: see wrangler.toml");
-  const who = await keyed(env.WAITLIST_KEY, request.headers.get("cf-connecting-ip") ?? "");
+  const who = await keyed(env.WAITLIST_KEY, connection(request.headers.get("cf-connecting-ip") ?? ""));
   const now = Math.floor(Date.now() / 1000);
   const [, , counted] = await env.WAITLIST.batch([
     env.WAITLIST.prepare("DELETE FROM tries WHERE at <= ?1").bind(now - limit.minutes * 60),
-    env.WAITLIST.prepare("INSERT INTO tries (who, at) VALUES (?1, ?2)").bind(who, now),
+    env.WAITLIST.prepare("INSERT INTO tries (who, at) SELECT ?1, ?2 WHERE (SELECT count(*) FROM tries WHERE who = ?1) <= ?3").bind(who, now, limit.tries),
     env.WAITLIST.prepare("SELECT count(*) AS n FROM tries WHERE who = ?1").bind(who),
   ]);
   return ((counted?.results[0] as { n: number } | undefined)?.n ?? 0) > limit.tries;
+}
+
+/**
+ * What the limit counts as one connection: an IPv4 address, or the first four of an IPv6 address's eight groups, as a
+ * connection is given every address that begins with them, and may send each form from another.
+ */
+function connection(ip: string) {
+  if (!ip.includes(":")) return ip;
+  const [before, after] = ip.split("::").map((part) => (part ? part.split(":") : []));
+  // "::" stands for as many groups of zeros as make eight.
+  return [...before, ...(after ? [...Array(8 - before.length - after.length).fill("0"), ...after] : [])].slice(0, 4).join(":");
 }
 
 /** HMAC-SHA-256 of the text, in hex: the same for one address, and no way back to it without the key. */

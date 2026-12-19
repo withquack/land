@@ -90,7 +90,9 @@ export const words = {
     "Not on the waitlist yet: we could not save your answers. Send them again in a minute, or write to howdy@quack.host.",
   /** Said by the page, while an answer takes over a second. */
   sending: "Sending your answers",
-  /** Said by the page, when the answer never comes. */
+  /** Said by the page, when ten seconds bring no answer. */
+  late: "No answer from quack.host yet. Send the form again.",
+  /** Said by the page, when the browser cannot ask. */
   offline:
     "Not on the waitlist yet: your browser could not reach quack.host. Check your connection, then send the form again.",
 };
