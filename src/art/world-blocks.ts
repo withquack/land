@@ -54,8 +54,9 @@ const dyed = new RegExp(`^(${Object.keys(dyes).sort((a, b) => b.length - a.lengt
 const woods: [name: RegExp, planks: string, bark: string, leaves?: string][] = [
   [/pale_oak/, "#e3d9d3", "#8a807c", "#a7b09f"],
   [/dark_oak|ebony|walnut|wenge/, "#5a3d26", "#46301f", "#198038"],
-  [/spruce|fir|pine|redwood|cedar/, "#82603a", "#54391f", "#1f7a4d"],
+  [/spruce|(^|_)fir(_|$)|pine|redwood|cedar/, "#82603a", "#54391f", "#1f7a4d"],
   [/birch|aspen/, "#d8c690", "#dde1e6", "#5fbf68"],
+  [/poplar/, "#cdb684", "#8f8a76", "#8fbf4a"],
   [/jungle|palm|mahogany/, "#b07d5d", "#6b5426", "#2fb04a"],
   [/acacia/, "#c0683c", "#77706a", "#4aa84a"],
   [/mangrove/, "#8a3f3c", "#5c4030", "#2f9a4a"],
@@ -66,33 +67,49 @@ const woods: [name: RegExp, planks: string, bark: string, leaves?: string][] = [
   [/oak|wood|timber|plank/, "#b8935a", "#6f5434", "#24a148"],
 ];
 
+/**
+ * What is not what its name begins with, so it is looked for before the dyes and the woods: red sand has no red dye in it,
+ * nor fire coral any fir.
+ */
+const particular: [name: RegExp, top: string][] = [
+  [/^potted_|^flower_pot$|^decorated_pot$/, "#b0664c"],
+  [/red_nether_brick/, "#6f2a2c"], [/red_sandstone/, "#c9713a"], [/red_sand$/, "#cf7434"], [/blue_ice/, "#78a9ff"], [/red_mushroom_block/, "#d0453f"], [/brown_mushroom_block/, "#a98a72"],
+  [/^dead_.*coral/, "#9a9494"], [/tube_coral/, "#4589ff"], [/brain_coral/, "#ff7eb6"], [/bubble_coral/, "#a56eff"], [/fire_coral/, "#da1e28"], [/horn_coral/, "#f1c21b"],
+  [/dragon_egg/, "#393939"], [/mangrove_roots/, "#5c4030"], [/creaking_heart/, "#8a807c"], [/pale_(hanging_)?moss/, "#a7b09f"], [/bamboo_mosaic/, "#dcbf5c"],
+];
+
 /** Everything else with a color of its own, the more particular first. */
 const materials: [name: RegExp, top: string][] = [
   // Ores show as the stone they are in; their own color is a few pixels of the game's, and a block of ours has one.
   [/deepslate.*_ore$/, kinds.deepStone.top], [/nether.*_ore$/, "#8a3a3a"], [/_ore$/, kinds.stone.top],
   [/mossy/, "#6f8a5c"],
-  [/polished_blackstone|blackstone|gilded/, "#4a4650"], [/deepslate|sculk/, "#5d5f66"], [/basalt/, "#62666c"], [/tuff/, "#7a7d74"],
-  [/red_nether_brick/, "#6f2a2c"], [/nether_brick/, "#573238"], [/netherrack|nylium/, "#8a3a3a"], [/nether_wart_block/, "#8a2a2a"], [/warped_wart/, "#1f8f88"],
+  [/polished_blackstone|blackstone|gilded/, "#4a4650"], [/sculk/, "#2f4d55"], [/deepslate/, "#5d5f66"], [/basalt/, "#62666c"], [/tuff/, "#7a7d74"],
+  [/nether_brick/, "#573238"], [/netherrack|nylium/, "#8a3a3a"], [/nether_wart_block/, "#8a2a2a"], [/warped_wart/, "#1f8f88"],
   [/end_stone/, "#e3e2ac"], [/purpur|chorus/, "#b184b1"], [/quartz|calcite/, "#ede7e1"], [/diorite/, "#d3d3d6"], [/andesite/, "#94979a"], [/granite/, "#a8735e"],
-  [/red_sandstone/, "#c9713a"], [/sandstone/, "#e0d3a4"], [/red_sand/, "#cf7434"], [/soul_(sand|soil)/, "#66503f"], [/(^|_)sand$/, "#eadfb2"],
-  [/gravel/, "#9a9494"], [/(^|_)clay$/, "#a9afbc"], [/mud_brick/, "#9a7a5e"], [/(^|_)mud/, "#5d5a5f"], [/terracotta|brick/, "#b0664c"],
+  [/sandstone/, "#e0d3a4"], [/soul_(sand|soil)|soulshale/, "#66503f"], [/(^|_)sand$/, "#eadfb2"],
+  [/gravel/, "#9a9494"], [/(^|_)clay$/, "#a9afbc"], [/mud_brick/, "#9a7a5e"], [/(^|_)mud/, "#5d5a5f"], [/terracotta/, "#b0664c"],
+  [/cinnabar/, "#b0433a"], [/sulfur/, "#d9c95a"], [/resin/, "#f07f2e"], [/dripstone/, "#8f7062"], [/ancient_debris/, "#6f5449"], [/magma/, "#a8481f"],
   [/dark_prismarine/, "#3f7563"], [/sea_lantern/, "#dbeee6"], [/prismarine/, "#6bab9c"],
-  [/crying_obsidian|obsidian/, "#3f3557"], [/amethyst/, kinds.amethyst.top],
-  [/blue_ice/, "#78a9ff"], [/packed_ice/, "#97bdff"], [/ice$/, "#bcd6ff"], [/snow/, kinds.snow.top],
+  [/obsidian|respawn_anchor/, "#3f3557"], [/amethyst/, kinds.amethyst.top], [/shulker/, "#9a7199"],
+  [/packed_ice/, "#97bdff"], [/ice$|icicle|ice_/, "#bcd6ff"], [/snow/, kinds.snow.top],
   [/oxidized/, "#55b99c"], [/weathered/, "#6fae84"], [/exposed/, "#b08f7b"], [/copper/, "#cd7a56"],
   [/gold/, kinds.gold.top], [/diamond/, "#7ae6e0"], [/emerald/, "#42d672"], [/lapis/, "#3a63c8"], [/redstone_block/, "#da1e28"], [/netherite/, "#524d4b"], [/coal_block/, "#393939"],
   [/iron|anvil|cauldron|hopper|chain|heavy_core|lightning_rod|rail|stonecutter|smithing/, "#c1c7cd"],
-  [/hay/, "#d8b04a"], [/melon/, "#7dbb42"], [/pumpkin|jack_o/, "#ee8a2c"], [/cactus/, "#4f9a4a"], [/moss/, "#74a046"], [/mycelium/, "#8d7f8d"], [/podzol/, "#7a5532"],
+  [/redstone_lamp/, "#7a4a2c"], [/hay|straw/, "#d8b04a"], [/lily_pad|sea_pickle|dripleaf/, "#24a148"], [/scaffolding/, "#dcbf5c"], [/cocoa/, "#8a4f2a"], [/melon/, "#7dbb42"], [/pumpkin|jack_o/, "#ee8a2c"], [/cactus/, "#4f9a4a"], [/moss/, "#74a046"], [/mycelium/, "#8d7f8d"], [/podzol/, "#7a5532"],
   [/sponge/, "#d6cf5a"], [/slime/, "#8fd67a"], [/honey/, "#f1a832"], [/bone/, "#e6dfc6"], [/tnt/, "#da4a36"], [/target/, "#e6b9a6"], [/dried_kelp/, "#4a5a3a"],
-  [/red_mushroom_block/, "#d0453f"], [/mushroom/, "#a98a72"], [/wool|carpet|concrete|bed$/, "#f2f4f8"],
+  [/mushroom/, "#a98a72"], [/wool|carpet|concrete|bed$|candle|cake|end_rod/, "#f2f4f8"], [/_egg$|ghast/, "#e6dfc6"],
   [/farmland/, "#6b4a34"], [/dirt_path/, "#a88d58"], [/coarse_dirt|rooted_dirt|dirt|soil/, kinds.dirt.top],
   [/bookshelf|crafting|loom|barrel|lectern|composter|beehive|bee_nest|cartography|fletching|jukebox|note_block|daylight/, "#a67f4c"], [/chest/, "#b98439"],
-  [/furnace|smoker|dispenser|dropper|observer|piston|lodestone|grindstone|bell|brewing|enchant|beacon|spawner|vault|trial/, "#7d7d7d"],
+  [/furnace|smoker|dispenser|dropper|observer|piston|lodestone|grindstone|bell|brewing|enchant|beacon|spawner|vault|trial|crafter/, "#7d7d7d"],
   [/glass/, "#dfeaf2"], [/shroomlight|glowstone|froglight/, "#ffdc8a"], [/bedrock/, kinds.bedrock.top],
   [/cobble/, "#858585"], [/stone|cement|marble|slate|rock/, kinds.stone.top],
+  // Bricks of nothing named above are fired clay, and what is built of boards is wood of some tree.
+  [/brick/, "#b0664c"], [/(_log|_fence|_fence_gate|_door|_trapdoor|_shelf|_sign)$/, "#b8935a"],
 ];
 
 function colorOf(name: string): string {
+  const first = particular.find(([it]) => it.test(name));
+  if (first) return first[1];
   const dye = name.match(dyed)?.[1];
   // Fired clay takes a dye as earth does, duller; glazed it is bright again.
   if (dye) return /terracotta/.test(name) && !/glazed/.test(name) ? hex(rgb(dyes[dye]).map((value, at) => value * 0.55 + rgb("#8a5f4c")[at] * 0.45)) : dyes[dye];
@@ -134,8 +151,8 @@ const unseen =
 const plants =
   /^(short_grass|grass|tall_grass|fern|large_fern|dead_bush|bush|firefly_bush|short_dry_grass|tall_dry_grass|seagrass|tall_seagrass|kelp|kelp_plant|sugar_cane|nether_sprouts|crimson_roots|warped_roots|sweet_berry_bush|cactus_flower)$|_sapling$|_propagule$|_tulip$|^(dandelion|golden_dandelion|poppy|blue_orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|wither_rose|sunflower|lilac|rose_bush|peony|torchflower|pitcher_plant|open_eyeblossom|closed_eyeblossom)$|_crop$|^(wheat|carrots|potatoes|beetroots|nether_wart|melon_stem|pumpkin_stem|attached_melon_stem|attached_pumpkin_stem)$|_mushroom$|_fungus$|_coral$|flower$|_bush$/;
 const petals: [name: RegExp, color: string][] = [
-  [/poppy|red_tulip|rose|red_mushroom|crimson|beetroot/, "#da1e28"], [/dandelion|sunflower/, "#f1c21b"], [/orange|torchflower/, "#ff832b"], [/pink|peony/, "#ff7eb6"], [/lilac|allium|eyeblossom/, "#be95ff"],
-  [/blue_orchid|cornflower|warped/, "#4589ff"], [/white|daisy|lily|azure/, "#f2f4f8"], [/wither/, "#393939"], [/brown_mushroom/, "#a98a72"], [/wheat|dry|dead/, "#d8b04a"], [/nether_wart/, "#8a2a2a"], [/carrot/, "#42be65"],
+  [/wither/, "#393939"], [/^dead_.*coral/, "#9a9494"], [/tube_coral/, "#4589ff"], [/brain_coral/, "#ff7eb6"], [/bubble_coral/, "#a56eff"], [/horn_coral/, "#f1c21b"], [/poppy|red_tulip|rose|red_mushroom|crimson|beetroot|fire_coral/, "#da1e28"], [/dandelion|sunflower/, "#f1c21b"], [/orange|torchflower/, "#ff832b"], [/pink|peony/, "#ff7eb6"], [/lilac|allium|eyeblossom/, "#be95ff"],
+  [/blue_orchid|cornflower|warped/, "#4589ff"], [/white|daisy|lily|azure/, "#f2f4f8"], [/brown_mushroom/, "#a98a72"], [/wheat|dry|dead/, "#d8b04a"], [/nether_wart/, "#8a2a2a"], [/carrot/, "#42be65"],
 ];
 
 /** The four sides a block can face or join, by where our boxes have them: x east, y south. */
@@ -220,6 +237,7 @@ function partsOf(block: Block): Part[] | undefined {
   if (/(^|_)lantern$/.test(name) && name !== "sea_lantern") return [[5, 5, state.hanging === "true" ? 2 : 0, 6, 6, 8]];
   if (/candle$/.test(name)) return [[6.5, 6.5, 0, 3, 3, 6]];
   if (/campfire$/.test(name)) return flat(6);
+  if (/^(soul_)?fire$/.test(name)) return [[3, 3, 0, 10, 10, 11]];
   if (/end_rod|lightning_rod/.test(name)) return [[6.5, 6.5, 0, 3, 3, 16]];
   if (/chest$/.test(name)) return [[1, 1, 0, 14, 14, 14]];
   if (/cactus$/.test(name)) return [[1, 1, 0, 14, 14, 16]];
@@ -271,7 +289,7 @@ function make(block: Block): Look | null {
     return { ...shade(color ?? "#33a656"), parts: tall ? [[5, 5, 0, 6, 6, 16]] : [[6, 6, 0, 4, 4, 8]] };
   }
   // A small lamp is all flame at our size, in the color of its light; out, it is the iron or the wax it is made of.
-  const lamp = /torch$|candle$|campfire$|(^|_)lantern$/.test(name) && !/^(sea|jack_o)_lantern$/.test(name);
+  const lamp = /torch$|candle$|campfire$|(^|_)lantern$|^(soul_)?fire$/.test(name) && !/^(sea|jack_o)_lantern$/.test(name);
   const color = lamp && glow ? (glow.color === warm ? "#ffdc8a" : glow.color) : colorOf(/lantern/.test(name) && lamp ? "iron" : name);
   const parts = partsOf(known);
   const clear = /glass|^ice$|slime_block|honey_block/.test(name) ? (/tinted/.test(name) ? 0.75 : dyed.test(name) ? 0.55 : 0.35) : undefined;

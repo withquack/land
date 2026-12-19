@@ -337,7 +337,11 @@ function shadows(grid: Grid, on: "top" | "left", at: number, from: Point, to: Po
 
 const place = (x: number, y: number, z: number) => onScreen([x * BLOCK, y * BLOCK, z * BLOCK]);
 
-export async function drawPlace(world: Blocks, spot: Spot, size: number): Promise<Picture | undefined> {
+/**
+ * Draws a square of a world `size` blocks wide round a spot; nothing where nobody has been. The goose stands in it unless
+ * it is told not to, as where two pictures show what changed, and it would be one of the changes.
+ */
+export async function drawPlace(world: Blocks, spot: Spot, size: number, { goose: withGoose = true } = {}): Promise<Picture | undefined> {
   const grid = await gather(world, spot, size);
   if (!grid) return undefined;
   const { n, h } = grid;
@@ -375,7 +379,7 @@ export async function drawPlace(world: Blocks, spot: Spot, size: number): Promis
     faces.push(one);
   };
 
-  const stands = gooseSpot(grid);
+  const stands = withGoose ? gooseSpot(grid) : undefined;
   for (let x = 0; x < n; x++) {
     for (let y = 0; y < n; y++) {
       for (let z = 0; z < h; z++) {
