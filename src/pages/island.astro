@@ -1,0 +1,210 @@
+---
+import Layout from "../layouts/layout.astro";
+import Button from "../components/button.astro";
+import CtaBand from "../components/cta-band.astro";
+import Lead from "../components/lead.astro";
+import Section from "../components/section.astro";
+
+/*
+ * Your world, as an island: the reader opens a Minecraft world, and the
+ * place they have built the most is drawn as one of our islands, to save
+ * or copy. It reaches people whose server runs at another host, and what
+ * they share says where it was made.
+ *
+ * Their world is read and drawn in their browser (src/scripts/island.ts),
+ * and nothing of it is sent anywhere, which the page says first, as a
+ * stranger's site asking for a world has to.
+ *
+ * Until then the picture is an example, drawn when the site is built
+ * (src/pages/art/example-[hour].webp.ts) by the same code, in its reader's
+ * own hour. What is chosen once there is a world, where, how much and the
+ * hour, is hidden from the first frame, and under what was pressed, so
+ * nothing moves as it comes; on a phone it is under the picture, which is
+ * what they came for.
+ *
+ * Without JavaScript nothing can be opened, so the buttons are left out
+ * and the example stays.
+ */
+const sizes = [
+  { blocks: 32, for: "One house" },
+  { blocks: 48, for: "A base" },
+  { blocks: 64, for: "A few houses" },
+  { blocks: 96, for: "A village" },
+];
+
+const row =
+  "grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-4 bg-layer px-4 py-3 transition-colors duration-70 ease-productive not-first:border-t not-first:border-subtle not-first:pt-[11px] hover:bg-layer-hover has-checked:bg-layer-02 has-checked:shadow-[inset_1px_0_0_var(--color-brand)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus";
+const field =
+  "mt-2 block h-12 w-full bg-layer px-4 text-primary focus:outline-2 focus:-outline-offset-2 focus:outline-focus aria-invalid:not-focus:outline-2 aria-invalid:not-focus:-outline-offset-2 aria-invalid:not-focus:outline-support-error";
+
+// Where a world is, for whoever has to look for it.
+const places = [
+  {
+    name: "On this computer",
+    text: "In Minecraft, choose the world, Edit, then Open World Folder. The folder that opens is the one to choose.",
+  },
+  {
+    name: "On a server",
+    text: "Its world folder, most often named world. Download it, or a backup: a .zip or a .tar.gz opens as it is.",
+  },
+  {
+    name: "On Realms",
+    text: "Configure, World Backups, Download Latest puts it among your own worlds.",
+  },
+  {
+    name: "Not yet",
+    text: "Bedrock Edition’s worlds, and Java worlds last opened before Minecraft 1.13.",
+  },
+];
+
+// The example in its reader's own hour, set before the picture is fetched, so one is loaded and not two.
+const hour = `(function () {
+  var now = new Date().getHours();
+  var night = now >= 19 || now < 5;
+  var picture = document.getElementById("example");
+  picture.src = night ? picture.dataset.night : picture.dataset.day;
+  document.querySelector('input[name="hour"][value="' + (night ? "night" : "day") + '"]').checked = true;
+})();`;
+---
+
+<Layout
+  title="Your World as an Island"
+  description="Open a Minecraft: Java Edition world and get a picture of the place you’ve built the most, as one of our islands, by day and by night. Drawn in your browser: nothing is uploaded."
+  card="island"
+>
+  <Lead
+    title="Your world, as an island"
+    lead="Open a Minecraft: Java Edition world, and the place you’ve built the most is drawn here as one of our islands. It is done in your browser, and nothing of your world is sent anywhere."
+  />
+
+  <section id="island" aria-label="Your island" class="group/island">
+    <div class="shell grid-16 gap-y-10 pb-12 pt-8 lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pb-20">
+      <div class="col-span-full lg:col-span-5 lg:row-start-1 lg:pr-4">
+        <div class="island-needs-js">
+          <div class="flex flex-col gap-4">
+            <Button id="choose-folder" type="button" class="w-[round(down,100%,4px)]">Choose a world folder</Button>
+            <Button id="choose-file" type="button" variant="tertiary" class="w-[round(down,100%,4px)]">Choose a zip or a backup</Button>
+          </div>
+          <input id="folder" type="file" {...{ webkitdirectory: true }} multiple hidden aria-hidden="true" tabindex="-1" />
+          <input id="file" type="file" accept=".zip,.gz,.tgz,.tar,.mcworld" hidden aria-hidden="true" tabindex="-1" />
+          {/* Two lines tall, so what it says moves nothing. */}
+          <p id="said" role="status" class="mt-4 min-h-12 text-pretty text-secondary">Or drop one anywhere on this page.</p>
+        </div>
+      </div>
+
+      <div class="col-span-full lg:col-span-11 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+        <figure>
+          {/* Its width a multiple of 16px, so its height is one of 4px and what is under it stands on whole pixels at 125%. */}
+          <div class="w-[round(down,100%,16px)] outline-focus group-data-[over]/island:outline-2 group-data-[over]/island:outline-offset-2">
+            <img
+              id="example"
+              alt="An example: a wooden house by a pond with a pier, a fenced field and a pink cherry tree, drawn block by block as a floating island, with a goose beside the field."
+              width="1600"
+              height="1200"
+              data-day="/art/example-day.webp"
+              data-night="/art/example-night.webp"
+              class="block h-auto w-full bg-blue-90 group-data-[drawn]/island:hidden"
+            />
+            <noscript>
+              <img src="/art/example-day.webp" alt="" width="1600" height="1200" class="block h-auto w-full" />
+            </noscript>
+            <canvas
+              id="picture"
+              role="img"
+              width="1600"
+              height="1200"
+              class="hidden h-auto w-full group-data-[drawn]/island:block"></canvas>
+          </div>
+          <figcaption id="caption" class="mt-4 text-pretty text-secondary">An example, from a world of our own.</figcaption>
+        </figure>
+        <div class="mt-6 hidden flex-col gap-4 group-data-[drawn]/island:flex md:flex-row md:items-center">
+          <Button id="save" type="button" class="md:w-64">Save the picture</Button>
+          <Button id="copy" type="button" variant="tertiary" class="md:w-64">Copy it</Button>
+          <p id="kept" role="status" class="min-h-6 text-secondary"></p>
+        </div>
+      </div>
+
+      <form id="choices" novalidate class="col-span-full hidden flex-col gap-8 group-data-[drawn]/island:flex lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:pr-4">
+        <fieldset class="min-w-0">
+          <legend class="type-label-01 text-secondary">Where</legend>
+          <div id="spots" class="mt-2"></div>
+          <template id="spot">
+            <label class={row}>
+              <input type="radio" name="where" class="sr-only" />
+              <span data-name></span>
+              <span data-at class="type-code-02 text-helper"></span>
+            </label>
+          </template>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div>
+              <label for="x" class="block type-label-01 text-secondary">x</label>
+              <input id="x" name="x" inputmode="text" autocomplete="off" aria-describedby="spot-note" class={field} />
+            </div>
+            <div>
+              <label for="z" class="block type-label-01 text-secondary">z</label>
+              <input id="z" name="z" inputmode="text" autocomplete="off" aria-describedby="spot-note" class={field} />
+            </div>
+          </div>
+          <p id="spot-note" data-hint="Another spot: Minecraft shows x and z when you press F3." class="mt-2 min-h-4 type-label-01 text-helper">
+            Another spot: Minecraft shows x and z when you press F3.
+          </p>
+          <Button type="submit" variant="tertiary" class="mt-4 w-[round(down,100%,4px)]">Draw that spot</Button>
+        </fieldset>
+        <fieldset class="min-w-0">
+          <legend class="type-label-01 text-secondary">How much of it</legend>
+          <div class="mt-2">
+            {sizes.map(({ blocks, for: what }) => (
+              <label class={row}>
+                <input type="radio" name="size" value={blocks} checked={blocks === 48} class="sr-only" />
+                <span>{what}</span>
+                <span class="type-body-01 text-helper">{blocks} blocks wide</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="min-w-0">
+          <legend class="type-label-01 text-secondary">The hour</legend>
+          <div class="mt-2">
+            {["Day", "Night"].map((name) => (
+              <label class={row}>
+                <input type="radio" name="hour" value={name.toLowerCase()} checked={name === "Day"} class="sr-only" />
+                <span>{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <script is:inline set:html={hour} />
+  </section>
+
+  <Section title="Where your world is" split>
+    <dl>
+      {places.map(({ name, text }) => (
+        <div class="grid gap-x-8 gap-y-1 border-t border-subtle pb-4 pt-[15px] last:border-b last:pb-[15px] md:grid-cols-[12rem_minmax(0,1fr)]">
+          <dt class="font-semibold">{name}</dt>
+          <dd class="max-w-[34rem] text-pretty text-secondary">{text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 max-w-[34rem] text-pretty text-secondary">
+      Every block has a color of ours, and one from a mod the color its name suggests.
+    </p>
+  </Section>
+
+  <CtaBand title="Move it in with us." lead="Once we open, we move your world from your old host for you, free. Join the waitlist, and we email you once, when you can order.">
+    <Button slot="actions" href="/waitlist/?ref=island" class="md:w-64">Join the waitlist</Button>
+  </CtaBand>
+</Layout>
+
+<script>
+  import "../scripts/island";
+</script>
+
+<style is:global>
+  /* Opening a world needs JavaScript; without it, the buttons are left out from the first frame, and the example is the noscript's. */
+  html:not(.js) .island-needs-js,
+  html:not(.js) #example {
+    display: none;
+  }
+</style>
