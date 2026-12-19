@@ -29,9 +29,6 @@ let picture: Picture | undefined;
 let spot: Spot | undefined;
 let where = "";
 
-const mascot = new Image();
-mascot.src = "/mascot.svg";
-
 /* ------------------------------------------------------------------ */
 /* What it says                                                        */
 /* ------------------------------------------------------------------ */
@@ -192,15 +189,13 @@ async function show(tools: Tools) {
   const to = canvas.getContext("2d")!;
   to.fillStyle = night ? skies.night : skies.day;
   to.fillRect(0, 0, kept.width, kept.height);
-  const { at, mark } = stands(picture);
+  const { at, address } = stands(picture);
   paint(to, picture, at, night);
-  await Promise.all([mascot.decode().catch(() => {}), document.fonts.load(`600 ${mark.text.size}px "IBM Plex Sans"`)]);
-  to.drawImage(mascot, mark.x, mark.y, mark.size, mark.size);
-  to.font = `600 ${mark.text.size}px "IBM Plex Sans", sans-serif`;
+  await document.fonts.load(`600 ${address.size}px "IBM Plex Sans"`);
+  to.font = `600 ${address.size}px "IBM Plex Sans", sans-serif`;
   to.textBaseline = "alphabetic";
   to.fillStyle = "#ffffff";
-  // Its capitals' height is 0.698 of its size, and the line is centered on the goose by them.
-  to.fillText("quack.host/island", mark.text.x, mark.text.y + mark.text.size * 0.349);
+  to.fillText("quack.host/island", address.x, address.y);
 
   canvas.setAttribute("aria-label", `${called() || "Your world"} by ${night ? "night" : "day"}, ${where}, drawn as an island.`);
   find("caption").textContent = `${called() || "Your world"}${world.version ? `, last opened in ${world.version}` : ""}: ${where}.`;

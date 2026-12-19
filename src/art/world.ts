@@ -499,16 +499,16 @@ function addGoose(
 export const kept = { width: 1600, height: 1200 };
 
 /**
- * Where a picture stands in a frame: as large as it fits, in the middle, with a margin round it, and the goose and the
- * address it was made at in the corner under it, where an island leaves room.
+ * Where a picture stands in a frame: as large as it fits, in the middle, with a margin round it, and the address it was
+ * made at in the corner under it, where an island leaves room. The address alone, without our logo's goose: its artist
+ * lets us show that one on our sites, where they are credited, and these leave them. The goose in the picture is ours.
  */
 export function stands(picture: Picture, { width, height } = kept) {
   const margin = Math.round(height * 0.05);
   const scale = Math.min((width - margin * 2) / picture.width, (height - margin * 2) / picture.height);
-  const goose = Math.round(height * 0.05);
   return {
     at: { scale, x: (width - picture.width * scale) / 2, y: (height - picture.height * scale) / 2 },
-    mark: { x: margin, y: height - margin - goose, size: goose, text: { x: margin + goose + Math.round(goose / 5), y: height - margin - goose / 2, size: Math.round(goose * 0.46) } },
+    address: { x: margin, y: height - margin, size: Math.round(height * 0.024) },
   };
 }
 
