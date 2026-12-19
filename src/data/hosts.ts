@@ -176,7 +176,7 @@ export const hosts: Host[] = [
       ),
       guide(
         "Uploading a World",
-        "Upload a world from your own game to your server",
+        "Bring a world from your own game to your server",
         "minecraft/bedrock-edition/worlds",
       ),
       guide(
