@@ -73,7 +73,7 @@ async function work(what: (tools: Tools) => Promise<void>) {
     const known = read && error instanceof read.Unreadable;
     const closed = error instanceof DOMException && error.name === "AbortError";
     if (closed) say("");
-    else if (!read) say("The part that draws could not be fetched. Check your connection, and try again.", true);
+    else if (!read) say("The part that draws could not be fetched. Check your connection, reload this page, and choose your world again.", true);
     else say(known ? (error as Error).message : "Your browser could not read it. If the world is open in Minecraft, close it there, and choose it again.", true);
     if (!known && !closed) console.error(error);
   }
