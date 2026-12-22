@@ -50,6 +50,7 @@ Nothing in these terms limits rights that the law gives you and that cannot be w
 
 - There is no minimum term. You can cancel at any time, on the server's page in the Client Portal, at client.quack.host. You can also tell us by email, at [legal@quack.host](mailto:legal@quack.host).
 - After you cancel, the service runs until the end of the period you have paid for, and does not renew. If a renewal is unpaid when you cancel, the service ends at once, and you owe nothing for it.
+- If you ask us to end it on a later day instead, it renews as before until that day, and ends when the period paid for then is over. A renewal that is unpaid when you cancel is then still to pay.
 - Twice a year we remind you by email that the service runs, and how to cancel.
 - We keep server files and backups for 7 days after a service ends, then delete them. Until then you can download them from QuackPlane, or ask us for them, at no cost.
 
@@ -176,7 +177,7 @@ UK law has us give you all of this together before you order. It is the full pre
 
 **How the price can change.** We can change it with at least 30 days' notice by email, and you can cancel before the change takes effect. If you choose another size, you pay the price of that size.
 
-**How to cancel.** On any day, with no notice, on the server's page at client.quack.host. You can also tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). The server runs until the end of the month you have paid for, and you pay nothing more. If a renewal is unpaid when you cancel, the server ends at once, and you owe nothing for it.
+**How to cancel.** On any day, with no notice, on the server's page at client.quack.host. You can also tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). The server runs until the end of the month you have paid for, and you pay nothing more. If a renewal is unpaid when you cancel, the server ends at once, and you owe nothing for it. If you ask for a later day instead, the server renews until that day and ends when the month paid for then is over, and you pay for those months, an unpaid one included.
 
 **Your first 14 days.** You can withdraw from the contract for any reason, from the day you order until the end of the 14th day after it. The law calls this canceling in the initial cooling-off period. Do it on the server's page, under "Withdraw from the contract", which takes it until the 20th day, or tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). A server you bring back and a larger size each have 14 days of their own, from the day you pay.
 
