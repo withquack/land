@@ -21,7 +21,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
 
-**Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. We use these to keep the service secure and to deal with abuse and attacks.
+**Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. When you change how you log in, such as your email address, your password, a passkey or two-factor, we keep what changed and when, the browser and IP address it was done from, and the email address your account had until then, so that we can help if you are locked out or someone else got in. We use these to keep the service secure and to deal with abuse and attacks.
 
 **Support messages and reports.** What you send us in the Client Portal, by email or on Discord, and what you write to report something on a join page or a server.
 
@@ -74,7 +74,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 - Account details: until you delete your account, which you can do yourself at login.quack.host.
 - Server files and backups: until 7 days after the service ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
-- Security and access logs: up to 90 days.
+- Security and access logs, and changes to how you log in: up to 90 days.
 - Support messages and reports: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
 - What you send on a join page: 7 days.
 - The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
