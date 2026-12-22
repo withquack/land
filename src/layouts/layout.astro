@@ -99,7 +99,8 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
     {/* For a page that must set something up before it is first drawn. */}
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col">
+  {/* No text ends in a lone word, whatever it is in; titles are balanced instead. */}
+  <body class="flex min-h-dvh flex-col text-pretty">
     {/*
      * Cloudflare writes every email address in a page over with
      * "[email protected]", which only a script of its own turns back, so

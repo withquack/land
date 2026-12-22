@@ -129,7 +129,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
               </div>
 
               <div class="mt-10 flex min-w-0 flex-1 flex-col md:mt-0 lg:mt-10">
-                <h3 id={`tier-${index}`} class="text-pretty type-heading-03">
+                <h3 id={`tier-${index}`} class="text-balance type-heading-03">
                   {tier.bestFor}
                 </h3>
 
@@ -204,7 +204,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
           >
             What you run
           </th>
-          <th scope="col" class="px-6 py-4 type-heading-01 md:w-[14%]">
+          <th scope="col" class="whitespace-nowrap px-6 py-4 type-heading-01 md:w-[14%]">
             Start with
           </th>
           <th scope="col" class="px-6 py-4 type-heading-01">
@@ -287,7 +287,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
     <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {billing.map((item) => (
         <li class:list={["flex flex-col p-6 lg:p-8", tones[item.tone].box]}>
-          <h3 class="type-heading-04">{item.title}</h3>
+          <h3 class="text-balance type-heading-04">{item.title}</h3>
           <p class="mt-4 max-w-[22rem] text-pretty text-white/90">
             {item.text}
           </p>
