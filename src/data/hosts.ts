@@ -318,6 +318,11 @@ export const hosts: Host[] = [
         "hytale/worlds",
       ),
       guide(
+        "Starting a New World",
+        "Start over, and keep the old world to go back to",
+        "hytale/new-world",
+      ),
+      guide(
         "Setting Up a Whitelist",
         "Choose exactly who can join your server",
         "hytale/whitelist",
@@ -376,9 +381,19 @@ export const hosts: Host[] = [
         "valheim/worlds",
       ),
       guide(
+        "Starting a New World",
+        "Start over, and keep the old world to go back to",
+        "valheim/new-world",
+      ),
+      guide(
         "Setting Up a Whitelist",
         "Choose exactly who can join your server",
         "valheim/whitelist",
+      ),
+      guide(
+        "Changing World Modifiers",
+        "Make fights easier or harder, stop raids, take ore through portals and more",
+        "valheim/modifiers",
       ),
       guide(
         "Making a Player an Admin",
