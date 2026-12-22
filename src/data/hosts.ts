@@ -92,13 +92,18 @@ export const hosts: Host[] = [
       ),
       guide(
         "Installing Mods",
-        "Add new blocks, items and creatures with Fabric or NeoForge",
+        "Add new blocks, items and creatures with Fabric, NeoForge or Forge",
         "minecraft/java-edition/mods",
       ),
       guide(
         "Installing a Modpack",
         "Play a whole modpack with your friends",
         "minecraft/java-edition/modpacks",
+      ),
+      guide(
+        "Installing Data Packs",
+        "Add graves, new recipes or whole new landscapes to your world",
+        "minecraft/java-edition/data-packs",
       ),
       guide(
         "Uploading a World",
