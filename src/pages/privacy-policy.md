@@ -25,6 +25,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Support messages and reports.** What you send us in the Client Portal, by email or on Discord, and what you write to report something on a join page or a server.
 
+**Canceling without logging in.** Your name and email address, which server it is, when it should end and, if you give one, the reason.
+
 **Room for your order.** If we have no room for the server you want, and you leave your email address: we write to it once, when we have, and then delete it.
 
 **Join pages.** If you ask to join someone's server on its join page: your name in the game, and your note, if you write one. Whoever runs the server reads both in QuackPlane, and its owner gets your name by email, never the note. So that nobody sends asks over and over, we count how many come from each connection in an hour, by its IP address, in memory only.
@@ -37,7 +39,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 | What we do                                                                            | Legal basis under the GDPR                                  |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Provide your account and servers, take payment and answer support requests            | Performing our contract with you                            |
+| Provide your account and servers, take payment, answer support requests and act when you cancel | Performing our contract with you                            |
+| Keep what you sent to cancel without logging in, to show what was canceled and when | Our legitimate interest, and yours, in having proof of it |
 | Keep the service secure, prevent abuse and fraud, deal with reports, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
 | Pass on what you ask on a join page to whoever runs the server | The legitimate interest you and the server's owner have in getting you in |
 | Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
@@ -73,9 +76,11 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 
 - Account details: until you delete your account, which you can do yourself at login.quack.host.
 - Server files and backups: until 7 days after the service ends.
+- Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs, and changes to how you log in: up to 90 days.
 - Support messages and reports: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
+- What you send to cancel without logging in: 3 years.
 - What you send on a join page: 7 days, or, if someone has reported it, as long as the report.
 - The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
 
@@ -83,7 +88,7 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 
