@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Terms of Service
 description: The terms that apply when you order or use a QuackHost service.
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 These terms are the agreement between you and QuackHost ("we", "us") for the use of our hosting, our websites and QuackPlane. By ordering or using a QuackHost service you agree to them.
@@ -201,7 +201,7 @@ You can move to another host, or to a machine of your own, whenever you like and
 
 - Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP, unless the server is suspended or has ended.
 - Each of its backups: on Backups in QuackPlane, the whole server as one .zip file.
-- Each of its databases: ask us, and we send it to you as an .sql file, which MariaDB and MySQL read.
+- Each of its databases: an .sql file, which MariaDB and MySQL read, in the .zip of each of its backups. Or ask us, and we send it to you.
 - What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff and activity: ask us, and we send it to you as a .json file.
 
 The files are in the formats your game and its plugins write. We keep this list up to date here.

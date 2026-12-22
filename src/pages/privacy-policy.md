@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, the Client Portal, QuackPlane, the servers we host and their join pages, what we do with it, and the choices you have.
@@ -21,7 +21,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **What has paid for your servers.** For each card or PayPal account that has, we keep when it first did, and an ID by which Stripe or PayPal knows the same one again. It is not the card's number, which cannot be worked out from it, and nothing can be paid with it. We use it only to tell that an account is yours if you have lost your phone and your backup codes, or if somebody else has changed its email address. You then enter that card, or log in at PayPal, from login.quack.host. The card is checked with its bank, and neither kept nor charged. If one no longer counts, we keep why: the number of a dispute over one of its payments, or that it first paid while somebody else had your account. If a card or PayPal account is yours and you object to this (section 8), we delete the rest and keep its ID alone, marked so that it is not kept again when it next pays. That holds for every account it has paid for.
 
-**Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
+**Service data.** The servers you order, their configuration and resource usage, and the files, worlds, databases and backups you store with us.
 
 **Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. When you change how you log in, such as your email address, your password, a passkey or two-factor, we keep what changed and when, the browser and IP address it was done from, and the email address your account had until then, so that we can help if you are locked out or someone else got in. We use these to keep the service secure and to deal with abuse and attacks.
 
@@ -73,14 +73,14 @@ We report what sexually abuses or exploits a child to the police, with what we k
 
 ## 5. Where your data is kept
 
-Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them.
+Servers, and the files, worlds and databases on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them.
 
 **Whose law it is under.** What is on your server is in the Netherlands, so it is under Dutch law. Your account, the Client Portal and QuackPlane are in Germany, so they are under German law. We are in Norway, and answer to its law too. If a court or an authority outside the EEA asks us for what we keep, we hand it over only where EU and Norwegian law let us, such as under an agreement between the countries on legal assistance, and no more than we have to. We tell you first, unless the law forbids it. The backups of your server are encrypted with a key that the company storing them does not have.
 
 ## 6. How long we keep it
 
 - Account details, and what we keep about each card or PayPal account that has paid: until 7 days after you delete your account, which you can do yourself at login.quack.host. Within those 7 days you can log in and keep it, in case it was not you, or you change your mind.
-- Server files and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
+- Server files, databases and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
 - Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs, and changes to how you log in: up to 90 days.
