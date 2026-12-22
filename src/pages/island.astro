@@ -37,7 +37,7 @@ const sizes = [
 ];
 
 const row =
-  "grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-4 bg-layer px-4 py-3 transition-colors duration-70 ease-productive not-first:border-t not-first:border-subtle not-first:pt-[11px] hover:bg-layer-hover has-checked:bg-layer-02 has-checked:shadow-[inset_1px_0_0_var(--color-brand)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus";
+  "grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-4 bg-layer px-4 py-3 transition-colors duration-70 ease-productive not-first:border-t not-first:border-subtle not-first:pt-line-3 hover:bg-layer-hover has-checked:bg-layer-02 has-checked:shadow-[inset_1px_0_0_var(--color-brand)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus";
 const field =
   "mt-2 block h-12 w-full bg-layer px-4 text-primary focus:outline-2 focus:-outline-offset-2 focus:outline-focus aria-invalid:not-focus:outline-2 aria-invalid:not-focus:-outline-offset-2 aria-invalid:not-focus:outline-support-error";
 
@@ -184,14 +184,14 @@ const hour = `(function () {
   <Section title="Where your world is" split>
     <dl>
       {places.map(({ name, text }) => (
-        <div class="grid gap-x-8 gap-y-1 border-t border-subtle pb-4 pt-[15px] last:border-b last:pb-[15px] md:grid-cols-[12rem_minmax(0,1fr)]">
+        <div class="grid gap-x-8 gap-y-1 border-t border-subtle pt-line-4 pb-4 last:border-b last:pb-line-4 md:grid-cols-[12rem_minmax(0,1fr)]">
           <dt class="font-semibold">{name}</dt>
           <dd class="max-w-[34rem] text-pretty text-secondary">{text}</dd>
         </div>
       ))}
     </dl>
     <p class="mt-6 max-w-[34rem] text-pretty text-secondary">
-      Java worlds from 2011 to today open, with mods or without. Bedrock Edition’s don’t yet. Every block has a color of ours, and one from a mod the color its name suggests.
+      Java worlds from 2011 to today open, with mods or without. Bedrock Edition’s don’t yet. Every block has a color of ours, and one from a mod the color its name suggests. The picture is yours to use.
     </p>
   </Section>
 
