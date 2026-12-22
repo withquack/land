@@ -13,6 +13,7 @@ import { goose, kinds } from "./kit";
 import { onScreen, BLOCK, type Scene, type Shade } from "./voxel";
 import { fills, lookOf, type Look, type Part } from "./world-blocks";
 import type { Block, Spot } from "./world-files";
+import { settled } from "./world-old";
 
 /** Whatever blocks can be read from, a square of 16 by 16 at a time: a World, or one made up (world-example.ts). */
 export interface Blocks {
@@ -108,26 +109,29 @@ async function gather(world: Blocks, spot: Spot, size: number): Promise<Grid | u
 
   // Each column's highest block and where its land begins. A corner of the square is left out, as of our islands'.
   const cut = Math.round(size / 10);
-  const columns: { top: number; land: number }[] = [];
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const [a, b] = [Math.min(x, size - 1 - x), Math.min(y, size - 1 - y)];
-      let top = -Infinity;
-      let ground = -Infinity;
-      for (let height = highest; a + b >= cut + (chance(x, y) < 0.4 ? 1 : 0) && height >= lowest; height--) {
-        const block = blockAt(x, y, height);
-        if (!block || !lookOf(block)) continue;
-        if (top === -Infinity) top = height;
-        if (land.test(block.name)) {
-          ground = height;
-          break;
-        }
-        // Under a floating island of someone's own, there may be no land at all.
-        if (top - height > 96) break;
+  const column = (x: number, y: number, from: number) => {
+    const [a, b] = [Math.min(x, size - 1 - x), Math.min(y, size - 1 - y)];
+    let top = -Infinity;
+    let ground = -Infinity;
+    for (let height = from; a + b >= cut + (chance(x, y) < 0.4 ? 1 : 0) && height >= lowest; height--) {
+      const block = blockAt(x, y, height);
+      if (!block || !lookOf(block)) continue;
+      if (top === -Infinity) top = height;
+      if (land.test(block.name)) {
+        ground = height;
+        break;
       }
-      columns.push({ top, land: ground === -Infinity && top > -Infinity ? top - 1 : ground });
+      // Under a floating island of someone's own, there may be no land at all.
+      if (top - height > 96) break;
     }
-  }
+    return { top, land: ground === -Infinity && top > -Infinity ? top - 1 : ground };
+  };
+  const columns: { top: number; land: number }[] = [];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) columns.push(column(x, y, highest));
+  // What only a block or two reach, far over all the rest, is left out: a pillar someone climbed, or a block left hanging,
+  // for which everything else would be drawn small.
+  const most = columns.map((one) => one.top).sort((a, b) => b - a)[Math.round(size / 8)] + Math.round(size / 2);
+  for (const [at, one] of columns.entries()) if (one.top > most) columns[at] = column(at % size, Math.floor(at / size), most);
   const lands = columns.map((one) => one.land).filter((one) => one > -Infinity).sort((a, b) => a - b);
   if (!lands.length) return undefined;
   // The foot lies under the lowest land, but for a hole or a deep sea, which would make a tower of it.
@@ -148,7 +152,7 @@ async function gather(world: Blocks, spot: Spot, size: number): Promise<Grid | u
       let sea = true;
       for (let height = column.top; height >= Math.max(down, low); height--) {
         const block = blockAt(x, y, height);
-        let look = block ? lookOf(block) : null;
+        let look = block ? lookOf(settled(block, (east, south, up) => blockAt(x + east, y + south, height + up))) : null;
         if (height <= column.land) sea &&= look?.liquid !== undefined;
         if (edge && height < column.land && !sea && !fills(look)) look = kinds.stone;
         if (look === kinds.grass && (x * 5 + y * 3) % 4 === 0) look = kinds.grassDark;

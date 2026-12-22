@@ -10,7 +10,7 @@ const to = path.resolve('src');
 
 // The renderer, its pieces and scenes; what shows them by night; and what draws the link cards from them: cards.ts, and letters.ts, which sets
 // the name on a card in Plex. And world*.ts, which read a Minecraft world and draw a place in it as an island.
-const files = [...['voxel.ts', 'kit.ts', 'scenes.ts', 'night.astro', 'cards.ts', 'letters.ts', 'world.ts', 'world-files.ts', 'world-blocks.ts', 'world-example.ts', 'world-picture.ts'].map((name) => `art/${name}`), 'keep.ts'];
+const files = [...['voxel.ts', 'kit.ts', 'scenes.ts', 'night.astro', 'cards.ts', 'letters.ts', 'world.ts', 'world-files.ts', 'world-old.ts', 'world-blocks.ts', 'world-example.ts', 'world-picture.ts'].map((name) => `art/${name}`), 'keep.ts'];
 
 fs.mkdirSync(path.join(to, 'art'), { recursive: true });
 for (const file of files) {

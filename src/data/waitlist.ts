@@ -19,15 +19,27 @@ import { hosts } from "./hosts";
 import { backups, formatPrice, pricePerGb, sizes } from "./plans";
 
 /**
- * Why join, said above the questions: what the ads that lead here promise,
- * each true from the day QuackHost opens (design's Plan, "Find out what
- * brings sign-ups").
+ * What a customer gets, said above the questions: what the ads that lead
+ * here promise, each true from the day QuackHost opens (design's Plan,
+ * "Find out what brings sign-ups").
  */
-export const reasons = [
-  "We move your server from your old host for you, free",
-  "An address of your own, which Minecraft players type with no port",
-  `An off-site backup every night, kept for ${backups.nights} nights`,
-  `${formatPrice(pricePerGb)} per GiB of memory a month, VAT included, with nothing added at checkout`,
+export const offer = [
+  {
+    term: "Moving in",
+    detail: "We move your server from your old host for you, free.",
+  },
+  {
+    term: "Address",
+    detail: "One of your own, which Minecraft players type with no port.",
+  },
+  {
+    term: "Backups",
+    detail: `Off-site every night, kept for ${backups.nights} nights.`,
+  },
+  {
+    term: "Price",
+    detail: `${formatPrice(pricePerGb)} per GiB of memory a month, VAT included, with nothing added at checkout.`,
+  },
 ];
 
 /** Where most of a server's players are. */

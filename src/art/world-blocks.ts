@@ -95,7 +95,7 @@ const materials: [name: RegExp, top: string][] = [
   [/oxidized/, "#55b99c"], [/weathered/, "#6fae84"], [/exposed/, "#b08f7b"], [/copper/, "#cd7a56"],
   [/gold/, kinds.gold.top], [/diamond/, "#7ae6e0"], [/emerald/, "#42d672"], [/lapis/, "#3a63c8"], [/redstone_block/, "#da1e28"], [/netherite/, "#524d4b"], [/coal_block/, "#393939"],
   [/iron|anvil|cauldron|hopper|chain|heavy_core|lightning_rod|rail|stonecutter|smithing/, "#c1c7cd"],
-  [/redstone_lamp/, "#7a4a2c"], [/hay|straw/, "#d8b04a"], [/lily_pad|sea_pickle|dripleaf/, "#24a148"], [/scaffolding/, "#dcbf5c"], [/cocoa/, "#8a4f2a"], [/melon/, "#7dbb42"], [/pumpkin|jack_o/, "#ee8a2c"], [/cactus/, "#4f9a4a"], [/moss/, "#74a046"], [/mycelium/, "#8d7f8d"], [/podzol/, "#7a5532"],
+  [/redstone_lamp/, "#7a4a2c"], [/hay|straw/, "#d8b04a"], [/lily_pad|sea_pickle|dripleaf/, "#24a148"], [/scaffolding/, "#dcbf5c"], [/cocoa/, "#8a4f2a"], [/melon/, "#7dbb42"], [/pumpkin|jack_o/, "#ee8a2c"], [/cactus|saguaro/, "#4f9a4a"], [/moss/, "#74a046"], [/mycelium/, "#8d7f8d"], [/podzol/, "#7a5532"],
   [/sponge/, "#d6cf5a"], [/slime/, "#8fd67a"], [/honey/, "#f1a832"], [/bone/, "#e6dfc6"], [/tnt/, "#da4a36"], [/target/, "#e6b9a6"], [/dried_kelp/, "#4a5a3a"],
   [/mushroom/, "#a98a72"], [/wool|carpet|concrete|bed$|candle|cake|end_rod/, "#f2f4f8"], [/_egg$|ghast/, "#e6dfc6"],
   [/farmland/, "#6b4a34"], [/dirt_path/, "#a88d58"], [/coarse_dirt|rooted_dirt|dirt|soil/, kinds.dirt.top],
@@ -129,7 +129,7 @@ function colorOf(name: string): string {
 
 const warm = "#ffc46b";
 const lights: [name: RegExp, color: string, reach: number][] = [
-  [/soul_/, "#82cfff", 9], [/redstone_torch/, "#fa4d56", 5], [/sea_lantern|end_rod|beacon|conduit/, "#d0e2ff", 11], [/crying_obsidian|portal|respawn_anchor/, "#be95ff", 8],
+  [/soul_/, "#82cfff", 9], [/redstone_(wall_)?torch/, "#fa4d56", 5], [/sea_lantern|end_rod|beacon|conduit/, "#d0e2ff", 11], [/crying_obsidian|portal|respawn_anchor/, "#be95ff", 8],
   [/lava|magma/, "#ff832b", 10], [/froglight|shroomlight|glowstone|redstone_lamp|lantern|jack_o|torch|campfire|fire$/, warm, 11], [/candle/, warm, 6], [/furnace|smoker/, warm, 8],
   [/glow_lichen|sea_pickle|glow_berries|cave_vines/, "#b5e6a0", 4],
 ];
@@ -147,9 +147,9 @@ function glowOf({ name, state }: Block): Look["glow"] {
 
 /** What nothing is drawn for: air, what the game doesn't show, and what is too thin to be more than noise at our size. */
 const unseen =
-  /(^|_)air$|^(barrier|light|structure_void|moving_piston|tripwire|string|cobweb|end_portal|nether_portal|bubble_column)$|_button$|^lever$|^ladder$|vine|_sign$|_banner$|_head$|_skull$|wire$|repeater$|comparator$|tripwire_hook|glow_lichen|sculk_vein|hanging_roots|spore_blossom|item_frame|pointed_dripstone|_coral_fan$|_coral_wall_fan$|^pink_petals$|^leaf_litter$|^wildflowers$|resin_clump/;
+  /(^|_)air$|^(barrier|light|structure_void|moving_piston|tripwire|string|cobweb|end_portal|end_gateway|nether_portal|bubble_column|frogspawn)$|_button$|^lever$|^ladder$|vine|_sign$|_banner$|_head$|_skull$|wire$|repeater$|comparator$|tripwire_hook|glow_lichen|sculk_vein|hanging_roots|hanging_moss|spore_blossom|item_frame|pointed_dripstone|_coral_fan$|_coral_wall_fan$|^pink_petals$|^leaf_litter$|^wildflowers$|resin_clump/;
 const plants =
-  /^(short_grass|grass|tall_grass|fern|large_fern|dead_bush|bush|firefly_bush|short_dry_grass|tall_dry_grass|seagrass|tall_seagrass|kelp|kelp_plant|sugar_cane|nether_sprouts|crimson_roots|warped_roots|sweet_berry_bush|cactus_flower)$|_sapling$|_propagule$|_tulip$|^(dandelion|golden_dandelion|poppy|blue_orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|wither_rose|sunflower|lilac|rose_bush|peony|torchflower|pitcher_plant|open_eyeblossom|closed_eyeblossom)$|_crop$|^(wheat|carrots|potatoes|beetroots|nether_wart|melon_stem|pumpkin_stem|attached_melon_stem|attached_pumpkin_stem)$|_mushroom$|_fungus$|_coral$|flower$|_bush$/;
+  /^(short_grass|grass|tall_grass|fern|large_fern|dead_bush|bush|firefly_bush|short_dry_grass|tall_dry_grass|seagrass|tall_seagrass|kelp|kelp_plant|sugar_cane|nether_sprouts|crimson_roots|warped_roots|sweet_berry_bush|cactus_flower|small_dripleaf|big_dripleaf_stem)$|_sapling$|_propagule$|_tulip$|^(dandelion|golden_dandelion|poppy|blue_orchid|allium|azure_bluet|oxeye_daisy|cornflower|lily_of_the_valley|wither_rose|sunflower|lilac|rose_bush|peony|torchflower|pitcher_plant|open_eyeblossom|closed_eyeblossom)$|_crop$|^(wheat|carrots|potatoes|beetroots|nether_wart|melon_stem|pumpkin_stem|attached_melon_stem|attached_pumpkin_stem)$|_mushroom$|_fungus$|_coral$|flower$|_bush$|(?<!chorus_)plants?$|foliage|flora$|garden$|shrub|herb$/;
 const petals: [name: RegExp, color: string][] = [
   [/wither/, "#393939"], [/^dead_.*coral/, "#9a9494"], [/tube_coral/, "#4589ff"], [/brain_coral/, "#ff7eb6"], [/bubble_coral/, "#a56eff"], [/horn_coral/, "#f1c21b"], [/poppy|red_tulip|rose|red_mushroom|crimson|beetroot|fire_coral/, "#da1e28"], [/dandelion|sunflower/, "#f1c21b"], [/orange|torchflower/, "#ff832b"], [/pink|peony/, "#ff7eb6"], [/lilac|allium|eyeblossom/, "#be95ff"],
   [/blue_orchid|cornflower|warped/, "#4589ff"], [/white|daisy|lily|azure/, "#f2f4f8"], [/brown_mushroom/, "#a98a72"], [/wheat|dry|dead/, "#d8b04a"], [/nether_wart/, "#8a2a2a"], [/carrot/, "#42be65"],
@@ -226,6 +226,7 @@ function partsOf(block: Block): Part[] | undefined {
   if (/carpet$|_pressure_plate$|rail$|lily_pad$/.test(name)) return flat(1.5);
   if (name === "snow") return flat(Math.min(16, 2 * Number(state.layers ?? 1)));
   if (/_bed$/.test(name)) return flat(9);
+  if (name === "big_dripleaf") return [[0, 0, 13, 16, 16, 2]];
   if (/cake$/.test(name)) return [[1, 1, 0, 14, 14, 8]];
   if (/farmland|dirt_path/.test(name)) return flat(15);
   if (/soul_sand|honey_block/.test(name)) return undefined;
@@ -240,7 +241,7 @@ function partsOf(block: Block): Part[] | undefined {
   if (/^(soul_)?fire$/.test(name)) return [[3, 3, 0, 10, 10, 11]];
   if (/end_rod|lightning_rod/.test(name)) return [[6.5, 6.5, 0, 3, 3, 16]];
   if (/chest$/.test(name)) return [[1, 1, 0, 14, 14, 14]];
-  if (/cactus$/.test(name)) return [[1, 1, 0, 14, 14, 16]];
+  if (/cactus$|saguaro/.test(name)) return [[1, 1, 0, 14, 14, 16]];
   if (/anvil$/.test(name)) return [[2, 2, 0, 12, 12, 6], [1, 4, 6, 14, 8, 10]];
   if (/enchanting_table|stonecutter|daylight_detector/.test(name)) return flat(10);
   if (/lectern|grindstone|brewing_stand|bell|decorated_pot|flower_pot|conduit|_egg$|sea_pickle|scaffolding|heavy_core/.test(name)) return [[4, 4, 0, 8, 8, 12]];

@@ -1,22 +1,22 @@
 ---
 import Layout from "../layouts/layout.astro";
 import Button from "../components/button.astro";
-import CheckList from "../components/check-list.astro";
 import Field from "../components/field.astro";
 import Lead from "../components/lead.astro";
 import { hosts } from "../data/hosts";
 import { formatPrice, priceOf, smallest, storageOf, tiers } from "../data/plans";
 import { site } from "../data/site";
-import { honeypot, movingLength, questions, reasons, regions, words } from "../data/waitlist";
+import { honeypot, movingLength, offer, questions, regions, words } from "../data/waitlist";
 
 /*
  * Where every order button and every ad leads until the Client Portal
  * opens. An ad's reader may know nothing of us, so it first says what
- * QuackHost is and where its servers are, then why to join. It asks five
- * things, the fourth optional, and says why above them and what is kept
- * right over the button that sends them, to the function at /api/waitlist
- * (functions/api/waitlist.ts), which keeps them in D1; the questions and
- * every word said about them are in src/data/waitlist.ts.
+ * QuackHost is and where its servers are, then what they get, as facts with
+ * names: ticks over a form look like boxes someone has ticked for them. It
+ * asks five things, the fourth optional, and says why above them and what is
+ * kept right over the button that sends them, to the function at
+ * /api/waitlist (functions/api/waitlist.ts), which keeps them in D1; the
+ * questions and every word said about them are in src/data/waitlist.ts.
  *
  * An order button says what it was for in the address, as
  * /waitlist/?game=hytale&size=6, and the script after the form chooses
@@ -130,7 +130,15 @@ const behave = `(function () {
 
   <section>
     <div class="shell pb-12 pt-8 lg:pb-20">
-      <CheckList items={reasons} class="mb-12 max-w-[44rem]" />
+      <h2 class="type-heading-03">What you get</h2>
+      <dl class="mb-12 mt-6 grid max-w-[44rem] grid-cols-[5rem_1fr] gap-x-4 gap-y-3 md:grid-cols-[8rem_1fr]">
+        {offer.map(({ term, detail }) => (
+          <>
+            <dt class="text-secondary">{term}</dt>
+            <dd class="text-pretty">{detail}</dd>
+          </>
+        ))}
+      </dl>
 
       <form
         id="waitlist"
