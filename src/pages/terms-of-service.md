@@ -40,7 +40,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 **14 days to withdraw.** If you are a consumer in the EU, EEA or UK, you also have a legal right to withdraw from an order within 14 days. You ask us at the order to set the server up straight away, so if you withdraw, we keep the price of the days it has run, each day begun counted, and pay back the rest. On a first order within its 72 hours, we pay back all of it. A server you bring back and a larger size each have 14 days of their own, from the day you pay.
 
-You do either yourself, on the server's page in the Client Portal. It takes a withdrawal until the 20th day after the order, so a weekend or a holiday at the end never cuts your 14 days short. To withdraw, you can also write to [legal@quack.host](mailto:legal@quack.host): [section 17](#17-right-of-withdrawal) has the law's own words on it, and a form. The money comes back the way you paid, within 14 days.
+You do either yourself, on the server's page in the Client Portal. It takes a withdrawal until the 20th day after the order, so a weekend or a holiday at the end never cuts your 14 days short. To withdraw, you can also write to [legal@quack.host](mailto:legal@quack.host): [section 17](#17-right-of-withdrawal) has the law's own words on it, and a form, and [section 18](#18-for-consumers-in-the-uk) is for the UK. The money comes back the way you paid, within 14 days.
 
 Outside those two cases, and unless section 3 or 11 says otherwise, time you have already paid for is not refunded, but you can cancel at any time.
 
@@ -48,7 +48,7 @@ Nothing in these terms limits rights that the law gives you and that cannot be w
 
 ## 6. Canceling
 
-- There is no minimum term. You can cancel at any time, on the server's page in the Client Portal.
+- There is no minimum term. You can cancel at any time, on the server's page in the Client Portal, at client.quack.host.
 - After you cancel, the service runs until the end of the period you have paid for, and does not renew.
 - We keep server files and backups for 7 days after a service ends, then delete them. Until then you can download them from QuackPlane, or ask us for them, at no cost.
 
@@ -112,13 +112,15 @@ We may update these terms. We will post the new version on this page with a new 
 
 These terms are governed by the laws of Norway, and disputes will be heard by the Norwegian courts. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring a claim in your local courts.
 
+If you have a complaint, tell us first, in the Client Portal or at [legal@quack.host](mailto:legal@quack.host). If we cannot agree, a consumer can ask [Forbrukertilsynet](https://www.forbrukertilsynet.no/english), the Norwegian Consumer Authority, to mediate. It works in Norwegian and charges a small fee.
+
 ## 16. Contact
 
 Questions about these terms: [legal@quack.host](mailto:legal@quack.host).
 
 ## 17. Right of withdrawal
 
-For consumers in the EU, EEA and UK (section 5). These are the instructions and the form the law gives, filled in for us.
+For consumers in the EU and EEA (section 5). These are the instructions and the form the law gives, filled in for us.
 
 You have the right to withdraw from this contract within 14 days without giving any reason.
 
@@ -145,3 +147,27 @@ If you requested to begin the performance of services during the withdrawal peri
 - Address of consumer(s),
 - Signature of consumer(s) (only if this form is notified on paper),
 - Date
+
+## 18. For consumers in the UK
+
+UK law has us give you all of this together before you order. It is the full pre-contract information of the Digital Markets, Competition and Consumers Act 2024, Schedule 23.
+
+**What you get.** A server with the memory and storage of the size you choose, normally set up within minutes of payment, and managed through QuackPlane. It is backed up each night, and each backup is kept for 14 nights. Support is in the Client Portal, where we answer within a day.
+
+**Who we are.** QuackHost, [legal@quack.host](mailto:legal@quack.host).
+
+**What you pay.** The price shown at the order, each month, on the day of the month you ordered. It includes VAT, and nothing is added to it. We charge the card or PayPal account you pay with. The least you pay in all is one month.
+
+**It renews until you cancel.** The contract goes on each month, and you pay for each month, until you cancel. We remind you of that by email twice a year, 7 to 14 days before every sixth renewal, with the price and how to cancel.
+
+**How the price can change.** We can change it with at least 30 days' notice by email, and you can cancel before the change takes effect. If you choose another size, you pay the price of that size.
+
+**How to cancel.** On any day, with no notice, on the server's page at client.quack.host. You can also tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). The server runs until the end of the month you have paid for, and you pay nothing more.
+
+**Your first 14 days.** You can withdraw from the contract for any reason, from the day you order until the end of the 14th day after it. The law calls this canceling in the initial cooling-off period. Do it on the server's page, under "Withdraw from the contract", which takes it until the 20th day, or tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). A server you bring back and a larger size each have 14 days of their own, from the day you pay.
+
+**What comes back.** What you paid, less the price of the days the server has run, each day begun counted, as you asked us at the order to set it up straight away. On a first order, within 72 hours of placing it, all of it comes back. It comes the way you paid, within 14 days. The server ends at once, and we keep its files for 7 days. If you withdraw from a larger size alone, the server runs on at the size it had.
+
+**If something is wrong.** Tell us in the Client Portal, where we answer within a day, or at [legal@quack.host](mailto:legal@quack.host), and we put it right. If we cannot agree, you can ask [Forbrukertilsynet](https://www.forbrukertilsynet.no/english), the Norwegian Consumer Authority, to mediate, in Norwegian and for a small fee, or go to your local courts.
+
+**Your rights.** Under Part 1 of the Consumer Rights Act 2015, we must provide the service with reasonable care and skill, and as we described it. If we do not, you can ask us to do it again and, if we cannot, for a lower price.
