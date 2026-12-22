@@ -81,6 +81,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/inviting",
       ),
       guide(
+        "Inviting Bedrock Friends",
+        "Let friends on Windows, a phone or a tablet join, with Geyser",
+        "minecraft/java-edition/bedrock-friends",
+      ),
+      guide(
         "Installing Plugins",
         "Add new features that players don't have to install",
         "minecraft/java-edition/plugins",
