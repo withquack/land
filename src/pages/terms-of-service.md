@@ -159,7 +159,7 @@ UK law has us give you all of this together before you order. It is the full pre
 
 **What you pay.** The price shown at the order, each month, on the day of the month you ordered. It includes VAT, and nothing is added to it. We charge the card or PayPal account you pay with. The least you pay in all is one month.
 
-**It renews until you cancel.** The contract goes on each month, and you pay for each month, until you cancel. We remind you of that by email twice a year, 7 to 14 days before every sixth renewal, with the price and how to cancel.
+**It renews until you cancel.** The contract goes on each month, and you pay for each month, until you cancel. We remind you of that by email twice a year, 7 to 14 days before it renews, with the price and how to cancel.
 
 **How the price can change.** We can change it with at least 30 days' notice by email, and you can cancel before the change takes effect. If you choose another size, you pay the price of that size.
 
