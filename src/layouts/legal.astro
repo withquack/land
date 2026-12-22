@@ -8,7 +8,9 @@ import ThemeToggle from "../components/theme-toggle.astro";
  * Layout for the legal documents in src/pages (written in Markdown). It
  * builds the "On this page" list from the document's second-level
  * headings, and marks in it the section being read: the mark follows the
- * reader down and up the page.
+ * reader down and up the page. Beside the text the list is never taller
+ * than the screen under the navbar, and scrolls inside itself when it
+ * would be, so its last section and the switch can always be reached.
  *
  * These are pages for reading, so they have the light and dark switch
  * from QuackVault at the foot of that list. Dark is the default, as on
@@ -48,10 +50,10 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
     <nav
       id="sections"
       aria-label="On this page"
-      class="col-span-full mb-12 lg:sticky lg:top-20 lg:col-span-4 lg:-ml-4 lg:mb-0 lg:self-start lg:pr-4"
+      class="col-span-full mb-12 lg:sticky lg:top-20 lg:col-span-4 lg:-ml-4 lg:mb-0 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col lg:self-start lg:pr-4"
     >
       <h2 class="px-4 type-heading-02 text-primary">On this page</h2>
-      <ol class="mt-2">
+      <ol class="mt-2 lg:overflow-y-auto">
         {sections.map((section) => (
           <li>
             <a
@@ -79,7 +81,8 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   */}
   <script is:inline>
     (() => {
-      const links = [...document.querySelectorAll("#sections ol a")];
+      const list = document.querySelector("#sections ol");
+      const links = [...list.querySelectorAll("a")];
       const headings = links.map((link) =>
         document.getElementById(decodeURIComponent(link.hash.slice(1))),
       );
@@ -104,6 +107,13 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
         if (current >= 0) links[current].removeAttribute("aria-current");
         links[reading].setAttribute("aria-current", "true");
         current = reading;
+        // Where the list scrolls, a mark that has left its sight comes
+        // back in its middle, so what is next is seen too.
+        const row = links[reading].getBoundingClientRect();
+        const box = list.getBoundingClientRect();
+        if (row.top < box.top || row.bottom > box.bottom) {
+          list.scrollTop += (row.top + row.bottom - box.top - box.bottom) / 2;
+        }
       };
       const soon = () => {
         if (waiting) return;
@@ -118,6 +128,11 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
 </Layout>
 
 <style>
+  /* Where the list scrolls, a thin bar, as on QuackVault's list of guides. */
+  #sections ol {
+    scrollbar-width: thin;
+  }
+
   /*
    * The section being read: the fill of a pointed-at row, kept, with the
    * orange rail. Its weight does not change, so nothing in the list moves

@@ -51,12 +51,17 @@ interface Props {
 
 const { screen, tone, crashed = false } = Astro.props;
 
-/** The log's last lines: as many as the console is tall, ten, and six in a small picture. */
-const lines = (crashed ? crash : log).slice(-10);
-
-// A line of the log in the color of what it says: an error, or the start done.
-const kindOf = (line: string) =>
-  line.includes(" ERROR]") ? "error" : line.includes("]: Done (") ? "done" : undefined;
+/**
+ * The log's last lines: as many as the console is tall, ten, and six in a
+ * small picture. Each is its stamp, a time and a level, then its words, in
+ * the color of what they say: an error, the start done, or a player's.
+ */
+const lines = (crashed ? crash : log).slice(-10).map((line) => {
+  const [, time, level, words = ""] = line.match(/^\[(\S+) (\S+)\]: (.*)$/) ?? [];
+  const kind =
+    level === "ERROR" ? "error" : words.startsWith("Done (") ? "done" : words.startsWith("<") ? "chat" : undefined;
+  return { time, level, words, kind };
+});
 
 // A setting is "key=value": the two halves get different colors.
 const settings = properties.map((line) => {
@@ -94,7 +99,9 @@ const wide = (out: boolean) => out && "wide";
           <div class="console mono">
             <div class="log">
               {lines.map((line, index) => (
-                <p class:list={[wide(index < lines.length - 6), kindOf(line)]}>{line}</p>
+                <p class:list={[wide(index < lines.length - 6), line.kind]}>
+                  <span class="stamp"><i>[</i>{line.time}<i class="level"> {line.level}</i><i>]:</i></span> {line.words}
+                </p>
               ))}
             </div>
             <div class="prompt">
@@ -308,7 +315,7 @@ const wide = (out: boolean) => out && "wide";
                 </span>
                 {permissions.map((permission, at) => (
                   <span class="may">
-                    <i class:list={["check", person.can[at] && "on", person.owner && "fixed"]} />
+                    <i class:list={["check", person.can[at] && "on", person.owner && "locked"]} />
                     <span class="what">{permission}</span>
                   </span>
                 ))}
@@ -369,11 +376,21 @@ const wide = (out: boolean) => out && "wide";
     --h: 356;
     position: absolute;
     left: calc(50% - var(--w) / 2 * var(--u));
-    left: round(down, 50% - var(--w) / 2 * var(--u), 4px);
     top: calc(50% - var(--h) / 2 * var(--u));
-    top: round(down, 50% - var(--h) / 2 * var(--u), 4px);
     width: calc(var(--w) * var(--u));
     height: calc(var(--h) * var(--u));
+  }
+
+  /*
+   * Asked about first: a declaration with a variable in it is never passed
+   * over for the one before it, so a browser that cannot round would leave
+   * the panels in the corner.
+   */
+  @supports (left: round(down, 50%, 4px)) {
+    .group {
+      left: round(down, 50% - var(--w) / 2 * var(--u), 4px);
+      top: round(down, 50% - var(--h) / 2 * var(--u), 4px);
+    }
   }
 
   .mono {
@@ -511,36 +528,41 @@ const wide = (out: boolean) => out && "wide";
 
   /*
    * A choice that is on or off: a square box, as every corner here is
-   * square. Ticked, it is filled white with a dark tick.
+   * square. Ticked, it is filled white with a dark tick, the family's own
+   * (icons/check.svg).
    */
   .check {
-    position: relative;
+    --icon: 16;
     flex-shrink: 0;
-    width: calc(16 * var(--u));
-    height: calc(16 * var(--u));
+    width: calc(var(--icon) * var(--u));
+    height: calc(var(--icon) * var(--u));
     border: 1px solid #f4f4f4;
   }
 
   .check.on {
-    background: #f4f4f4;
-  }
-
-  .check.on::after {
-    content: "";
-    position: absolute;
-    left: 30%;
-    top: 4%;
-    width: 30%;
-    height: 60%;
-    border: solid #161616;
-    border-width: 0 max(1px, calc(1.6 * var(--u))) max(1px, calc(1.6 * var(--u))) 0;
-    transform: rotate(45deg);
+    background-color: #f4f4f4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23161616' shape-rendering='crispEdges'%3E%3Cpath d='M13 3h2v2h-2zM11 5h2v2h-2zM1 7h2v2h-2zM9 7h2v2h-2zM3 9h2v2h-2zM7 9h2v2h-2zM5 11h2v2h-2z'/%3E%3C/svg%3E");
   }
 
   /* The owner may do everything, and nobody can change that: out of use, gray. */
-  .check.fixed {
+  .check.locked {
     border-color: #6f6f6f;
-    background: #6f6f6f;
+    background-color: #6f6f6f;
+  }
+
+  /* An icon is eight squares across, and each is as many whole pixels of the screen as there is room for. */
+  .check.on,
+  .hour {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: calc(var(--icon) * var(--u));
+  }
+
+  @supports (width: round(down, 1px, 1px)) {
+    .check.on,
+    .hour {
+      background-size: calc(8 * round(down, var(--icon) / 8 * var(--u), var(--hairline)));
+    }
   }
 
   .caret {
@@ -650,11 +672,25 @@ const wide = (out: boolean) => out && "wide";
     text-overflow: ellipsis;
   }
 
+  /* What every line starts with is quieter than its words, but for an error's. What players say is the brightest. */
+  .stamp {
+    color: #8d8d8d;
+  }
+
+  .stamp i {
+    font-style: normal;
+  }
+
+  .log .chat {
+    color: #f4f4f4;
+  }
+
   .log .done {
     color: #42be65;
   }
 
-  .log .error {
+  .log .error,
+  .error .stamp {
     color: #ff8389;
   }
 
@@ -848,11 +884,15 @@ const wide = (out: boolean) => out && "wide";
   }
 
   .hour {
+    --icon: 16;
     display: flex;
     align-items: center;
+    width: calc(84 * var(--u));
     height: calc(32 * var(--u));
     padding: 0 calc(12 * var(--u));
-    background: #393939;
+    background-color: #393939;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.1 -.1 16 16' fill='%23f4f4f4' shape-rendering='crispEdges'%3E%3Cpath d='M3 5h2v2h-2zM11 5h2v2h-2zM5 7h2v2h-2zM9 7h2v2h-2zM7 9h2v2h-2z'/%3E%3C/svg%3E");
+    background-position: right calc(12 * var(--u)) center;
   }
 
   .detail {
@@ -1069,8 +1109,7 @@ const wide = (out: boolean) => out && "wide";
     }
 
     .check {
-      width: calc(10 * var(--u));
-      height: calc(10 * var(--u));
+      --icon: 10;
     }
 
     .caret {
@@ -1099,6 +1138,15 @@ const wide = (out: boolean) => out && "wide";
       padding: calc(9 * var(--u)) calc(10 * var(--u));
       font-size: calc(9.5 * var(--u));
       line-height: calc(16 * var(--u));
+    }
+
+    /* A line's stamp is its time alone, as on a phone, and an error's its level too. */
+    .stamp i {
+      display: none;
+    }
+
+    .error .level {
+      display: inline;
     }
 
     .prompt {

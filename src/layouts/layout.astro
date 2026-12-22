@@ -101,6 +101,13 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
   </head>
   <body class="flex min-h-dvh flex-col">
     {/*
+     * Cloudflare writes every email address in a page over with
+     * "[email protected]", which only a script of its own turns back, so
+     * without that the Terms named no address to write to. Between these
+     * two comments it leaves them as they are.
+     */}
+    <!--email_off-->
+    {/*
      * The fonts are in the stylesheet (astro.config.mjs), and this has the
      * browser unpack them while it reads the rest of the page. It would
      * otherwise begin on each where a line first uses it, and could draw
@@ -121,6 +128,7 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
       <slot />
     </main>
     <Footer />
+    <!--/email_off-->
     <span id="end" hidden></span>
   </body>
 </html>
