@@ -31,7 +31,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 - Our prices include VAT where it applies, so you pay the price shown, wherever you are.
 - When you change size, the difference is counted for the days left in the month. For a larger size you pay it. For a smaller one it comes back as credit, which is taken off what you pay next.
 - If a payment fails, we tell you by email, and you can pay it in the Client Portal. If an invoice is still unpaid 7 days after its due date, we may suspend the service. If it is still unpaid 14 days after that, we may end the service and, as section 6 says, delete its data.
-- We may change our prices. We will give you at least 30 days' notice by email before a change affects a service you already have, and you may cancel before it takes effect.
+- We may change our prices. For a service you already have, a higher price counts only once you agree to it. We ask you by email at least 30 days before it would begin. Until you agree, you pay the price you had. If you do not agree, we may end the service, as section 11 says.
 - If a payment is taken back through your bank or PayPal, we write to you. If you do not answer, we may suspend the service until that is settled.
 
 ## 5. Refunds
@@ -42,7 +42,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 You do either yourself, on the server's page in the Client Portal. It takes a withdrawal until the 20th day after the order, so a weekend or a holiday at the end never cuts your 14 days short. To withdraw, you can also write to [legal@quack.host](mailto:legal@quack.host): [section 17](#17-right-of-withdrawal) has the law's own words on it, and a form, and [section 18](#18-for-consumers-in-the-uk) is for the UK. The money comes back the way you paid, within 14 days.
 
-Outside those two cases, and unless section 3, 11 or 13 says otherwise, time you have already paid for is not refunded, but you can cancel at any time.
+Outside those two cases, and unless section 3, 11, 13 or 20 says otherwise, time you have already paid for is not refunded, but you can cancel at any time.
 
 Nothing in these terms limits rights that the law gives you and that cannot be waived.
 
@@ -52,7 +52,7 @@ Nothing in these terms limits rights that the law gives you and that cannot be w
 - After you cancel, the service runs until the end of the period you have paid for, and does not renew. If a renewal is unpaid when you cancel, the service ends at once, and you owe nothing for it.
 - If you ask us to end it on a later day instead, it renews as before until that day, and ends when the period paid for then is over. A renewal that is unpaid when you cancel is then still to pay.
 - Twice a year we remind you by email that the service runs, and how to cancel.
-- We keep server files and backups for 7 days after a service ends, then delete them. Until then you can download them from QuackPlane, or ask us for them, at no cost.
+- We keep server files and backups for 7 days after a service ends, then delete them. Until then you can download them from QuackPlane, or ask us for them, at no cost. If you are moving to another host, tell us, and we keep them for 30 days: [section 19](#19-moving-to-another-host).
 
 ## 7. Acceptable use
 
@@ -104,8 +104,9 @@ Storage is for what your server runs, not for files or backups from other machin
 ## 11. Suspension and termination
 
 - We may suspend or end a service for non-payment (section 4), for a breach of these terms (section 7), or where the law requires it.
-- We may stop offering a service altogether with at least 30 days' notice, refunding any time you have paid for and not used.
-- When a service ends for any reason, section 6 applies to its data.
+- We may stop offering a service altogether with at least 30 days' notice by email, refunding any time you have paid for and not used.
+- If you have not agreed to a new price (section 4), we may end the service on the last day of a month you have paid for, with at least 30 days' notice by email.
+- When a service ends for any reason, section 6 applies to its data. If we end it because we stop offering it, or over a new price, we take one more backup as it ends, with its files and databases in it, and keep its backups for 30 days.
 
 ## 12. Trademarks
 
@@ -121,7 +122,7 @@ Storage is for what your server runs, not for files or backups from other machin
 
 ## 14. Changes to these terms
 
-We may update these terms. We will post the new version on this page with a new date and, for changes that materially affect you, give at least 30 days' notice by email. If you do not agree to a change, you may cancel before it takes effect.
+We may update these terms, to follow the law, to fit what we offer, or to say something more clearly. We will post the new version on this page with a new date and, for changes that materially affect you, give at least 30 days' notice by email. If you do not agree to a change, you may cancel before it takes effect. A higher price always needs your agreement (section 4).
 
 ## 15. Governing law
 
@@ -175,7 +176,7 @@ UK law has us give you all of this together before you order. It is the full pre
 
 **It renews until you cancel.** The contract goes on each month, and you pay for each month, until you cancel. We remind you of that by email twice a year, 7 to 14 days before it renews, with the price and how to cancel.
 
-**How the price can change.** We can change it with at least 30 days' notice by email, and you can cancel before the change takes effect. If you choose another size, you pay the price of that size.
+**How the price can change.** It goes up only if you agree. We ask you by email at least 30 days before a higher price would begin. Until you agree, you pay the price you had. If you do not agree, we can end the contract on the last day of a month you have paid for, with at least 30 days' notice by email. If you choose another size, you pay the price of that size.
 
 **How to cancel.** On any day, with no notice, on the server's page at client.quack.host. You can also tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). The server runs until the end of the month you have paid for, and you pay nothing more. If a renewal is unpaid when you cancel, the server ends at once, and you owe nothing for it. If you ask for a later day instead, the server renews until that day and ends when the month paid for then is over, and you pay for those months, an unpaid one included.
 
@@ -186,3 +187,41 @@ UK law has us give you all of this together before you order. It is the full pre
 **If something is wrong.** Tell us in the Client Portal, where we answer within a day, or at [legal@quack.host](mailto:legal@quack.host), and we put it right. If we cannot agree, you can ask [Forbrukertilsynet](https://www.forbrukertilsynet.no/english), the Norwegian Consumer Authority, to mediate, in Norwegian and for a small fee, or go to your local courts.
 
 **Your rights.** Under Part 1 of the Consumer Rights Act 2015, we must provide the service with reasonable care and skill, and as we described it. If we do not, you can ask us to do it again and, if we cannot, for a lower price.
+
+## 19. Moving to another host
+
+You can move to another host, or to a machine of your own, whenever you like and wherever you live. We charge nothing for it, and you do not have to give notice. The EU's Data Act, Article 25, asks for what follows, and we promise it to everyone.
+
+**Tell us.** Write to us in the Client Portal or at [legal@quack.host](mailto:legal@quack.host). Say which server it is, and which host it moves to, or that it moves to a machine of your own. From then you have 30 days to move it. You can make that longer once, by as much as you need.
+
+**While you move.** Your server runs on as before, at its usual price and as well protected. We help you, and anyone who moves it for you, with what you need to know, and tell you of anything we know of that could interrupt it. If 30 days is too short for a technical reason, we tell you why within 14 working days, and how long it takes instead, at most seven months.
+
+**What you can take.** All of this:
+
+- Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP, unless the server is suspended or has ended.
+- Each of its backups: on Backups in QuackPlane, the whole server as one .zip file.
+- Each of its databases: ask us, and we send it to you as an .sql file, which MariaDB and MySQL read.
+- What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff and activity: ask us, and we send it to you as a .json file.
+
+The files are in the formats your game and its plugins write. We keep this list up to date here.
+
+**What stays with us.** What shows how QuackPlane works, and how it and our machines are kept secure. The server's address stays too, so give your players the new one.
+
+**When it has moved.** Tell us, and the contract ends: at once, or on the last day you have paid for, as you choose. What you have paid is not paid back, except as section 5 says. We confirm by email that it has ended, keep its files and backups for 30 days from then, and then delete them all. Until you tell us, the server runs on and renews as before.
+
+**If you want it deleted instead.** Tell us, and we end the server, delete all of it, and confirm that by email.
+
+Which country's law your data is under, and what we do if an authority in another country asks for it, is in [section 5 of our Privacy Policy](https://quack.host/privacy-policy/#5-where-your-data-is-kept).
+
+## 20. Your players' data
+
+Your server keeps data about the people who use it: their names and IDs in the game, their IP addresses, what they write and build, and whatever else your mods, plugins and other software record. You decide what it keeps and why, so you are the controller of that data, and we are your processor. This section is the agreement between us that Article 28 of the GDPR asks for, in the EU and the UK. It holds for as long as we keep that data.
+
+- **What we do with it.** We store it, back it up, protect it and pass it on, as needed to run your server. We act only on your instructions, which are these terms and what you do in QuackPlane, including where that sends data out of the EEA or the UK. If a law of the EU, the EEA or the UK has us do something else, we tell you first, unless it forbids that. If we think an instruction breaks the law, we tell you at once.
+- **What you do.** You see to it that you may keep what your server records, and you tell your players what it is.
+- **Who sees it.** Only those of us who need to, and they are bound to keep it to themselves.
+- **How it is protected.** As Article 32 of the GDPR asks. [Section 10 of our Privacy Policy](https://quack.host/privacy-policy/#10-security) says how.
+- **Who helps us.** The companies in [section 4 of our Privacy Policy](https://quack.host/privacy-policy/#4-who-we-share-it-with) that run, protect and back up servers and QuackPlane. Each is bound to protect the data as we are, and we answer to you for what it does. We email you before we add or replace one, 30 days before where we can. If you do not agree, you can end the service, and we pay back the time you have not used.
+- **What we help you with.** If a player asks you for their data, or to have it corrected or deleted, and you cannot do it yourself in QuackPlane, we help you. If there is a breach, we tell you as soon as we know of it, with what you need to tell others. We also help you with the rest of what Articles 32 to 36 ask of you.
+- **At the end.** You can take all of it with you ([section 19](#19-moving-to-another-host)). We delete it with the server's files ([section 6](#6-canceling)), or sooner if you ask.
+- **Checking us.** Ask, and we show you what you need to see that we keep to this. You can also inspect it, or send someone to, at a time we agree on.

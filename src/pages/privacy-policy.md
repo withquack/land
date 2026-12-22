@@ -11,7 +11,7 @@ This policy explains what personal data QuackHost ("we", "us") collects when you
 
 QuackHost is responsible for the personal data described here. QuackHost is an independent hosting service and is not a registered company. For anything about your data, write to [legal@quack.host](mailto:legal@quack.host).
 
-When you run a server with us, you decide who uses it and what your mods, plugins and other software record about them. For that data you are the controller, and we act on your instructions as a processor. If you need a data processing agreement for it, ask us at the address above.
+When you run a server with us, you decide who uses it and what your mods, plugins and other software record about them. For that data you are the controller, and we act on your instructions as a processor. [Section 20 of our Terms](/terms-of-service/#20-your-players-data) is the agreement between us for it.
 
 ## 2. What we collect
 
@@ -72,10 +72,12 @@ We report what sexually abuses or exploits a child to the police, with what we k
 
 Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them.
 
+**Whose law it is under.** What is on your server is in the Netherlands, so it is under Dutch law. Your account, the Client Portal and QuackPlane are in Germany, so they are under German law. We are in Norway, and answer to its law too. If a court or an authority outside the EEA asks us for what we keep, we hand it over only where EU and Norwegian law let us, such as under an agreement between the countries on legal assistance, and no more than we have to. We tell you first, unless the law forbids it. The backups of your server are encrypted with a key that the company storing them does not have.
+
 ## 6. How long we keep it
 
 - Account details: until you delete your account, which you can do yourself at login.quack.host.
-- Server files and backups: until 7 days after the service ends.
+- Server files and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
 - Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs, and changes to how you log in: up to 90 days.
