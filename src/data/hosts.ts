@@ -71,7 +71,7 @@ export const hosts: Host[] = [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
       {
         term: "Customize with",
-        detail: "Plugins on Paper or Spigot; mods on Fabric, NeoForge or Forge",
+        detail: "Plugins for Paper or Spigot; mods on Fabric, NeoForge or Forge",
       },
     ],
     guides: [

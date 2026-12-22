@@ -1,16 +1,18 @@
 ---
 import Layout from "../layouts/layout.astro";
 import Button from "../components/button.astro";
+import CheckList from "../components/check-list.astro";
 import Field from "../components/field.astro";
 import Lead from "../components/lead.astro";
 import { hosts } from "../data/hosts";
 import { formatPrice, priceOf, smallest, storageOf, tiers } from "../data/plans";
 import { site } from "../data/site";
-import { honeypot, movingLength, questions, regions, words } from "../data/waitlist";
+import { honeypot, movingLength, questions, reasons, regions, words } from "../data/waitlist";
 
 /*
- * Where every order button leads until the Client Portal opens. It asks
- * five things, the fourth optional, says why above them, and sends them to the function at
+ * Where every order button and every ad leads until the Client Portal
+ * opens. It says why to join, asks five things, the fourth optional, says
+ * why it asks above them, and sends them to the function at
  * /api/waitlist (functions/api/waitlist.ts), which keeps them in D1; the
  * questions and every word said about them are in src/data/waitlist.ts.
  *
@@ -123,6 +125,8 @@ const behave = `(function () {
 
   <section>
     <div class="shell pb-12 pt-8 lg:pb-20">
+      <CheckList items={reasons} class="mb-12 max-w-[44rem]" />
+
       <form
         id="waitlist"
         action="/api/waitlist"
@@ -194,7 +198,7 @@ const behave = `(function () {
         <Field
           name="moving"
           label="The host you’re moving from (optional)"
-          hint="Write its name, and we move your server from it for you, free, once we open."
+          hint="Write its name, and we move your server once we open."
           autocomplete="off"
           maxlength={movingLength}
         />

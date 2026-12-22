@@ -13,7 +13,13 @@ import Section from "../components/section.astro";
 import { faqs } from "../data/faq";
 import { hosts } from "../data/hosts";
 import { cities, lightBars, noticeOf, zones } from "../data/ping";
-import { formatPrice, pricePerGb, priceOf, smallest } from "../data/plans";
+import {
+  backupsLine,
+  formatPrice,
+  pricePerGb,
+  priceOf,
+  smallest,
+} from "../data/plans";
 import {
   hardwareLine,
   links,
@@ -225,8 +231,7 @@ const pingScript = `(function () {
       </Box>
 
       <Box title="Secured by off-site backups" tone="magenta" art="backups">
-        Schedule backups or take one by hand. Every backup is stored off-site,
-        so your worlds are safe even if our data center goes down.
+        {backupsLine}
       </Box>
 
       <Box title="An address of your own" tone="cyan" art="address">

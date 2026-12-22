@@ -87,6 +87,16 @@ export const formatPrice = (amount: number) =>
   }).format(amount);
 
 /**
+ * How a server is backed up: by itself every night, each backup kept for
+ * this many nights, and this many more its owner can take by hand. The
+ * Terms of Service say it in words of their own.
+ */
+export const backups = { nights: 14, byHand: 5 };
+
+/** The same in words, for the home page and Pricing. */
+export const backupsLine = `One every night, kept for ${backups.nights} nights, and up to ${backups.byHand} more you take by hand. All are stored off-site, so your worlds are safe even if our data center goes down.`;
+
+/**
  * Included with every server, whatever its size, and already in the
  * price. Each row repeats something the rest of the site promises.
  */
@@ -115,8 +125,7 @@ export const included: Inclusion[] = [
   },
   {
     name: "Off-site backups",
-    detail:
-      "One every night, kept for 14 nights, and up to 5 more you take by hand. All are stored off-site, so your worlds are safe even if our data center goes down.",
+    detail: backupsLine,
   },
   {
     name: "Restore any backup",
@@ -139,7 +148,8 @@ export const included: Inclusion[] = [
       "Give friends and moderators their own access, without sharing your login.",
   },
   {
-    name: "Help moving in",
-    detail: "We help you migrate your server to QuackHost for free.",
+    name: "Moving in",
+    detail:
+      "We move your server from your old host for you: worlds, plugins, mods and settings.",
   },
 ];

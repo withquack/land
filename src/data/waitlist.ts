@@ -16,7 +16,19 @@
  * link the person came by (refOf).
  */
 import { hosts } from "./hosts";
-import { sizes } from "./plans";
+import { backups, formatPrice, pricePerGb, sizes } from "./plans";
+
+/**
+ * Why join, said above the questions: what the ads that lead here promise,
+ * each true from the day QuackHost opens (design's Plan, "Find out what
+ * brings sign-ups").
+ */
+export const reasons = [
+  "We move your server from your old host for you, free",
+  "An address of your own, which Minecraft players type with no port",
+  `An off-site backup every night, kept for ${backups.nights} nights`,
+  `${formatPrice(pricePerGb)} per GiB of memory a month, VAT included, with nothing added at checkout`,
+];
 
 /** Where most of a server's players are. */
 export const regions = [
