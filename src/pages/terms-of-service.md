@@ -38,7 +38,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 **Your first order.** If you are not happy with it, you can have all of your money back within 72 hours of placing it. This applies once per customer, wherever you live.
 
-**14 days to withdraw.** If you are a consumer in the EU, EEA or UK, you also have a legal right to withdraw from an order within 14 days. You ask us at the order to set the server up straight away, so if you withdraw, we keep the price of the days it has run, each day begun counted, and pay back the rest. On a first order within its 72 hours, we pay back all of it. A server you bring back and a larger size each have 14 days of their own, from the day you pay.
+**14 days to withdraw.** If you are a consumer in the EU, EEA or UK, you also have a legal right to withdraw from an order within 14 days. You ask us at the order to set the server up straight away, so if you withdraw, we keep the price of the full days it has run, 24 hours each, and pay back the rest. On a first order within its 72 hours, we pay back all of it. A server you bring back and a larger size each have 14 days of their own, from the day you pay.
 
 You do either yourself, on the server's page in the Client Portal. It takes a withdrawal until the 20th day after the order, so a weekend or a holiday at the end never cuts your 14 days short. To withdraw, you can also write to [legal@quack.host](mailto:legal@quack.host): [section 17](#17-right-of-withdrawal) has the law's own words on it, and a form, and [section 18](#18-for-consumers-in-the-uk) is for the UK. The money comes back the way you paid, within 14 days.
 
@@ -180,7 +180,7 @@ UK law has us give you all of this together before you order. It is the full pre
 
 **Your first 14 days.** You can withdraw from the contract for any reason, from the day you order until the end of the 14th day after it. The law calls this canceling in the initial cooling-off period. Do it on the server's page, under "Withdraw from the contract", which takes it until the 20th day, or tell us clearly in any other way, such as by email to [legal@quack.host](mailto:legal@quack.host). A server you bring back and a larger size each have 14 days of their own, from the day you pay.
 
-**What comes back.** What you paid, less the price of the days the server has run, each day begun counted, as you asked us at the order to set it up straight away. On a first order, within 72 hours of placing it, all of it comes back. It comes the way you paid, within 14 days. The server ends at once, and we keep its files for 7 days. If you withdraw from a larger size alone, the server runs on at the size it had.
+**What comes back.** What you paid, less the price of the full days the server has run, 24 hours each, as you asked us at the order to set it up straight away. On a first order, within 72 hours of placing it, all of it comes back. It comes the way you paid, within 14 days. The server ends at once, and we keep its files for 7 days. If you withdraw from a larger size alone, the server runs on at the size it had.
 
 **If something is wrong.** Tell us in the Client Portal, where we answer within a day, or at [legal@quack.host](mailto:legal@quack.host), and we put it right. If we cannot agree, you can ask [Forbrukertilsynet](https://www.forbrukertilsynet.no/english), the Norwegian Consumer Authority, to mediate, in Norwegian and for a small fee, or go to your local courts.
 
