@@ -146,6 +146,11 @@ export const hosts: Host[] = [
         "Update to a new Minecraft version, or go back to an older one",
         "minecraft/java-edition/version",
       ),
+      guide(
+        "Fixing a Crashed Server",
+        "Find out why your server crashed or won't start, and put it right",
+        "minecraft/java-edition/crashes",
+      ),
     ],
     startRam: 4,
     sizing:
