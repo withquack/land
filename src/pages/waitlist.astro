@@ -35,7 +35,8 @@ import { honeypot, movingLength, offer, questions, regions, words } from "../dat
  * page, empty, from the first frame, and a fault is said in place of its
  * answer's hint, on a line kept for it, so nothing moves. Without
  * JavaScript the browser sends the form, and the function answers with
- * this page, the same words in the same places.
+ * this page, the same words in the same places, opened at the line under
+ * the button, as the form's address says.
  */
 const from = formatPrice(priceOf(smallest));
 
@@ -85,16 +86,14 @@ const behave = `(function () {
   // which spoke of what was sent.
   form.addEventListener("input", function (event) {
     if (questions.indexOf(event.target.name) !== -1) mark(event.target.name, "");
-    if (!button.disabled) say("", false);
+    if (!button.hasAttribute("aria-disabled")) say("", false);
   });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (button.disabled) return;
-    // A button out of use loses the focus, so a reader using keys would
-    // start again from the top: it gets it back with the answer.
-    var pressed = document.activeElement === button;
-    button.disabled = true;
+    if (button.hasAttribute("aria-disabled")) return;
+    // Not disabled, which would take the focus from a reader using keys.
+    button.setAttribute("aria-disabled", "true");
     var slow = setTimeout(function () { say(words.sending, false); }, 1000);
     var waiting = new AbortController();
     var late = setTimeout(function () { waiting.abort(); }, 10000);
@@ -112,8 +111,7 @@ const behave = `(function () {
         clearTimeout(late);
         questions.forEach(function (name) { mark(name, result.faults[name]); });
         say(result.answer, !result.joined);
-        button.disabled = false;
-        if (pressed && document.activeElement === document.body) button.focus({ preventScroll: true });
+        button.removeAttribute("aria-disabled");
       });
   });
 })();`;
@@ -142,7 +140,7 @@ const behave = `(function () {
 
       <form
         id="waitlist"
-        action="/api/waitlist"
+        action="/api/waitlist#waitlist-answer"
         method="post"
         novalidate
         class="flex max-w-[34rem] flex-col gap-12"
@@ -247,7 +245,8 @@ const behave = `(function () {
           <p
             id="waitlist-answer"
             role="status"
-            class="mt-4 min-h-10 text-pretty type-body-01 text-secondary"
+            tabindex="-1"
+            class="mt-4 min-h-10 scroll-mt-24 text-pretty type-body-01 text-secondary focus:outline-none"
           ></p>
         </div>
       </form>

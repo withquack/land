@@ -63,8 +63,7 @@ async function work(what: (tools: Tools) => Promise<void>) {
     return;
   }
   working = true;
-  const focused = document.activeElement;
-  for (const button of buttons) button.disabled = true;
+  for (const button of buttons) button.setAttribute("aria-disabled", "true");
   let read: Tools | undefined;
   try {
     read = await tools();
@@ -77,13 +76,20 @@ async function work(what: (tools: Tools) => Promise<void>) {
     else say(known ? (error as Error).message : "Your browser could not read it. If the world is open in Minecraft, close it there, and choose it again.", true);
     if (!known && !closed) console.error(error);
   }
-  for (const button of buttons) button.disabled = false;
-  if (focused instanceof HTMLElement && document.activeElement === document.body) focused.focus({ preventScroll: true });
+  for (const button of buttons) button.removeAttribute("aria-disabled");
   working = false;
   const waits = next;
   next = undefined;
   if (waits) await work(waits);
 }
+
+// Out of use, a button is not disabled, which would take the focus from a reader using keys: pressed by one, it does nothing.
+const idle = (event: MouseEvent) => {
+  if (!working || !(event.target as Element).closest("button")) return;
+  event.preventDefault();
+  event.stopPropagation();
+};
+page.addEventListener("click", idle, { capture: true });
 
 /** Lets the page be drawn as it stands, so what was just said is read before the work begins. */
 const drawnFirst = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done)));

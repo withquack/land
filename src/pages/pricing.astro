@@ -49,7 +49,7 @@ const stackFor = (ram: number) =>
  * fill when pointed at or focused.
  */
 const sizeButton =
-  "group flex h-full items-center justify-between gap-4 px-4 text-base transition-colors duration-70 ease-productive hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black focus-visible:-outline-offset-2 focus-visible:shadow-[inset_0_0_0_3px_#161616]";
+  "group flex h-full items-center justify-between gap-3 px-4 text-base transition-colors duration-70 ease-productive hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black focus-visible:-outline-offset-2 focus-visible:shadow-[inset_0_0_0_3px_#161616]";
 
 /*
  * The tables, as the terms' tables and design's Table draw them: a hairline
@@ -135,7 +135,7 @@ const billing: { title: string; text: string; tone: Tone }[] = [
 
                 <ul
                   aria-labelledby={`tier-${index}`}
-                  class="sizes mt-auto pt-8"
+                  class="sizes @container mt-auto pt-8"
                 >
                   {tier.sizes.map((ram, n) => (
                     <li>
@@ -160,9 +160,10 @@ const billing: { title: string; text: string; tone: Tone }[] = [
                           </span>
                         </span>
                         <span class="flex items-center gap-4">
-                          <span>
+                          {/* In a narrow tile, on a small phone or where three stand side by side, "a month" goes under the price, as the storage does under the size. */}
+                          <span class="@max-[18rem]:text-right">
                             {formatPrice(priceOf(ram))}{" "}
-                            <span class="type-label-02 opacity-70">
+                            <span class="type-label-02 opacity-70 @max-[18rem]:mt-1 @max-[18rem]:block">
                               a month
                             </span>
                           </span>
@@ -224,6 +225,8 @@ const billing: { title: string; text: string; tone: Tone }[] = [
               </span>
             </th>
             <td class:list={[cell, "mt-1 block pl-16 md:mt-0 md:pb-4 md:pt-line-4 md:align-middle md:in-[tr:last-child]:pb-line-4"]}>
+              {/* On a phone the column's name is not in sight, so the cell says it. */}
+              <span class="md:hidden">Start with </span>
               {host.startRam} GiB
             </td>
             <td class:list={[cell, "block text-pretty pl-16 text-secondary md:pb-4 md:pt-line-4 md:align-middle md:in-[tr:last-child]:pb-line-4"]}>

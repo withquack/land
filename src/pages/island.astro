@@ -80,10 +80,11 @@ const hour = `(function () {
   <section id="island" aria-label="Your island" class="group/island">
     <div class="shell grid-16 gap-y-10 pb-12 pt-8 lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pb-20">
       <div class="col-span-full lg:col-span-5 lg:row-start-1 lg:pr-4">
-        <div class="island-needs-js">
+        {/* Each column's width is a multiple of 4px, so all that stands in it ends on one edge, on a whole pixel at 125%. */}
+        <div class="island-needs-js w-[round(down,100%,4px)]">
           <div class="flex flex-col gap-4">
-            <Button id="choose-folder" type="button" class="w-[round(down,100%,4px)] pointer-coarse:hidden">Choose a world folder</Button>
-            <Button id="choose-file" type="button" variant="tertiary" class="w-[round(down,100%,4px)]">Choose a zip or a backup</Button>
+            <Button id="choose-folder" type="button" class="pointer-coarse:hidden">Choose a world folder</Button>
+            <Button id="choose-file" type="button" variant="tertiary">Choose a zip or a backup</Button>
           </div>
           <input id="folder" type="file" {...{ webkitdirectory: true }} multiple hidden aria-hidden="true" tabindex="-1" />
           <input id="file" type="file" accept=".zip,.gz,.tgz,.tar,.mcworld" hidden aria-hidden="true" tabindex="-1" />
@@ -120,14 +121,14 @@ const hour = `(function () {
           </div>
           <figcaption id="caption" class="mt-4 text-pretty text-secondary">An example, from a world of our own.</figcaption>
         </figure>
-        <div class="mt-6 hidden flex-col gap-4 group-data-[drawn]/island:flex md:flex-row md:items-center">
+        <div class="mt-6 hidden w-[round(down,100%,4px)] flex-col gap-4 group-data-[drawn]/island:flex md:flex-row md:items-center">
           <Button id="save" type="button" class="md:w-64">Save the picture</Button>
           <Button id="copy" type="button" variant="tertiary" class="md:w-64">Copy it</Button>
           <p id="kept" role="status" class="min-h-6 text-secondary"></p>
         </div>
       </div>
 
-      <form id="choices" novalidate class="col-span-full hidden flex-col gap-8 group-data-[drawn]/island:flex lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:pr-4">
+      <form id="choices" novalidate class="col-span-full hidden w-[round(down,100%,4px)] flex-col gap-8 group-data-[drawn]/island:flex lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:pr-4">
         <fieldset class="min-w-0">
           <legend class="type-label-01 text-secondary">Where</legend>
           <div id="spots" class="mt-2"></div>
@@ -151,7 +152,7 @@ const hour = `(function () {
           <p id="spot-note" data-hint="Another spot: Minecraft shows x and z when you press F3." class="mt-2 min-h-4 type-label-01 text-helper">
             Another spot: Minecraft shows x and z when you press F3.
           </p>
-          <Button type="submit" variant="tertiary" class="mt-4 w-[round(down,100%,4px)]">Draw that spot</Button>
+          <Button type="submit" variant="tertiary" class="mt-4 w-full">Draw that spot</Button>
         </fieldset>
         <fieldset class="min-w-0">
           <legend class="type-label-01 text-secondary">How much of it</legend>
@@ -213,13 +214,13 @@ const hour = `(function () {
 
   /* Where a finger points, a zip or a backup is the one thing to choose, so its button is the orange one, as button.astro draws it. */
   @media (pointer: coarse) {
-    #choose-file:not(:disabled) {
+    #choose-file:not([aria-disabled]) {
       border-color: transparent;
       background-color: var(--color-brand);
       color: var(--color-black);
     }
 
-    #choose-file:not(:disabled):active {
+    #choose-file:not([aria-disabled]):active {
       background-color: var(--color-brand-active);
     }
 
