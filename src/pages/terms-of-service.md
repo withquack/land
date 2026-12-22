@@ -32,7 +32,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 - When you change size, the difference is counted for the days left in the month. For a larger size you pay it. For a smaller one it comes back as credit, which is taken off what you pay next.
 - If a payment fails, we tell you by email, and you can pay it in the Client Portal. If an invoice is still unpaid 7 days after its due date, we may suspend the service. If it is still unpaid 14 days after that, we may end the service and, as section 6 says, delete its data.
 - We may change our prices. We will give you at least 30 days' notice by email before a change affects a service you already have, and you may cancel before it takes effect.
-- If you raise a chargeback or payment dispute without contacting us first, we may suspend the service while it is resolved.
+- If a payment is taken back through your bank or PayPal, we write to you. If you do not answer, we may suspend the service until that is settled.
 
 ## 5. Refunds
 
@@ -42,14 +42,15 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 You do either yourself, on the server's page in the Client Portal. It takes a withdrawal until the 20th day after the order, so a weekend or a holiday at the end never cuts your 14 days short. To withdraw, you can also write to [legal@quack.host](mailto:legal@quack.host): [section 17](#17-right-of-withdrawal) has the law's own words on it, and a form, and [section 18](#18-for-consumers-in-the-uk) is for the UK. The money comes back the way you paid, within 14 days.
 
-Outside those two cases, and unless section 3 or 11 says otherwise, time you have already paid for is not refunded, but you can cancel at any time.
+Outside those two cases, and unless section 3, 11 or 13 says otherwise, time you have already paid for is not refunded, but you can cancel at any time.
 
 Nothing in these terms limits rights that the law gives you and that cannot be waived.
 
 ## 6. Canceling
 
-- There is no minimum term. You can cancel at any time, on the server's page in the Client Portal, at client.quack.host.
+- There is no minimum term. You can cancel at any time, on the server's page in the Client Portal, at client.quack.host. You can also tell us by email, at [legal@quack.host](mailto:legal@quack.host).
 - After you cancel, the service runs until the end of the period you have paid for, and does not renew.
+- Twice a year we remind you by email that the service runs, and how to cancel.
 - We keep server files and backups for 7 days after a service ends, then delete them. Until then you can download them from QuackPlane, or ask us for them, at no cost.
 
 ## 7. Acceptable use
@@ -99,9 +100,9 @@ Storage is for what your server runs, not for files or backups from other machin
 ## 13. Our liability
 
 - We provide the services with reasonable skill and care. Beyond that, and as far as the law allows, the services are provided "as is", without a guarantee that they will be uninterrupted or free of errors.
-- If you are a consumer, the law guarantees that the service is as agreed for as long as we provide it to you. If something is wrong with it, tell us in the Client Portal or at [legal@quack.host](mailto:legal@quack.host), and we put it right. If we cannot, the law gives you the right to a lower price, or to end the contract and be paid back.
-- As far as the law allows, we are not liable for loss of profits, revenue, data or goodwill, or for indirect or consequential loss.
-- As far as the law allows, our total liability to you for any claim connected with a service is limited to the fees you paid for that service in the 12 months before the claim arose.
+- If you are a consumer, the law guarantees that the service is as agreed for as long as we provide it to you. If something is wrong with it, tell us in the Client Portal or at [legal@quack.host](mailto:legal@quack.host), and we put it right. If we cannot, the law gives you the right to a lower price, or to end the contract and be paid back. You can also claim compensation for what you lost by it.
+- If you are not a consumer, we are not liable for loss of profits, revenue, data or goodwill, or for indirect or consequential loss.
+- If you are not a consumer, our total liability to you for any claim connected with a service is limited to the fees you paid for that service in the 12 months before the claim arose.
 - Nothing in these terms limits liability that cannot be limited by law, including liability for fraud, for death or personal injury caused by negligence, or your statutory rights as a consumer.
 
 ## 14. Changes to these terms

@@ -27,7 +27,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Room for your order.** If we have no room for the server you want, and you leave your email address: we write to it once, when we have, and then delete it.
 
-**Join pages.** If you ask to join someone's server on its join page: your name in the game, and your note, if you write one. Whoever runs the server reads both in QuackPlane, and its owner gets your name by email, never the note.
+**Join pages.** If you ask to join someone's server on its join page: your name in the game, and your note, if you write one. Whoever runs the server reads both in QuackPlane, and its owner gets your name by email, never the note. So that nobody sends asks over and over, we count how many come from each connection in an hour, by its IP address, in memory only.
 
 **The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, the host you are moving from, if you write one, the country your connection comes from, which Cloudflare tells us from your IP address, and the code of the link you came by, if it had one (such as ?ref=some-plugin), which says which banner, creator or post brought you. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
 
@@ -38,7 +38,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | What we do                                                                            | Legal basis under the GDPR                                  |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Provide your account and servers, take payment and answer support requests            | Performing our contract with you                            |
-| Keep the service secure, prevent abuse and fraud, measure how the website is used, and pass on what a player asks on a join page | Our legitimate interest in running a safe, reliable service |
+| Keep the service secure, prevent abuse and fraud, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
+| Pass on what you ask on a join page to whoever runs the server | The legitimate interest you and the server's owner have in getting you in |
 | Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
 | Send news, offers or word that there is room for your order, if you asked for it      | Your consent, which you can withdraw at any time            |
 | Keep the waitlist: write to you once, when you can order, and learn from it which sizes to have ready, where to put our machines, what share of customers would pay EU or UK VAT, which hosts people would move from, and which links bring people | Your consent, given by joining, which you can withdraw at any time |
@@ -82,7 +83,7 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 
@@ -91,15 +92,21 @@ Depending on where you live, you have the right to:
 - see the personal data we hold about you and get a copy of it;
 - have inaccurate data corrected;
 - have your data deleted;
-- restrict or object to how we use it;
+- restrict how we use it;
 - receive your data in a portable format;
 - withdraw consent you have given.
 
 To use any of these rights, write to [legal@quack.host](mailto:legal@quack.host). We will reply within one month. You also have the right to complain to your own data protection authority, or to the Norwegian Data Protection Authority (Datatilsynet).
 
+**You can object.** Where we use your data for a legitimate interest (section 3), you can object at any time, for reasons of your own, and we stop unless we have a compelling reason not to. Write to [legal@quack.host](mailto:legal@quack.host).
+
 ## 9. Children
 
-Our services are not directed at children under 13, and anyone under 18 needs a parent or guardian to open the account. If you believe a child has given us personal data without one, contact us and we will delete it.
+Accounts, orders and the waitlist are for people who are 18 or over. If you are younger, a parent or guardian opens the account for you.
+
+Join pages are not made for children in particular, but players of any age may open one, so a join page asks for as little as it can: your name in the game, and a note only if you want to write one. Do not put your full name, address, school or phone number in it. Whoever runs the server reads what you send, we use it for nothing else, and we delete it after 7 days.
+
+If a child has sent us something you want gone sooner, or has opened an account without you, write to [legal@quack.host](mailto:legal@quack.host) and we delete it.
 
 ## 10. Security
 
