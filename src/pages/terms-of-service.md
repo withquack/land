@@ -30,7 +30,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 
 - Services are billed monthly, in advance, in the currency shown at checkout. A service renews each month, on the day of the month you ordered it, until you cancel, and we charge the card or PayPal account you pay with.
 - Our prices include VAT where it applies, so you pay the price shown, wherever you are.
-- When you change size, the difference is counted for the days left in the month. For a larger size you pay it. For a smaller one it comes back as credit, which is taken off what you pay next.
+- When you change size, the difference is counted for the days left in the month. For a larger size you pay it, and at least $0.50, however you pay. For a smaller one it comes back as credit, which is taken off what you pay next. If you leave, what is left of it stays on your account until you delete that, and is not paid out as money. If we end your last service, and not because you broke these terms, we pay it back.
 - If a payment fails, we tell you by email, and you can pay it in the Client Portal. If an invoice is still unpaid 7 days after its due date, we may suspend the service. If it is still unpaid 14 days after that, we may end the service and, as section 6 says, delete its data.
 - We may change our prices. For a service you already have, a higher price counts only once you agree to it. We ask you by email at least 30 days before it would begin. Until you agree, you pay the price you had. If you do not agree, we may end the service, as section 11 says.
 - If a payment is taken back through your bank or PayPal, we write to you. If you do not answer, we may suspend the service until that is settled.
