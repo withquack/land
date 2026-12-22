@@ -23,7 +23,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. We use these to keep the service secure and to deal with abuse and attacks.
 
-**Support messages.** What you send us in the Client Portal, by email or on Discord.
+**Support messages and reports.** What you send us in the Client Portal, by email or on Discord, and what you write to report something on a join page or a server.
 
 **Room for your order.** If we have no room for the server you want, and you leave your email address: we write to it once, when we have, and then delete it.
 
@@ -38,7 +38,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | What we do                                                                            | Legal basis under the GDPR                                  |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Provide your account and servers, take payment and answer support requests            | Performing our contract with you                            |
-| Keep the service secure, prevent abuse and fraud, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
+| Keep the service secure, prevent abuse and fraud, deal with reports, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
 | Pass on what you ask on a join page to whoever runs the server | The legitimate interest you and the server's owner have in getting you in |
 | Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
 | Send news, offers or word that there is room for your order, if you asked for it      | Your consent, which you can withdraw at any time            |
@@ -75,7 +75,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 - Server files and backups: until 7 days after the service ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs: up to 90 days.
-- Support messages: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
+- Support messages and reports: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
 - What you send on a join page: 7 days.
 - The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
 

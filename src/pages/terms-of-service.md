@@ -61,13 +61,26 @@ You may not use our services to:
 - attack, scan or disrupt other systems or networks, including denial-of-service attacks, or host tools made for that purpose;
 - distribute malware, run phishing pages or send spam or other bulk email;
 - mine cryptocurrency, or run open proxies, VPN or Tor exit nodes, or file-sharing nodes;
-- harass, threaten or exploit other people, or host content that sexualizes minors;
+- harass, bully, threaten or exploit other people, incite hatred or violence, or host content that sexualizes minors;
+- put pornography, or anything that encourages suicide, self-harm or an eating disorder or gives instructions for it, on a join page or in a note sent through one;
 - get around resource limits, or interfere with other customers' services;
 - resell or sublet the service without our written agreement.
 
+These rules hold for everyone who uses our services, players on a join page too.
+
 You must also follow the license terms of whatever you run. For a Minecraft server that includes the Minecraft End User License Agreement and Mojang's usage guidelines, including their rules on how servers may charge players.
 
-If we believe a service breaks these rules, we may suspend it, remove the content concerned, or end the service. Where we reasonably can, we will warn you first and give you the chance to fix the problem. In serious cases, such as illegal content or an attack in progress, we may act immediately. To report abuse of a QuackHost server, write to [legal@quack.host](mailto:legal@quack.host).
+If we believe a service breaks these rules, we may suspend it, remove the content concerned, or end the service. Where we reasonably can, we will warn you first and give you the chance to fix the problem. In serious cases, such as illegal content or an attack in progress, we may act immediately.
+
+### Reporting something
+
+If something on a join page, in a note sent through one, or on a server we host is illegal or breaks these rules, write to [legal@quack.host](mailto:legal@quack.host). Anyone can, without an account. Tell us what it is and where, with a link if you have one, why it should not be there, and that this is true as far as you know. If it is an intimate picture of you, or of someone you write for, say so. We write back that we have it.
+
+A person reads every report and decides, not software. Terrorist content, and anything that sexually abuses or exploits a child, comes down at once, an intimate picture shared without consent within 48 hours of the report, and anything else that is illegal or breaks these rules as soon as we have seen that it does.
+
+We tell you what we decided. If we can reach whoever it belonged to, and the law lets us, we tell them what we took down and why, but not who reported it, unless the reason cannot be given without that. If either of you thinks we got it wrong, or handled it badly, answer that email, and we look at it again. A complaint about an intimate picture goes first.
+
+If we take down or hide something of yours, or suspend or end your service, when these terms do not allow it, you can bring a claim against us for breach of contract.
 
 ## 8. Fair use of resources
 
@@ -117,7 +130,7 @@ If you have a complaint, tell us first, in the Client Portal or at [legal@quack.
 
 ## 16. Contact
 
-Questions about these terms: [legal@quack.host](mailto:legal@quack.host).
+Questions about these terms: [legal@quack.host](mailto:legal@quack.host). Authorities can write to us there too, in English or Norwegian.
 
 ## 17. Right of withdrawal
 
