@@ -19,6 +19,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits or your PayPal account's email address. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card or PayPal account is from and the IP address you ordered from.
 
+**What has paid for your servers.** For each card or PayPal account that has, we keep the day it first did, and an ID by which Stripe or PayPal knows the same one again. It is not the card's number, which cannot be worked out from it, and nothing can be paid with it. We use it only to tell that an account is yours if you have lost your phone and your backup codes, or if somebody else has changed its email address. You then enter that card, or log in at PayPal, from login.quack.host. The card is checked with its bank, and neither kept nor charged.
+
 **Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
 
 **Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. When you change how you log in, such as your email address, your password, a passkey or two-factor, we keep what changed and when, the browser and IP address it was done from, and the email address your account had until then, so that we can help if you are locked out or someone else got in. We use these to keep the service secure and to deal with abuse and attacks.
@@ -42,6 +44,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | Provide your account and servers, take payment, answer support requests and act when you cancel | Performing our contract with you                            |
 | Keep what you sent on the page "Cancel a contract", to show what was canceled and when | Our legitimate interest, and yours, in having proof of it |
 | Keep the service secure, prevent abuse and fraud, deal with reports, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
+| Keep which card or PayPal account has paid, to give an account back only to whoever it belongs to | Our legitimate interest, and yours, in nobody else getting into it |
 | Pass on what you ask on a join page to whoever runs the server | The legitimate interest you and the server's owner have in getting you in |
 | Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
 | Send news, offers or word that there is room for your order, if you asked for it      | Your consent, which you can withdraw at any time            |
@@ -57,8 +60,8 @@ We do not sell personal data. We share it only with the companies that help us r
 - Fly.io: runs login.quack.host and the join pages, in Frankfurt, and passes on what you send to the Client Portal and QuackPlane.
 - A hosting provider in Nuremberg, Germany: a second copy of what the Client Portal and QuackPlane hold, in case the first is lost.
 - Backblaze: the off-site backups of your server, encrypted before we send them, and backups of your account.
-- Stripe: card payments. It receives your card, name, email address and billing address, and the invoice's number and amount.
-- PayPal: payments with PayPal. It receives the invoice's number and amount, and what it is for: your server's name, its size and the days paid for.
+- Stripe: card payments. It receives your card, name, email address and billing address, and the invoice's number and amount. If you enter a card to get back into your account, it receives the card and asks its bank to confirm it.
+- PayPal: payments with PayPal. It receives the invoice's number and amount, and what it is for: your server's name, its size and the days paid for. If you log in with it to get back into your account, it tells us which PayPal account that is.
 - Resend: sending our emails.
 - Apple: iCloud Mail, where the emails you write to us arrive.
 - Mojang: the join page asks it whether the name of a player who wants to join a Java server exists.
@@ -76,7 +79,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 
 ## 6. How long we keep it
 
-- Account details: until you delete your account, which you can do yourself at login.quack.host.
+- Account details, and the ID of each card or PayPal account that has paid: until you delete your account, which you can do yourself at login.quack.host.
 - Server files and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
 - Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
@@ -90,7 +93,7 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, or enter one to get back into your account, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 

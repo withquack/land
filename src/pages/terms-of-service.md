@@ -16,6 +16,7 @@ QuackHost is an independent hosting service. It is not a registered company. You
 - You need an account to order a service. Give us accurate details and keep them up to date.
 - You must be at least 18 years old to open an account. If you are younger, a parent or guardian must open the account and accept these terms for you.
 - You are responsible for what happens under your account, including what the staff members you invite do with the access you give them. Keep your password to yourself; use staff accounts in QuackPlane instead of sharing your login.
+- If you turn on two-factor, keep the backup codes. If you lose them and your phone, only a card or PayPal account that has paid for your servers lets you back in: without it, we could not tell you from someone else.
 - Tell us straight away if you think someone else has got into your account.
 
 ## 3. Our services
