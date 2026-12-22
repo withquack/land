@@ -76,7 +76,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs, and changes to how you log in: up to 90 days.
 - Support messages and reports: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
-- What you send on a join page: 7 days.
+- What you send on a join page: 7 days, or, if someone has reported it, as long as the report.
 - The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
 
 Our own backups hold what we have deleted for up to 6 months more.
@@ -104,7 +104,7 @@ To use any of these rights, write to [legal@quack.host](mailto:legal@quack.host)
 
 Accounts, orders and the waitlist are for people who are 18 or over. If you are younger, a parent or guardian opens the account for you.
 
-Join pages are not made for children in particular, but players of any age may open one, so a join page asks for as little as it can: your name in the game, and a note only if you want to write one. Do not put your full name, address, school or phone number in it. Whoever runs the server reads what you send, we use it for nothing else, and we delete it after 7 days.
+Join pages are not made for children in particular, but players of any age may open one, so a join page asks for as little as it can: your name in the game, and a note only if you want to write one. Do not put your full name, address, school or phone number in it. Whoever runs the server reads what you send, we use it for nothing else, and we delete it after 7 days, unless someone has reported it.
 
 If a child has sent us something you want gone sooner, or has opened an account without you, write to [legal@quack.host](mailto:legal@quack.host) and we delete it.
 
