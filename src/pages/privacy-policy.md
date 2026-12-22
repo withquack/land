@@ -63,7 +63,7 @@ We do not sell personal data. We share it only with the companies that help us r
 - HetrixTools and New Relic: the uptime and load of our machines. We fetch their figures and Service Status shows our copy, so they receive nothing about you when you open the page. If a server seems to send spam or attacks, New Relic receives its ID.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
 
-We may also disclose data where the law requires it, or to establish or defend legal claims.
+We report what sexually abuses or exploits a child to the police, with what we know of who sent it. We may also disclose data where the law requires it, or to establish or defend legal claims.
 
 ## 5. Where your data is kept
 

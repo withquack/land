@@ -76,7 +76,7 @@ If we believe a service breaks these rules, we may suspend it, remove the conten
 
 If something on a join page, in a note sent through one, or on a server we host is illegal or breaks these rules, write to [legal@quack.host](mailto:legal@quack.host). Anyone can, without an account. Tell us what it is and where, with a link if you have one, why it should not be there, and that this is true as far as you know. If it is an intimate picture of you, or of someone you write for, say so. We write back that we have it.
 
-A person reads every report and decides, not software. Terrorist content, and anything that sexually abuses or exploits a child, comes down at once, an intimate picture shared without consent within 48 hours of the report, and anything else that is illegal or breaks these rules as soon as we have seen that it does.
+A person reads every report and decides, not software. Terrorist content, and anything that sexually abuses or exploits a child, comes down at once, an intimate picture shared without consent within 48 hours of the report, and anything else that is illegal or breaks these rules as soon as we have seen that it does. We report what sexually abuses or exploits a child to the police.
 
 We tell you what we decided. If we can reach whoever it belonged to, and the law lets us, we tell them what we took down and why, but not who reported it, unless the reason cannot be given without that. If either of you thinks we got it wrong, or handled it badly, answer that email, and we look at it again. A complaint about an intimate picture goes first.
 
