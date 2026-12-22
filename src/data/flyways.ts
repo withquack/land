@@ -5,7 +5,10 @@
  * visitor on, with a 302, to wherever people should land now, and counts
  * the click in D1 by the flyway's name alone, with nothing about who
  * followed it. Where every flyway leads is said once, in `landing`, so when
- * the waitlist goes it changes here, and no partner changes a banner.
+ * the waitlist goes it changes here, and no partner changes a banner. Its
+ * name goes along as the ref, wherever it leads: a page that isn't the
+ * waitlist hands it on, as /island/ does (src/scripts/island.ts), so a
+ * sign-up says which link brought it, by whatever way.
  *
  * A name is lowercase letters, digits and dashes, 32 at most, as the
  * waitlist's ref is (src/data/waitlist.ts, refOf), and is never the name of
@@ -23,20 +26,23 @@ export interface Flyway {
   name: string;
   /** Who it is for: the partner, creator or post it was handed to. */
   for: string;
-  /** Where it leads, if not where every flyway leads now (`landing`). */
+  /** The page it leads to, if not the one every flyway leads to now (`landing`). */
   to?: string;
 }
 
-/** Where every flyway leads now: the waitlist, with the flyway's name as its ref. */
-export const landing = (name: string) => `/waitlist/?ref=${name}`;
+/** Where every flyway leads now: the waitlist. */
+export const landing = "/waitlist/";
 
 export const flyways: Flyway[] = [
   { name: "reddit-feedthebeast", for: "Reddit's ads in r/feedthebeast" },
   { name: "reddit-valheim", for: "Reddit's ads in r/valheim" },
+  { name: "reddit-goldenage", for: "A post in r/GoldenAgeMinecraft", to: "/island/" },
+  { name: "reddit-minecraft", for: "A post in r/Minecraft", to: "/island/" },
+  { name: "minecraft-forum", for: "A thread in the Minecraft Forum's Minecraft Tools", to: "/island/" },
 ];
 
-/** Where a flyway leads. */
-export const destinationOf = (flyway: Flyway) => flyway.to ?? landing(flyway.name);
+/** Where a flyway leads, its name with it. */
+export const destinationOf = (flyway: Flyway) => `${flyway.to ?? landing}?ref=${flyway.name}`;
 
 /** Names no flyway may take besides the pages', which the build reads from what it built. */
 export const reserved = ["api", "banners"];

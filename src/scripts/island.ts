@@ -7,6 +7,7 @@
  */
 import type { Picture } from "../art/world";
 import type { Entry, Place, Spot, World } from "../art/world-files";
+import { flywayName } from "../data/flyways";
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const page = find("island");
@@ -294,3 +295,8 @@ copy.addEventListener(
     return "Copied. Paste it in a chat.";
   }),
 );
+
+// The code of the link that led here goes on to the waitlist with its reader, so a sign-up says which post brought it.
+const ref = new URLSearchParams(location.search).get("ref");
+const join = document.querySelector<HTMLAnchorElement>('a[href="/waitlist/?ref=island"]');
+if (join && ref && flywayName.test(ref)) join.href = `/waitlist/?ref=${ref}`;

@@ -662,9 +662,10 @@ export class World {
     let longest = 0;
     let uncounted = false;
     for (const { time } of chunks.values()) [longest, uncounted] = [Math.max(longest, time ?? 0), uncounted || time === undefined];
-    // Ten minutes, in ticks: less than that is someone passing by. Before 1.6 it wasn't counted, so there it may be any.
+    // Ten minutes, in ticks: less than that is someone passing by. Before 1.6 it wasn't counted, so there it may be any:
+    // beside chunks that say, one that doesn't counts for half; where none does, that tells no place from another.
     if (longest >= 12_000 || uncounted) {
-      const share = (time: number | undefined) => (time === undefined ? 0.5 : longest && time / longest);
+      const share = (time: number | undefined) => (time === undefined ? (longest ? 0.5 : 1) : longest && time / longest);
       // The likeliest chunk of every four by four, so it isn't one place many times over; and wherever a player's bed is.
       const likely = new Map<string, { cx: number; cz: number; likely: number }>();
       for (const { cx, cz, time, things } of chunks.values()) {
