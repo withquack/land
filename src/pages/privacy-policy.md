@@ -17,7 +17,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Account details.** Your name, email address and password when you register, any passkey or two-factor you add, and the billing details you enter at checkout, such as your country and address. We cannot sell you a server without your name, email address and billing details. For each browser you are logged in with, we keep its IP address, what kind of browser it is and when it was last used, and with your account the countries you have logged in from, so that we can warn you about a new one.
 
-**Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card is from and the IP address you ordered from.
+**Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits or your PayPal account's email address. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card or PayPal account is from and the IP address you ordered from.
 
 **Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
 
@@ -53,7 +53,8 @@ We do not sell personal data. We share it only with the companies that help us r
 - Fly.io: runs login.quack.host and the join pages, in Frankfurt, and passes on what you send to the Client Portal and QuackPlane.
 - A hosting provider in Nuremberg, Germany: a second copy of what the Client Portal and QuackPlane hold, in case the first is lost.
 - Backblaze: the off-site backups of your server, encrypted before we send them, and backups of your account.
-- Stripe and PayPal: taking payments.
+- Stripe: card payments. It receives your card, name, email address and billing address, and the invoice's number and amount.
+- PayPal: payments with PayPal. It receives the invoice's number and amount, and what it is for: your server's name, its size and the days paid for.
 - Resend: sending our emails.
 - Apple: iCloud Mail, where the emails you write to us arrive.
 - Mojang: the join page asks it whether the name of a player who wants to join a Java server exists.
@@ -81,7 +82,7 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you enter a card, Stripe sets its own to prevent fraud, kept for up to 400 days. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you pay with a card, Stripe sets its own to prevent fraud, kept for up to 400 days. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 
