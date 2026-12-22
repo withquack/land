@@ -568,7 +568,9 @@ html[data-theme="light"] main {
  * out shorter than its neighbors, each a little further off the screen's
  * pixels. --hairline is the line as it is drawn, at the scales Windows
  * offers. A part with a line gives that back from its padding, so it is as
- * tall as one without: pt-line-3 is pt-3 less the line over it.
+ * tall as one without: pt-line-3 is pt-3 less the line over it. A line drawn
+ * as a shadow, the orange rail, is --hairline thick too, or it smears over two
+ * pixels of the screen.
  */
 :root {
   --hairline: 1px;

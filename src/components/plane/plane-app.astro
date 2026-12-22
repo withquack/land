@@ -342,7 +342,7 @@ const wide = (out: boolean) => out && "wide";
     min-width: 0;
   }
 
-  /* Every length in the picture is a number of --u, a pixel. */
+  /* Every length in the picture is a number of --u, a pixel. The grid's 88 is whole at 125%, as 86 was not. */
   .ground {
     --u: 1px;
     position: relative;
@@ -354,9 +354,9 @@ const wide = (out: boolean) => out && "wide";
     line-height: 1.35;
     white-space: nowrap;
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
-    background-size: calc(86 * var(--u)) calc(86 * var(--u));
+      linear-gradient(to right, rgb(255 255 255 / 0.08) var(--hairline), transparent var(--hairline)),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) var(--hairline), transparent var(--hairline));
+    background-size: calc(88 * var(--u)) calc(88 * var(--u));
   }
 
   /*
@@ -411,8 +411,8 @@ const wide = (out: boolean) => out && "wide";
     align-items: center;
     gap: calc(12 * var(--u));
     height: calc(48 * var(--u));
-    /* The line's pixel given back above, so what is centered stays on whole units. */
-    padding: 1px calc(16 * var(--u)) 0;
+    /* The line given back above, so what is centered stays on whole units. */
+    padding: var(--hairline) calc(16 * var(--u)) 0;
     border-bottom: 1px solid #393939;
     font-size: calc(14 * var(--u));
   }
@@ -445,7 +445,7 @@ const wide = (out: boolean) => out && "wide";
 
   .row {
     height: calc(40 * var(--u));
-    padding-top: 1px;
+    padding-top: var(--hairline);
     border-bottom: 1px solid #393939;
   }
 
@@ -462,7 +462,7 @@ const wide = (out: boolean) => out && "wide";
   /* The row that is open beside the list: the lighter fill, kept, and the rail. */
   .row.chosen {
     background: #333333;
-    box-shadow: inset 1px 0 0 #ff9c20;
+    box-shadow: inset var(--hairline) 0 0 #ff9c20;
   }
 
   /* A button: its label alone, from the left. The one to press is orange. */
@@ -1035,14 +1035,14 @@ const wide = (out: boolean) => out && "wide";
     .panel-head {
       gap: calc(8 * var(--u));
       height: calc(30 * var(--u));
-      padding: 1px calc(10 * var(--u)) 0;
+      padding: var(--hairline) calc(10 * var(--u)) 0;
       font-size: calc(11 * var(--u));
     }
 
     .row {
       column-gap: calc(8 * var(--u));
       height: calc(25 * var(--u));
-      padding: 1px calc(10 * var(--u)) 0;
+      padding: var(--hairline) calc(10 * var(--u)) 0;
     }
 
     .btn,

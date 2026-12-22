@@ -125,7 +125,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
    */
   #sections a[aria-current] {
     background-color: var(--background-color-layer);
-    box-shadow: inset 1px 0 0 var(--color-brand);
+    box-shadow: inset var(--hairline) 0 0 var(--color-brand);
     color: var(--text-color-primary);
   }
 
@@ -144,7 +144,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   /* The line's pixel comes out of the padding under it: see the tables. */
   .legal :global(h2) {
     margin-top: 4rem;
-    padding-top: calc(1.5rem - 1px);
+    padding-top: calc(1.5rem - var(--hairline));
     border-top: 1px solid var(--border-color-subtle);
     color: var(--text-color-primary);
     font-size: 1.75rem;
@@ -228,7 +228,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   }
 
   .legal :global(tbody :is(th, td)) {
-    padding: calc(1rem - 1px) 1rem 1rem;
+    padding: calc(1rem - var(--hairline)) 1rem 1rem;
     border-top: 1px solid var(--border-color-subtle);
     background-color: var(--background-color-layer);
     font-weight: 400;
@@ -238,7 +238,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   }
 
   .legal :global(tbody tr:last-child > :is(th, td)) {
-    padding-bottom: calc(1rem - 1px);
+    padding-bottom: calc(1rem - var(--hairline));
     border-bottom: 1px solid var(--border-color-subtle);
   }
 </style>
