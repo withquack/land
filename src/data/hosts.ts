@@ -137,8 +137,13 @@ export const hosts: Host[] = [
         "minecraft/java-edition/resource-pack",
       ),
       guide(
+        "Changing the Server Software",
+        "Go from plugins to mods or back, and keep your world",
+        "minecraft/java-edition/software",
+      ),
+      guide(
         "Changing the Minecraft Version",
-        "Update to a new Minecraft version, or stay on one",
+        "Update to a new Minecraft version, or go back to an older one",
         "minecraft/java-edition/version",
       ),
     ],
