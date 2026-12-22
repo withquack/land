@@ -2,10 +2,10 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
-This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, our client portal, QuackPlane and the servers we host, what we do with it, and the choices you have.
+This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, the Client Portal, QuackPlane, the servers we host and their join pages, what we do with it, and the choices you have.
 
 ## 1. Who is responsible for your data
 
@@ -15,15 +15,19 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 ## 2. What we collect
 
-**Account details.** Your name, email address and password when you register, plus any billing details you enter at checkout, such as your country and address.
+**Account details.** Your name, email address and password when you register, any passkey or two-factor you add, and the billing details you enter at checkout, such as your country and address. We cannot sell you a server without your name, email address and billing details. For each browser you are logged in with, we keep its IP address, what kind of browser it is and when it was last used, and with your account the countries you have logged in from, so that we can warn you about a new one.
 
-**Payment details.** Payments are handled by our payment providers, which include PayPal and the companies that process card payments. We receive confirmation of the payment and limited details about it. We do not see or store full card numbers.
+**Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card is from and the IP address you ordered from.
 
 **Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
 
-**Logs.** IP addresses, timestamps and actions taken in the client portal and QuackPlane, and connection logs from our network. We use these to keep the service secure and to deal with abuse and attacks.
+**Logs.** IP addresses, timestamps and actions taken in the Client Portal and QuackPlane, and connection logs from our network. We use these to keep the service secure and to deal with abuse and attacks.
 
-**Support messages.** What you send us by email or on Discord.
+**Support messages.** What you send us in the Client Portal, by email or on Discord.
+
+**Room for your order.** If we have no room for the server you want, and you leave your email address: we write to it once, when we have, and then delete it.
+
+**Join pages.** If you ask to join someone's server on its join page: your name in the game, and your note, if you write one. Whoever runs the server reads both in QuackPlane, and its owner gets your name by email, never the note.
 
 **The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, the host you are moving from, if you write one, the country your connection comes from, which Cloudflare tells us from your IP address, and the code of the link you came by, if it had one (such as ?ref=some-plugin), which says which banner, creator or post brought you. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
 
@@ -34,41 +38,50 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | What we do                                                                            | Legal basis under the GDPR                                  |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Provide your account and servers, take payment and answer support requests            | Performing our contract with you                            |
-| Keep the service secure, prevent abuse and fraud, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
-| Keep invoices and accounting records                                                  | A legal obligation                                          |
-| Send news or offers, if you asked for them                                            | Your consent, which you can withdraw at any time            |
+| Keep the service secure, prevent abuse and fraud, measure how the website is used, and pass on what a player asks on a join page | Our legitimate interest in running a safe, reliable service |
+| Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
+| Send news, offers or word that there is room for your order, if you asked for it      | Your consent, which you can withdraw at any time            |
 | Keep the waitlist: write to you once, when you can order, and learn from it which sizes to have ready, where to put our machines, what share of customers would pay EU or UK VAT, which hosts people would move from, and which links bring people | Your consent, given by joining, which you can withdraw at any time |
 
 ## 4. Who we share it with
 
 We do not sell personal data. We share it only with the companies that help us run the service, and only as far as they need it:
 
-- Our data center provider in Amsterdam, Netherlands: hosting for servers.
-- Our backup storage provider: the off-site copies of your backups.
-- Our payment providers, including PayPal: taking payments.
-- The providers of our billing and email systems: invoices and the messages we send you.
+- Our data center provider in Amsterdam, Netherlands: the machines your servers run on.
+- Our DDoS protection provider: what players send to your server passes through it, so it sees their IP addresses.
+- Akamai: the Client Portal and QuackPlane run in its Linode cloud, in Frankfurt, Germany.
+- Fly.io: runs login.quack.host and the join pages, in Frankfurt, and passes on what you send to the Client Portal and QuackPlane.
+- A hosting provider in Nuremberg, Germany: a second copy of what the Client Portal and QuackPlane hold, in case the first is lost.
+- Backblaze: the off-site backups of your server, encrypted before we send them, and backups of your account.
+- Stripe and PayPal: taking payments.
+- Resend: sending our emails.
+- Apple: iCloud Mail, where the emails you write to us arrive.
+- Mojang: the join page asks it whether the name of a player who wants to join a Java server exists.
 - Cloudflare: delivers this website and [Service Status](https://status.quack.host/), keeps the waitlist and the figures Service Status shows in its D1 database, and provides the website analytics described above.
-- HetrixTools: uptime monitoring of our machines. We fetch its figures and Service Status shows our copy, so HetrixTools receives nothing about you when you open the page.
+- HetrixTools and New Relic: the uptime and load of our machines. We fetch their figures and Service Status shows our copy, so they receive nothing about you when you open the page. If a server seems to send spam or attacks, New Relic receives its ID.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
 
 We may also disclose data where the law requires it, or to establish or defend legal claims.
 
 ## 5. Where your data is kept
 
-Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands. The waitlist is kept in the EU, in Cloudflare D1. Some of the companies listed above process data in other countries. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses.
+Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them.
 
 ## 6. How long we keep it
 
-- Account details: for as long as your account is open, and 12 months afterwards.
-- Server files and backups: until the service ends, then deleted after 7 days.
-- Invoices and payment records: for as long as accounting law requires, normally five years.
+- Account details: until you delete your account, which you can do yourself at login.quack.host.
+- Server files and backups: until 7 days after the service ends.
+- Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
 - Security and access logs: up to 90 days.
-- Support messages: 12 months after the matter is closed.
+- Support messages: in the Client Portal, until you delete your account. By email, 12 months after the matter is closed.
+- What you send on a join page: 7 days.
 - The waitlist: until we have sent the one email that says you can order, then deleted. To be removed from it before then, write to [howdy@quack.host](mailto:howdy@quack.host).
+
+Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-The quack.host website and Service Status at status.quack.host do not set cookies. The client portal and QuackPlane use only the cookies needed to keep you logged in and to remember your settings.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in and remember your settings. Where you enter a card, Stripe sets its own to prevent fraud, kept for up to 400 days. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 
@@ -89,7 +102,7 @@ Our services are not directed at children under 13, and anyone under 18 needs a 
 
 ## 10. Security
 
-Connections to our website, the client portal and QuackPlane are encrypted. Passwords are stored hashed, access to our systems is limited to the people who need it, and backups are kept off-site. No system is perfectly secure. If a breach affects your data, we will tell you and the authorities as the law requires.
+Connections to our websites, the Client Portal and QuackPlane are encrypted. Passwords are stored hashed, access to our systems is limited to the people who need it, and backups are kept off-site. No system is perfectly secure. If a breach affects your data, we will tell you and the authorities as the law requires.
 
 ## 11. Changes to this policy
 
