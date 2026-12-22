@@ -19,7 +19,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits or your PayPal account's email address. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card or PayPal account is from and the IP address you ordered from.
 
-**What has paid for your servers.** For each card or PayPal account that has, we keep the day it first did, and an ID by which Stripe or PayPal knows the same one again. It is not the card's number, which cannot be worked out from it, and nothing can be paid with it. We use it only to tell that an account is yours if you have lost your phone and your backup codes, or if somebody else has changed its email address. You then enter that card, or log in at PayPal, from login.quack.host. The card is checked with its bank, and neither kept nor charged.
+**What has paid for your servers.** For each card or PayPal account that has, we keep when it first did, and an ID by which Stripe or PayPal knows the same one again. It is not the card's number, which cannot be worked out from it, and nothing can be paid with it. We use it only to tell that an account is yours if you have lost your phone and your backup codes, or if somebody else has changed its email address. You then enter that card, or log in at PayPal, from login.quack.host. The card is checked with its bank, and neither kept nor charged. If one no longer counts, we keep why: the number of a dispute over one of its payments, or that it first paid while somebody else had your account. If a card or PayPal account is yours and you object to this (section 8), we delete the rest and keep its ID alone, marked so that it is not kept again when it next pays. That holds for every account it has paid for.
 
 **Service data.** The servers you order, their configuration and resource usage, and the files, worlds and backups you store with us.
 
@@ -79,7 +79,7 @@ Servers, and the files and worlds on them, are hosted in Amsterdam, Netherlands.
 
 ## 6. How long we keep it
 
-- Account details, and the ID of each card or PayPal account that has paid: until 7 days after you delete your account, which you can do yourself at login.quack.host. Within those 7 days you can log in and keep it, in case it was not you, or you change your mind.
+- Account details, and what we keep about each card or PayPal account that has paid: until 7 days after you delete your account, which you can do yourself at login.quack.host. Within those 7 days you can log in and keep it, in case it was not you, or you change your mind.
 - Server files and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
 - Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
 - Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
