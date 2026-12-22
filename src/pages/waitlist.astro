@@ -11,10 +11,12 @@ import { honeypot, movingLength, questions, reasons, regions, words } from "../d
 
 /*
  * Where every order button and every ad leads until the Client Portal
- * opens. It says why to join, asks five things, the fourth optional, says
- * why it asks above them, and sends them to the function at
- * /api/waitlist (functions/api/waitlist.ts), which keeps them in D1; the
- * questions and every word said about them are in src/data/waitlist.ts.
+ * opens. An ad's reader may know nothing of us, so it first says what
+ * QuackHost is and where its servers are, then why to join. It asks five
+ * things, the fourth optional, and says why above them and what is kept
+ * right over the button that sends them, to the function at /api/waitlist
+ * (functions/api/waitlist.ts), which keeps them in D1; the questions and
+ * every word said about them are in src/data/waitlist.ts.
  *
  * An order button says what it was for in the address, as
  * /waitlist/?game=hytale&size=6, and the script after the form chooses
@@ -36,6 +38,9 @@ import { honeypot, movingLength, questions, reasons, regions, words } from "../d
  * this page, the same words in the same places.
  */
 const from = formatPrice(priceOf(smallest));
+
+// What to start with, for whoever doesn't know the size they need: most of what we host starts at one size.
+const startOf = (id: string) => hosts.find((host) => host.id === id)!.startRam;
 
 const row =
   "grid cursor-pointer items-center gap-4 bg-layer px-4 py-3 transition-colors duration-70 ease-productive not-first:border-t not-first:border-subtle not-first:pt-[11px] hover:bg-layer-hover has-checked:bg-layer-02 has-checked:shadow-[inset_1px_0_0_var(--color-brand)] has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus";
@@ -120,7 +125,7 @@ const behave = `(function () {
 >
   <Lead
     title="Waitlist"
-    lead="QuackHost is not taking orders yet. Join the waitlist, and we email you once, when it is."
+    lead={`Game server hosting, opening in ${site.location}. Join the waitlist, and we email you once, when you can order.`}
   />
 
   <section>
@@ -136,9 +141,7 @@ const behave = `(function () {
       >
         <p class="text-pretty text-secondary">
           Your answers tell us which sizes to have ready and where to put the
-          next machine. With them we keep the country your connection comes
-          from, for VAT, and the code of the link you came by, if it had one. Once we have written to you, we delete them and your
-          address. You have to be 18 or over to join. The <a href="/privacy-policy/#2-what-we-collect" class="link">Privacy Policy</a> says the rest.
+          next machine.
         </p>
 
         <fieldset aria-describedby="field-game-note">
@@ -156,7 +159,11 @@ const behave = `(function () {
 
         <fieldset aria-describedby="field-size-note" class="min-w-0">
           <legend class="type-heading-03">Size</legend>
-          <p class="mt-2 text-secondary">A size is your server’s memory. Prices are a month, VAT included.</p>
+          <p class="mt-2 text-pretty text-secondary">
+            A size is your server’s memory. {startOf("java")} GiB is a good start for
+            most games, {startOf("hytale")} GiB for Hytale, and modpacks usually want 8 GiB or
+            more. Prices are a month, VAT included.
+          </p>
           <div data-group="size" class="mt-6 flex flex-col gap-6">
             {tiers.map((tier) => (
               <fieldset class="min-w-0">
@@ -220,6 +227,14 @@ const behave = `(function () {
         </div>
 
         <div>
+          <p class="mb-8 text-pretty text-secondary">
+            With your answers we keep the country your connection comes from,
+            for VAT, and the code of the link you came by, if it had one. Once
+            we have written to you, we delete them and your address. You have
+            to be 18 or over to join. The{" "}
+            <a href="/privacy-policy/#2-what-we-collect" class="link">Privacy Policy</a>{" "}
+            says the rest.
+          </p>
           <Button type="submit" class="w-full md:w-80">Join the waitlist</Button>
           <p
             id="waitlist-answer"

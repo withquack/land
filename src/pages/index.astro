@@ -74,7 +74,9 @@ const threadsTitle = threadsLine[0].toUpperCase() + threadsLine.slice(1);
  * browser and sent nowhere, before the hero is first drawn, and its ping
  * is shown as bars too, as players know it from a game. Where the clock
  * names no city we have a figure for, the line says where to find one, and
- * the bars stay hidden.
+ * the bars stay hidden. Nothing is drawn before the script has run, which
+ * the marker right after it says (rel="expect"): a slow phone could draw
+ * the line first, and move its words as the bars came.
  */
 const startCities = [...new Set(Object.values(zones))];
 const byId = new Map(cities.map((city) => [city.id, city]));
@@ -105,6 +107,7 @@ const pingScript = `(function () {
     type="application/ld+json"
     set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
   />
+  <link slot="head" rel="expect" href="#ping-told" blocking="render" />
   <!--
     Hero. A band of deep blue under the navigation, like a sky, for the
     island to float in. The island hangs a little out of the band's lower
@@ -132,6 +135,7 @@ const pingScript = `(function () {
           </span>
         </p>
         <script is:inline set:html={pingScript} />
+        <span id="ping-told" hidden></span>
         <div class="mt-10 flex flex-col gap-4 md:flex-row lg:mt-auto lg:pt-10">
           <Button href="/waitlist/" class="md:w-64">
             Join the waitlist
@@ -212,9 +216,9 @@ const pingScript = `(function () {
         shows the track record.
       </Box>
 
-      <Box title="Upgrade or downgrade" tone="green" art="scaling">
-        Your worlds, files and settings stay where they are, whether your
-        community grows or shrinks.
+      <Box title="We move your server, free" tone="green" art="migrate">
+        Order a server, and say in the Client Portal where the old one is. We
+        bring over its worlds, plugins, mods and settings.
       </Box>
 
       <Box
@@ -245,7 +249,7 @@ const pingScript = `(function () {
   <Section
     id="quackplane"
     title="Powered by QuackPlane"
-    lead="The control plane that comes with every server: its console, files, backups and staff, in your browser."
+    lead="The control plane that comes with every server. It runs in your browser, on a phone too."
   >
     <PlaneShowcase />
   </Section>

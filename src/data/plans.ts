@@ -112,7 +112,7 @@ export const included: Inclusion[] = [
   {
     name: "Dedicated IP address",
     detail:
-      "An address your server shares with no one. Players join Minecraft without a port number on the end.",
+      "An address your server shares with no one. Players join Minecraft without a port number on the end, on Java, on Bedrock and through Geyser.",
   },
   {
     name: "Terabit-scale DDoS protection",
@@ -138,9 +138,19 @@ export const included: Inclusion[] = [
       "Runs in your browser, so there is nothing to install and any device will do.",
   },
   {
+    name: "Plugins and mods",
+    detail:
+      "On Minecraft: Java Edition, search Modrinth and Hangar in QuackPlane and press Add. You get the version that fits your server, with whatever else it needs.",
+  },
+  {
+    name: "A join page for your friends",
+    detail:
+      "One link to share for every Minecraft server: how to join, the version to play and the mods to add. If you choose who can join, friends ask to be let in right there.",
+  },
+  {
     name: "File manager with a built-in editor",
     detail:
-      "Upload worlds, mods and any other files with drag and drop, and edit configs without downloading them.",
+      "Edit configs without downloading them, and upload files with drag and drop, or over SFTP.",
   },
   {
     name: "Staff accounts",

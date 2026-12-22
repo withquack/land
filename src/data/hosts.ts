@@ -64,8 +64,9 @@ export const hosts: Host[] = [
     intro:
       "Java Edition is where Minecraft's plugin and mod scenes live. Run a plain vanilla world, add plugins for ranks, economies and minigames, or load a full modpack.",
     points: [
-      "Upload mods, plugins and worlds with drag and drop",
-      "Tweak configs in the browser with the built-in text editor",
+      "Search for plugins and mods in QuackPlane, and press Add: the version that fits goes on",
+      "Bring your own world in, as a zip",
+      "Send friends one link: how to join, the version to play and the mods to add",
     ],
     facts: [
       { term: "Plays on", detail: "Windows, macOS, Linux" },
@@ -156,6 +157,8 @@ export const hosts: Host[] = [
       "Bedrock Edition is the Minecraft on phones, tablets and Windows. Players on all of them can share one world, so it suits groups who play on different devices.",
     points: [
       "Manage the server from any device, including the one you play on",
+      "Bring your own world in, as a .mcworld file",
+      "Send friends one link: how to join, and a way to ask to be let in while your allowlist is on",
     ],
     facts: [
       {

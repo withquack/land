@@ -179,7 +179,7 @@ async function draw(tools: Tools, at: Spot, place: string) {
   }
   [picture, spot, where] = [made, at, place];
   await show(tools);
-  say(`Drawn. Nothing of ${called() || "your world"} left your computer.`);
+  say(`Drawn. Nothing of ${called() || "your world"} was sent anywhere.`);
 }
 
 async function show(tools: Tools) {

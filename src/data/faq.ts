@@ -1,8 +1,8 @@
 /**
  * Frequently asked questions, shown on the home page, under the boxes
  * that say why QuackHost. A question whose whole answer is one of those
- * boxes is left out: DDoS protection, backups and changing size are said
- * there.
+ * boxes is left out: DDoS protection, backups and moving a server in are
+ * said there.
  */
 
 export interface Faq {
@@ -19,10 +19,11 @@ export const faqs: Faq[] = [
       "In under two minutes. Once you have paid, the server is set up by itself, and an email says when it is ready, with the address players join at.",
   },
   {
-    id: "migration",
-    question: "Can I transfer my server to QuackHost?",
+    // Pricing says the same, under "How billing works".
+    id: "size",
+    question: "Can I change size later?",
     answer:
-      "Yes. We move it for you, free: order a server, then write to us in the Client Portal and say where the old one is. Or upload your worlds, plugins and configs yourself, through QuackPlane's file manager.",
+      "Yes, at any time, in the Client Portal. A bigger size is yours once you have paid the difference for the days left in the month. A smaller one is instant, as long as your files fit in it, and the difference comes back as credit. Your worlds, files and settings stay where they are.",
   },
   {
     id: "payment",

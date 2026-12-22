@@ -113,5 +113,14 @@ export default defineConfig({
       // moving onto another site's.
       strictPort: true,
     },
+    build: {
+      // The three fonts a page is drawn in go inside the stylesheet, which
+      // it waits for before it shows anything, as on QuackVault. Fetched
+      // beside it, they came after the text on a slow phone line, and the
+      // page moved as its lines broke anew. Mono, for QuackPlane's pictures
+      // and little else, still comes beside it.
+      assetsInlineLimit: (file) =>
+        /ibm-plex-sans-latin-(300|400|600)-normal\.woff2$/.test(file) || undefined,
+    },
   },
 });

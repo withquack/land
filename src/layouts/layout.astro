@@ -7,11 +7,6 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/global.css";
-// The three weights used above the fold, preloaded to avoid a flash of
-// fallback type.
-import plexLight from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-300-normal.woff2?url";
-import plexRegular from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
-import plexSemibold from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url";
 import { site, type LinkCard } from "../data/site";
 
 interface Props {
@@ -54,28 +49,6 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
     <link rel="apple-touch-icon" href="/mascot.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={plexLight}
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={plexRegular}
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={plexSemibold}
-      crossorigin
-    />
-
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -87,10 +60,29 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
 
     <Night />
+    {/*
+     * Where things stand side by side, nothing is drawn until the browser
+     * has read the page to its end: drawn sooner, one was pushed by the
+     * next. On a phone what comes later goes under what is there, so its
+     * page is drawn at once, unless the page itself waits for a script that
+     * writes something further up, as the home page and Ping do. Browsers
+     * that do not know the line ignore it.
+     */}
+    <link rel="expect" href="#end" blocking="render" media="(width >= 42rem)" />
     {/* For a page that must set something up before it is first drawn. */}
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
+    {/*
+     * The fonts are in the stylesheet (astro.config.mjs), and this has the
+     * browser unpack them while it reads the rest of the page. It would
+     * otherwise begin on each where a line first uses it, and could draw
+     * the first frame without one and move the text in the next.
+     */}
+    <script is:inline>
+      for (const font of ['300 1em "IBM Plex Sans"', '400 1em "IBM Plex Sans"', '600 1em "IBM Plex Sans"'])
+        document.fonts.load(font);
+    </script>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:bg-layer focus:px-4 focus:py-3 focus:text-primary"
@@ -102,5 +94,6 @@ const socialCard = new URL(`/cards/${card}.png`, Astro.site);
       <slot />
     </main>
     <Footer />
+    <span id="end" hidden></span>
   </body>
 </html>

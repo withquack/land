@@ -18,7 +18,7 @@ import { site } from "../../data/site";
  * It starts from the city in the address (/ping/#chicago-us), else the
  * one the reader's clock is set to, read in the browser and sent nowhere,
  * else New York. The script after the picker decides, before the page is
- * first drawn. Without JavaScript there is nothing to pick with, so the
+ * first drawn, which waits for the marker after it (rel="expect"). Without JavaScript there is nothing to pick with, so the
  * picker is left out.
  */
 const start = cities.find((city) => city.id === "new-york-us") ?? cities[0];
@@ -62,6 +62,7 @@ const behave = `(function () {
   title="Ping"
   description={`Your players' ping to a game server in ${site.location}, from where they are: any of ${cities.length} cities.`}
 >
+  <link slot="head" rel="expect" href="#ping-told" blocking="render" />
   <Lead
     title="Ping"
     lead={`The round trip from where your players are to your server in ${site.location}.`}
@@ -122,6 +123,7 @@ const behave = `(function () {
       </p>
 
       <script is:inline set:html={behave} />
+      <span id="ping-told" hidden></span>
     </div>
   </section>
 

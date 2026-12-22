@@ -22,6 +22,10 @@ import Section from "../components/section.astro";
  * nothing moves as it comes; on a phone it is under the picture, which is
  * what they came for.
  *
+ * Where a finger points, as on a phone, there is no world folder and
+ * nothing to drop, so it asks for a zip or a backup alone, and says that a
+ * world on a computer is opened there.
+ *
  * Without JavaScript nothing can be opened, so the buttons are left out
  * and the example stays.
  */
@@ -40,7 +44,7 @@ const field =
 // Where a world is, for whoever has to look for it.
 const places = [
   {
-    name: "On this computer",
+    name: "On your computer",
     text: "In Minecraft, choose the world, Edit, then Open World Folder. The folder that opens is the one to choose.",
   },
   {
@@ -82,13 +86,16 @@ const hour = `(function () {
       <div class="col-span-full lg:col-span-5 lg:row-start-1 lg:pr-4">
         <div class="island-needs-js">
           <div class="flex flex-col gap-4">
-            <Button id="choose-folder" type="button" class="w-[round(down,100%,4px)]">Choose a world folder</Button>
+            <Button id="choose-folder" type="button" class="w-[round(down,100%,4px)] pointer-coarse:hidden">Choose a world folder</Button>
             <Button id="choose-file" type="button" variant="tertiary" class="w-[round(down,100%,4px)]">Choose a zip or a backup</Button>
           </div>
           <input id="folder" type="file" {...{ webkitdirectory: true }} multiple hidden aria-hidden="true" tabindex="-1" />
           <input id="file" type="file" accept=".zip,.gz,.tgz,.tar,.mcworld" hidden aria-hidden="true" tabindex="-1" />
           {/* Two lines tall, so what it says moves nothing. */}
-          <p id="said" role="status" class="mt-4 min-h-12 text-pretty text-secondary">Or drop one anywhere on this page.</p>
+          <p id="said" role="status" class="mt-4 min-h-12 text-pretty text-secondary">
+            <span class="pointer-coarse:hidden">Or drop one anywhere on this page.</span>
+            <span class="not-pointer-coarse:hidden">Is your world on your computer? Open quack.host/island there.</span>
+          </p>
         </div>
       </div>
 
@@ -206,5 +213,23 @@ const hour = `(function () {
   html:not(.js) .island-needs-js,
   html:not(.js) #example {
     display: none;
+  }
+
+  /* Where a finger points, a zip or a backup is the one thing to choose, so its button is the orange one, as button.astro draws it. */
+  @media (pointer: coarse) {
+    #choose-file:not(:disabled) {
+      border-color: transparent;
+      background-color: var(--color-brand);
+      color: var(--color-black);
+    }
+
+    #choose-file:not(:disabled):active {
+      background-color: var(--color-brand-active);
+    }
+
+    #choose-file:focus-visible {
+      outline-offset: -2px;
+      box-shadow: inset 0 0 0 3px #161616;
+    }
   }
 </style>

@@ -166,7 +166,7 @@ const behave = `(function () {
           ]}
         >
           {/* The picture: above the words on a narrow screen, between the words and the order box on a wide one. */}
-          <div class="col-span-full flex justify-center lg:col-span-9 lg:justify-start xl:col-span-4 xl:col-start-7 xl:row-start-1 xl:items-start xl:justify-center">
+          <div class="col-span-full flex justify-center lg:col-span-9 lg:row-start-1 lg:justify-start xl:col-span-4 xl:col-start-7 xl:items-start xl:justify-center">
             <Art
               name={host.art}
               eager
@@ -191,6 +191,45 @@ const behave = `(function () {
                 </>
               ))}
             </dl>
+          </div>
+
+          {/* The order box, whose button leads to the waitlist until the Client Portal opens. Before the guides, so on a phone the price isn't a dozen of them away, and at the top right on a wide screen, so the button is in view on arrival. */}
+          <div class="col-span-full mt-4 self-start bg-background p-6 lg:col-span-7 lg:col-start-10 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:p-8 xl:col-span-6 xl:col-start-11 xl:row-span-1">
+            <h3 class="type-heading-03">A good size to start</h3>
+            <dl class="mt-6 grid grid-cols-2 gap-x-8">
+              <div>
+                <dt class="text-secondary">Memory</dt>
+                <dd class="mt-1 type-heading-05">{host.startRam} GiB</dd>
+              </div>
+              <div>
+                <dt class="text-secondary">Per month, VAT included</dt>
+                <dd class="mt-1 type-heading-05">
+                  {formatPrice(host.startRam * pricePerGb)}
+                </dd>
+              </div>
+            </dl>
+            <p class="mt-6 text-pretty text-secondary">{host.sizing}</p>
+            <Button href={waitlistUrl(host.startRam, host.id)} class="mt-8 w-full">
+              Join the waitlist
+            </Button>
+            <CtaLink href="/pricing/" class="mt-6">
+              Compare all sizes
+            </CtaLink>
+          </div>
+
+          {/* What QuackHost does for this one in particular. */}
+          <div class="col-span-full mt-4 lg:col-span-7 lg:col-start-10 lg:row-start-3 lg:mt-8 xl:col-span-6 xl:col-start-11 xl:row-start-2">
+            <h3 class="type-heading-03">On QuackHost</h3>
+            <CheckList
+              items={host.points}
+              mark={tones[host.tone].mark}
+              class="mt-6"
+            />
+            <p class="mt-6">
+              <CtaLink href="/#quackplane" onColor>
+                See QuackPlane
+              </CtaLink>
+            </p>
           </div>
 
           {/* What QuackVault has written for this one. */}
@@ -228,45 +267,6 @@ const behave = `(function () {
                 and someone who runs one will help you set it up.
               </p>
             )}
-          </div>
-
-          {/* What QuackHost does for this one in particular. */}
-          <div class="col-span-full lg:col-span-7 lg:col-start-10 lg:row-start-3 lg:mt-8 xl:col-span-6 xl:col-start-11 xl:row-start-2">
-            <h3 class="type-heading-03">On QuackHost</h3>
-            <CheckList
-              items={host.points}
-              mark={tones[host.tone].mark}
-              class="mt-6"
-            />
-            <p class="mt-6">
-              <CtaLink href="/#quackplane" onColor>
-                See QuackPlane
-              </CtaLink>
-            </p>
-          </div>
-
-          {/* The order box, whose button leads to the waitlist until the Client Portal opens. Last in reading order, and at the top right on a wide screen so the button is in view on arrival. */}
-          <div class="col-span-full mt-4 self-start bg-background p-6 lg:col-span-7 lg:col-start-10 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:p-8 xl:col-span-6 xl:col-start-11 xl:row-span-1">
-            <h3 class="type-heading-03">A good size to start</h3>
-            <dl class="mt-6 grid grid-cols-2 gap-x-8">
-              <div>
-                <dt class="text-secondary">Memory</dt>
-                <dd class="mt-1 type-heading-05">{host.startRam} GiB</dd>
-              </div>
-              <div>
-                <dt class="text-secondary">Per month, VAT included</dt>
-                <dd class="mt-1 type-heading-05">
-                  {formatPrice(host.startRam * pricePerGb)}
-                </dd>
-              </div>
-            </dl>
-            <p class="mt-6 text-pretty text-secondary">{host.sizing}</p>
-            <Button href={waitlistUrl(host.startRam, host.id)} class="mt-8 w-full">
-              Join the waitlist
-            </Button>
-            <CtaLink href="/pricing/" class="mt-6">
-              Compare all sizes
-            </CtaLink>
           </div>
         </section>
       ))}
