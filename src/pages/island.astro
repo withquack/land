@@ -81,7 +81,10 @@ const hour = `(function () {
     <div class="shell grid-16 gap-y-10 pb-12 pt-8 lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:pb-20">
       <div class="col-span-full lg:col-span-5 lg:row-start-1 lg:pr-4">
         {/* Each column's width is a multiple of 4px, so all that stands in it ends on one edge, on a whole pixel at 125%. */}
-        <div class="island-needs-js w-[round(down,100%,4px)]">
+        <noscript>
+          <p class="text-pretty text-secondary">To open a world here, turn on JavaScript in your browser.</p>
+        </noscript>
+        <div data-needs-js class="w-[round(down,100%,4px)]">
           <div class="flex flex-col gap-4">
             <Button id="choose-folder" type="button" class="pointer-coarse:hidden">Choose a world folder</Button>
             <Button id="choose-file" type="button" variant="tertiary">Choose a zip or a backup</Button>
@@ -100,8 +103,10 @@ const hour = `(function () {
         <figure>
           {/* Its width a multiple of 16px, so its height is one of 4px and what is under it stands on whole pixels at 125%. */}
           <div class="w-[round(down,100%,16px)] outline-focus group-data-[over]/island:outline-2 group-data-[over]/island:outline-offset-2">
+            {/* Its address is written by the script further down, so without JavaScript the example is the noscript's. */}
             <img
               id="example"
+              data-needs-js
               alt="An example: a wooden house by a pond with a pier, a fenced field and a pink cherry tree, drawn block by block as a floating island, with a goose beside the field."
               width="1600"
               height="1200"
@@ -206,12 +211,6 @@ const hour = `(function () {
 </script>
 
 <style is:global>
-  /* Opening a world needs JavaScript; without it, the buttons are left out from the first frame, and the example is the noscript's. */
-  html:not(.js) .island-needs-js,
-  html:not(.js) #example {
-    display: none;
-  }
-
   /* Where a finger points, a zip or a backup is the one thing to choose, so its button is the orange one, as button.astro draws it. */
   @media (pointer: coarse) {
     #choose-file:not([aria-disabled]) {

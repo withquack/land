@@ -246,12 +246,11 @@
   }
 
   /*
-   * Tab panels other than the first. They stay visible without JavaScript
-   * (the layout only adds the "js" class when scripts run), and are
-   * hidden from the first paint when the tabs are going to work.
+   * What works by JavaScript alone is left out without it, from the first
+   * frame. The layout adds the "js" class when scripts run.
    */
-  .js [data-js-hide] {
-    display: none;
+  html:not(.js) [data-needs-js] {
+    display: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -19,7 +19,7 @@ import { site } from "../../data/site";
  * one the reader's clock is set to, read in the browser and sent nowhere,
  * else New York. The script after the picker decides, before the page is
  * first drawn, which waits for the marker after it (rel="expect"). Without JavaScript there is nothing to pick with, so the
- * picker is left out.
+ * picker is left out, and a line says so.
  */
 const start = cities.find((city) => city.id === "new-york-us") ?? cities[0];
 
@@ -68,7 +68,10 @@ const behave = `(function () {
     lead={`The round trip from where your players are to your server in ${site.location}.`}
   />
 
-  <section aria-label="Your players’ ping" class="ping-needs-js">
+  <noscript>
+    <p class="shell pb-12 pt-8 text-secondary lg:pb-20">To choose a city, turn on JavaScript in your browser.</p>
+  </noscript>
+  <section aria-label="Your players’ ping" data-needs-js>
     <div class="shell pb-12 pt-8 lg:pb-20">
       <div class="max-w-[30rem]">
         <label for="city" class="block type-label-01 text-secondary">
@@ -129,10 +132,3 @@ const behave = `(function () {
 
   <CtaBand />
 </Layout>
-
-<style is:global>
-  /* The picker needs JavaScript; without it, it is left out from the first frame. */
-  html:not(.js) .ping-needs-js {
-    display: none;
-  }
-</style>

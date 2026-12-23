@@ -22,12 +22,14 @@ const item =
   x-effect="document.documentElement.classList.toggle('max-md:overflow-hidden', menu)"
   @keydown.escape.window="menu && $refs.menu.focus(); menu = false"
   @click.outside="menu = false"
+  @focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget)) menu = false"
   class="sticky top-0 z-50 bg-background text-primary"
 >
   <div class="mx-auto flex h-12 max-w-[99rem] items-stretch">
-    <!-- Menu button, shown on narrow screens -->
+    <!-- Menu button, shown on narrow screens. The footer has the same links, for a reader without JavaScript. -->
     <button
       type="button"
+      data-needs-js
       x-ref="menu"
       class:list={[item, "md:hidden"]}
       aria-label="Menu"
@@ -73,7 +75,8 @@ const item =
     under the navigation, rows 48px tall, and the current page marked with
     the lighter fill and the orange rail. The page behind does not scroll
     while it is open, on a narrow screen alone: a phone turned on its side
-    is wide enough to hide the menu, and the page scrolls again.
+    is wide enough to hide the menu, and the page scrolls again. It closes
+    when Tab leads past its last link, onto the page it would cover.
   -->
   <nav
     id="mobile-menu"
