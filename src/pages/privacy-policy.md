@@ -65,6 +65,7 @@ We do not sell personal data. We share it only with the companies that help us r
 - Resend: sending our emails.
 - Apple: iCloud Mail, where the emails you write to us arrive.
 - Mojang: the join page asks it whether the name of a player who wants to join a Java server exists.
+- GeyserMC: when a player on Bedrock Edition is let in to a Java server, the server asks it which Xbox account their gamertag belongs to. It receives the gamertag, and nothing else about the player.
 - Cloudflare: delivers this website and [Service Status](https://status.quack.host/), keeps the waitlist and the figures Service Status shows in its D1 database, and provides the website analytics described above.
 - HetrixTools and New Relic: the uptime and load of our machines. We fetch their figures and Service Status shows our copy, so they receive nothing about you when you open the page. If a server seems to send spam or attacks, New Relic receives its ID.
 - Discord: only if you choose to join our community server. Discord's own privacy policy applies there.
@@ -73,7 +74,7 @@ We report what sexually abuses or exploits a child to the police, with what we k
 
 ## 5. Where your data is kept
 
-Servers, and the files, worlds and databases on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them.
+Servers, and the files, worlds and databases on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them. GeyserMC does not say where it keeps its data, and gets a gamertag only because the player asked to be let in with it.
 
 **Whose law it is under.** What is on your server is in the Netherlands, so it is under Dutch law. Your account, the Client Portal and QuackPlane are in Germany, so they are under German law. We are in Norway, and answer to its law too. If a court or an authority outside the EEA asks us for what we keep, we hand it over only where EU and Norwegian law let us, such as under an agreement between the countries on legal assistance, and no more than we have to. We tell you first, unless the law forbids it. The backups of your server are encrypted with a key that the company storing them does not have.
 
@@ -93,7 +94,7 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, or enter one to get back into your account, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one when you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, or enter one to get back into your account, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one each time you ask to join, kept for 8 days, so that it can show you the answer.
 
 ## 8. Your rights
 
