@@ -15,7 +15,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 ## 2. What we collect
 
-**Account details.** Your name, email address and password when you register, any passkey or two-factor you add, and the billing details you enter at checkout, such as your country and address. We cannot sell you a server without your name, email address and billing details. For each browser you are logged in with, we keep its IP address, what kind of browser it is and when it was last used, and with your account the countries you have logged in from, so that we can warn you about a new one.
+**Account details.** Your name, email address and password when you register, any passkey or two-factor you add, and the billing details you enter at checkout, such as your country and address. We cannot sell you a server without your name, email address and billing details. For each browser you are logged in with, we keep its IP address, what kind of browser it is and when it was last used, and with your account the countries you have logged in from, so that we can warn you about a new one. QuackPlane also keeps your time zone, as your browser has it, to show you times by it and to back up your servers at night.
 
 **Payment details.** Stripe handles card payments, and PayPal its own. We receive confirmation of the payment and limited details about it, such as a card's last four digits or your PayPal account's email address. We do not see or store full card numbers. VAT law asks us to show which country a customer is in, so with each invoice we keep the country your card or PayPal account is from and the IP address you ordered from.
 
@@ -94,7 +94,9 @@ Our own backups hold what we have deleted for up to 6 months more.
 
 ## 7. Cookies
 
-quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings. Where you pay with a card, or enter one to get back into your account, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one each time you ask to join, kept for 8 days, so that it can show you the answer.
+quack.host, QuackVault and Service Status do not set cookies. login.quack.host, the Client Portal and QuackPlane set only those needed to log you in, keep you logged in, protect the forms you send and remember your settings, such as your time zone. The longest is kept for 400 days. Where you pay with a card, or enter one to get back into your account, Stripe sets its own to prevent fraud, kept for up to 400 days. It compares your browser with payments at other businesses that use Stripe, and never uses this for ads. No other company follows you across websites through ours. A join page sets one each time you ask to join, kept for 8 days, so that it can show you the answer.
+
+**What else stays in your browser.** Our sites keep a few things there that are not cookies, so that a page is as you left it: whether you picked light or dark, where on a page you were and, in QuackPlane, which menus you had open, how a server's clock is set, the commands you have sent from its console and the last few minutes of its figures. They stay in your browser, and we do not get them. Where you were, the commands and the figures are gone once you close the tab, and the rest once you clear it in your browser.
 
 ## 8. Your rights
 
