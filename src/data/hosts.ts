@@ -151,6 +151,11 @@ export const hosts: Host[] = [
         "Find out why your server crashed or won't start, and put it right",
         "minecraft/java-edition/crashes",
       ),
+      guide(
+        "Fixing a Laggy Server",
+        "Find out what slows your server down, and make it keep up",
+        "minecraft/java-edition/lag",
+      ),
     ],
     startRam: 4,
     sizing:
