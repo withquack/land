@@ -260,9 +260,11 @@ const behave = `(function () {
   /*
    * A question at fault: the 2px red line inside its rows' edge, as a
    * field's, until one of its rows has focus and the focus outline takes
-   * its place.
+   * its place. The sizes stand in three boxes with a name over each, so
+   * each box has its own line: one around them all ran through the names.
    */
-  [data-group][data-invalid]:not(:focus-within) {
+  [data-group][data-invalid]:not(:focus-within, :has(fieldset)),
+  [data-group][data-invalid]:not(:focus-within) fieldset > div {
     outline: 2px solid var(--color-support-error);
     outline-offset: -2px;
   }
