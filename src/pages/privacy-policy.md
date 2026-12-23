@@ -31,7 +31,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Room for your order.** If we have no room for the server you want, and you leave your email address: we write to it once, when we have, and then delete it.
 
-**Join pages.** If you ask to join someone's server on its join page: your name in the game, and your note, if you write one. Whoever runs the server reads both in QuackPlane, and its owner gets your name by email, never the note. So that nobody sends asks over and over, we count how many come from each connection in an hour, by its IP address, in memory only.
+**Join pages.** If you ask to join someone's server on its join page: your name in the game, whether you play Bedrock Edition on a server that takes both, and your note, if you write one. Whoever runs the server reads it all in QuackPlane, and its owner gets it by email, except the note. So that nobody sends asks over and over, we count how many come from each connection in an hour, by its IP address, in memory only.
 
 **The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, the host you are moving from, if you write one, the country your connection comes from, which Cloudflare tells us from your IP address, and the code of the link you came by, if it had one (such as <span class="whitespace-nowrap">?ref=some-plugin</span>), which says which banner, creator or post brought you. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
 
