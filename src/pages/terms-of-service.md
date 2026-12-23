@@ -199,7 +199,7 @@ You can move to another host, or to a machine of your own, whenever you like and
 
 **What you can take.** All of this:
 
-- Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP, unless the server is suspended or has ended.
+- Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP. While the server is suspended, and once it has ended, Files still works and SFTP does not.
 - Each of its backups: on Backups in QuackPlane, the whole server as one .zip file.
 - Each of its databases: an .sql file, which MariaDB and MySQL read, in the .zip of each of its backups. Or ask us, and we send it to you.
 - What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff and activity: ask us, and we send it to you as a .json file.
