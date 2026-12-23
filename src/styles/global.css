@@ -255,13 +255,19 @@
     display: none !important;
   }
 
+  /*
+   * Without motion, an animation is at its end at once, and a change takes no
+   * time: not the shortest, which is a frame still, so that a script that
+   * measures the page right after a change would find it as it was. One that
+   * waits first (transition-delay) does so still.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-duration: 0s !important;
     }
 
     /*
@@ -269,7 +275,7 @@
      * a browser that does not know it drops the whole rule it is named in.
      */
     ::details-content {
-      transition-duration: 0.01ms !important;
+      transition-duration: 0s !important;
     }
   }
 }
