@@ -220,6 +220,8 @@
     color: var(--text-color-primary);
     font-size: 1rem;
     line-height: 1.5;
+    /* In large text a word can be longer than its line. It breaks, rather than leaving its box. */
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -301,6 +303,35 @@ html[data-theme="light"] main {
   color-scheme: light;
   background-color: var(--background-color-background);
   color: var(--text-color-primary);
+}
+
+/* ---------------------------------------------------------------------
+ * A contrast theme of the reader's own, such as Windows has
+ * It takes every fill and shadow away. What only they told is told here
+ * in their place: a line around what is typed in or pressed, and the
+ * theme's own color on what is chosen.
+ * ------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  [data-button="primary"],
+  input,
+  select,
+  textarea {
+    border: 1px solid;
+  }
+
+  label:has(:checked),
+  [aria-selected="true"],
+  [aria-current="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    outline-color: HighlightText;
+  }
+
+  label:has(:checked) * {
+    color: inherit !important;
+  }
 }
 
 /* ---------------------------------------------------------------------

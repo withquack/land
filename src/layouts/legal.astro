@@ -127,6 +127,49 @@ const updated = new Date(frontmatter.updated).toLocaleDateString("en-US", {
   </script>
 </Layout>
 
+<style is:global>
+  /*
+   * On paper the document stands alone, in Carbon's White, as an invoice
+   * does in the Client Portal, and a heading stays with what is under it.
+   */
+  @media print {
+    #navbar,
+    footer,
+    a[href="#main"],
+    #sections {
+      display: none !important;
+    }
+
+    html,
+    body,
+    main {
+      --background-color-background: #ffffff;
+      --background-color-layer: #ffffff;
+      --background-color-layer-02: #f4f4f4;
+      --text-color-primary: #161616;
+      --text-color-secondary: #525252;
+      --text-color-helper: #6f6f6f;
+      --text-color-link: #0f62fe;
+      --border-color-subtle: #e0e0e0;
+      background-color: #ffffff;
+      color: #161616;
+    }
+
+    .legal :is(h2, h3) {
+      break-after: avoid;
+    }
+
+    .legal tr {
+      break-inside: avoid;
+    }
+
+    /* The Terms' form is filled in and sent back, so it has a sheet of its own. */
+    #model-withdrawal-form {
+      break-before: page;
+    }
+  }
+</style>
+
 <style>
   /* Where the list scrolls, a thin bar, as on QuackVault's list of guides. */
   #sections ol {
