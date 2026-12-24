@@ -72,6 +72,13 @@ const renderedHeight = Math.round(art.height * scale);
 
 <style>
   /*
+   * Tailwind's layers, in its order. This style can stand before the
+   * stylesheet in a page's head, and there the first layer named would be
+   * under all others, every class of "components" under the resets of "base".
+   */
+  @layer properties, theme, base, components, utilities;
+
+  /*
    * The box takes the width the page gives it, and is the container the
    * picture measures itself against. The picture is that wide, and as
    * tall as the drawing at that width, rounded up to 4px. A browser that
