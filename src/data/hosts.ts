@@ -117,6 +117,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/worlds",
       ),
       guide(
+        "Using Schematics",
+        "Put a build you downloaded into your world, or save one of your own",
+        "minecraft/java-edition/schematics",
+      ),
+      guide(
         "Starting a New World",
         "Start over, and keep the old world to go back to",
         "minecraft/java-edition/new-world",
@@ -125,6 +130,16 @@ export const hosts: Host[] = [
         "Adding More Worlds",
         "Have several worlds at once, and let players go between them",
         "minecraft/java-edition/more-worlds",
+      ),
+      guide(
+        "Adding Skyblock",
+        "Give every player an island in the sky, or a single block",
+        "minecraft/java-edition/skyblock",
+      ),
+      guide(
+        "Sending Players to Another Server",
+        "Let players go from one server to another without leaving the game",
+        "minecraft/java-edition/transfer",
       ),
       guide(
         "Setting Up a Whitelist",
