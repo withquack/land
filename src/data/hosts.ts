@@ -202,6 +202,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/software",
       ),
       guide(
+        "Making Paper Play Like Vanilla",
+        "Bring back TNT duping, bedrock breaking and more",
+        "minecraft/java-edition/paper",
+      ),
+      guide(
         "Changing the Minecraft Version",
         "Update to a new Minecraft version, or go back to an older one",
         "minecraft/java-edition/version",
