@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Terms of Service
 description: The terms that apply when you order or use a QuackHost service.
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 These terms are the agreement between you and QuackHost ("we", "us") for the use of our hosting, our websites and QuackPlane. By ordering or using a QuackHost service you agree to them.
@@ -202,7 +202,7 @@ You can move to another host, or to a machine of your own, whenever you like and
 - Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP. While the server is suspended, and once it has ended, Files still works and SFTP does not.
 - Each of its backups: on Backups in QuackPlane, the whole server as one .zip file.
 - Each of its databases: an .sql file, which MariaDB and MySQL read, in the .zip of each of its backups. Or ask us, and we send it to you.
-- What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff and activity: ask us, and we send it to you as a .json file.
+- What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff, activity and, if it keeps one, its record of who has been on: ask us, and we send it to you as a .json file.
 
 The files are in the formats your game and its plugins write. We keep this list up to date here.
 
@@ -219,10 +219,11 @@ Which country's law your data is under, and what we do if an authority in anothe
 Your server keeps data about the people who use it: their names and IDs in the game, their IP addresses, what they write and build, and whatever else your mods, plugins and other software record. You decide what it keeps and why, so you are the controller of that data, and we are your processor. This section is the agreement between us that Article 28 of the GDPR asks for, in the EU and the UK. It holds for as long as we keep that data.
 
 - **What we do with it.** We store it, back it up, protect it and pass it on, as needed to run your server. We act only on your instructions, which are these terms and what you do in QuackPlane, including where that sends data out of the EEA or the UK. If a law of the EU, the EEA or the UK has us do something else, we tell you first, unless it forbids that. If we think an instruction breaks the law, we tell you at once.
+- **What QuackPlane notes for you.** What you and your staff do about a player, such as letting them in or banning them, and the reason you give, stays in your server's activity for 90 days. Where the game keeps no record of who has been on, QuackPlane may keep one for you: a player's names in the game and on Steam or Xbox, their ID or IP address, and when they were last on or last tried to join, for a month after that. Both are there for running your server, and we use them for nothing else.
 - **What you do.** You see to it that you may keep what your server records, and you tell your players what it is.
 - **Who sees it.** Only those of us who need to, and they are bound to keep it to themselves.
 - **How it is protected.** As Article 32 of the GDPR asks. [Section 10 of our Privacy Policy](https://quack.host/privacy-policy/#10-security) says how.
 - **Who helps us.** The companies in [section 4 of our Privacy Policy](https://quack.host/privacy-policy/#4-who-we-share-it-with) that run, protect and back up servers and QuackPlane. Each is bound to protect the data as we are, and we answer to you for what it does. We email you before we add or replace one, 30 days before where we can. If you do not agree, you can end the service, and we pay back the time you have not used.
 - **What we help you with.** If a player asks you for their data, or to have it corrected or deleted, and you cannot do it yourself in QuackPlane, we help you. If there is a breach, we tell you as soon as we know of it, with what you need to tell others. We also help you with the rest of what Articles 32 to 36 ask of you.
-- **At the end.** You can take all of it with you ([section 19](#19-moving-to-another-host)). We delete it with the server's files ([section 6](#6-canceling)), or sooner if you ask.
+- **At the end.** You can take all of it with you ([section 19](#19-moving-to-another-host)). We delete it with the server's files ([section 6](#6-canceling)), or sooner if you ask. Our own backups of QuackPlane hold what it noted for up to 6 months more.
 - **Checking us.** Ask, and we show you what you need to see that we keep to this. You can also inspect it, or send someone to, at a time we agree on.
