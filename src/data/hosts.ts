@@ -437,6 +437,11 @@ export const hosts: Host[] = [
         "See whether your server is slow, and make it keep up",
         "hytale/lag",
       ),
+      guide(
+        "Fixing a Crashed Server",
+        "Find out why your server crashed or won't start, and put it right",
+        "hytale/crashes",
+      ),
     ],
     startRam: 6,
     sizing:
