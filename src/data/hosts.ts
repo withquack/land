@@ -297,6 +297,11 @@ export const hosts: Host[] = [
         "Catch up with Minecraft's updates, so players can keep joining",
         "minecraft/bedrock-edition/updating",
       ),
+      guide(
+        "Fixing a Laggy Server",
+        "Find out what slows your server down, and make it keep up",
+        "minecraft/bedrock-edition/lag",
+      ),
     ],
     startRam: 4,
     sizing: "Bedrock is light, so this goes a long way.",
@@ -426,6 +431,11 @@ export const hosts: Host[] = [
         "Updating Your Server",
         "Catch up with Hytale's updates, so players can keep joining",
         "hytale/updating",
+      ),
+      guide(
+        "Fixing a Laggy Server",
+        "See whether your server is slow, and make it keep up",
+        "hytale/lag",
       ),
     ],
     startRam: 6,
