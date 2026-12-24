@@ -117,6 +117,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/new-world",
       ),
       guide(
+        "Adding More Worlds",
+        "Have several worlds at once, and let players go between them",
+        "minecraft/java-edition/more-worlds",
+      ),
+      guide(
         "Setting Up a Whitelist",
         "Choose exactly who can join your server",
         "minecraft/java-edition/whitelist",
