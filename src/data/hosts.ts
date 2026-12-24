@@ -501,6 +501,11 @@ export const hosts: Host[] = [
         "valheim/admins",
       ),
       guide(
+        "Updating Your Server",
+        "Catch up with Valheim's updates, so players can keep joining",
+        "valheim/updating",
+      ),
+      guide(
         "Fixing a Laggy Server",
         "Stop creatures from jumping about, and doors from opening late",
         "valheim/lag",
