@@ -287,6 +287,11 @@ export const hosts: Host[] = [
         "terraria/new-world",
       ),
       guide(
+        "Using Commands",
+        "Make it day, send everyone a message and more",
+        "terraria/commands",
+      ),
+      guide(
         "Updating Your Server",
         "Catch up with Terraria's updates, so players can keep joining",
         "terraria/updating",
