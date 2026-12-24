@@ -142,6 +142,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/homes",
       ),
       guide(
+        "Adding Money and Shops",
+        "Let players sell what they gather, and open shops of their own",
+        "minecraft/java-edition/economy",
+      ),
+      guide(
         "Making a Player an Operator",
         "Let a player use commands in-game",
         "minecraft/java-edition/operators",
