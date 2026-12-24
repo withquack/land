@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, the Client Portal, QuackPlane, the servers we host and their join pages, what we do with it, and the choices you have.
@@ -33,6 +33,8 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 
 **Join pages.** If you ask to join someone's server on its join page: your name in the game, whether you play Bedrock Edition on a server that takes both, and your note, if you write one. Whoever runs the server reads it all in QuackPlane, and its owner gets it by email, except the note. So that nobody sends asks over and over, we count how many come from each connection in an hour, by its IP address, in memory only.
 
+**Who is playing, on a join page.** While you play on a Java server, its join page may show your name in the game and the face of your skin to whoever has the page's link. The name is from the server's own list, which Minecraft shows anyone who has the server's address, and the skin is from Mojang. We keep both in memory only. From Minecraft 1.18 on you can be left off that list: turn off Allow Server Listings in Minecraft's Options, under Online. Whoever runs the server can leave everyone off it.
+
 **The waitlist.** If you join the waitlist on quack.host: your email address, what your server would run, its size and where most of its players are, the host you are moving from, if you write one, the country your connection comes from, which Cloudflare tells us from your IP address, and the code of the link you came by, if it had one (such as <span class="whitespace-nowrap">?ref=some-plugin</span>), which says which banner, creator or post brought you. We do not keep your IP address. To stop the form being sent over and over from one place, we count how often it is sent from each connection over 10 minutes, under a keyed hash of its IP address, which cannot be turned back into the address.
 
 **Website analytics.** quack.host, Service Status and QuackVault use Cloudflare Web Analytics, a privacy-focused analytics tool, to count visits. It does not use cookies or store anything else in your browser, does not fingerprint you or build a profile of you, and does not follow you across other websites.
@@ -46,6 +48,7 @@ When you run a server with us, you decide who uses it and what your mods, plugin
 | Keep the service secure, prevent abuse and fraud, deal with reports, and measure how the website is used | Our legitimate interest in running a safe, reliable service |
 | Keep which card or PayPal account has paid, to give an account back only to whoever it belongs to | Our legitimate interest, and yours, in nobody else getting into it |
 | Pass on what you ask on a join page to whoever runs the server | The legitimate interest you and the server's owner have in getting you in |
+| Show on a join page who is playing | The legitimate interest the server's owner and those who want to join have in seeing who is on |
 | Keep invoices, accounting records and what shows the country you are in               | A legal obligation                                          |
 | Send news, offers or word that there is room for your order, if you asked for it      | Your consent, which you can withdraw at any time            |
 | Keep the waitlist: write to you once, when you can order, and learn from it which sizes to have ready, where to put our machines, what share of customers would pay EU or UK VAT, which hosts people would move from, and which links bring people | Your consent, given by joining, which you can withdraw at any time |
@@ -64,7 +67,7 @@ We do not sell personal data. We share it only with the companies that help us r
 - PayPal: payments with PayPal. It receives the invoice's number and amount, and what it is for: your server's name, its size and the days paid for. If you log in with it to get back into your account, it tells us which PayPal account that is.
 - Resend: sending our emails.
 - Apple: iCloud Mail, where the emails you write to us arrive.
-- Mojang: the join page asks it whether the name of a player who wants to join a Java server exists.
+- Mojang: the join page asks it whether the name of a player who wants to join a Java server exists, and for the skins of those playing on one. QuackPlane asks it whose a name is when it is put on one of that server's lists, such as its whitelist. It receives the name, or the ID of the player's Minecraft account, and nothing else about the player.
 - GeyserMC: when a player on Bedrock Edition is let in to a Java server, the server asks it which Xbox account their gamertag belongs to. It receives the gamertag, and nothing else about the player.
 - Cloudflare: delivers this website and [Service Status](https://status.quack.host/), keeps the waitlist and the figures Service Status shows in its D1 database, and provides the website analytics described above.
 - HetrixTools and New Relic: the uptime and load of our machines. We fetch their figures and Service Status shows our copy, so they receive nothing about you when you open the page. If a server seems to send spam or attacks, New Relic receives its ID.

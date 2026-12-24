@@ -202,7 +202,7 @@ You can move to another host, or to a machine of your own, whenever you like and
 - Every file on the server, with its worlds, plugins, mods and configs: on Files in QuackPlane, each folder as a .zip file, or over SFTP. While the server is suspended, and once it has ended, Files still works and SFTP does not.
 - Each of its backups: on Backups in QuackPlane, the whole server as one .zip file.
 - Each of its databases: an .sql file, which MariaDB and MySQL read, in the .zip of each of its backups. Or ask us, and we send it to you.
-- What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff, activity and, if it keeps one, its record of who has been on: ask us, and we send it to you as a .json file.
+- What QuackPlane keeps about it, which is its startup settings, ports, schedules, join page, staff, activity and, if it keeps one, its list of who has been on or was turned away: ask us, and we send it to you as a .json file.
 
 The files are in the formats your game and its plugins write. We keep this list up to date here.
 
@@ -219,7 +219,7 @@ Which country's law your data is under, and what we do if an authority in anothe
 Your server keeps data about the people who use it: their names and IDs in the game, their IP addresses, what they write and build, and whatever else your mods, plugins and other software record. You decide what it keeps and why, so you are the controller of that data, and we are your processor. This section is the agreement between us that Article 28 of the GDPR asks for, in the EU and the UK. It holds for as long as we keep that data.
 
 - **What we do with it.** We store it, back it up, protect it and pass it on, as needed to run your server. We act only on your instructions, which are these terms and what you do in QuackPlane, including where that sends data out of the EEA or the UK. If a law of the EU, the EEA or the UK has us do something else, we tell you first, unless it forbids that. If we think an instruction breaks the law, we tell you at once.
-- **What QuackPlane notes for you.** What you and your staff do about a player, such as letting them in or banning them, and the reason you give, stays in your server's activity for 90 days. Where the game keeps no record of who has been on, QuackPlane may keep one for you: a player's names in the game and on Steam or Xbox, their ID or IP address, and when they were last on or last tried to join, for a month after that. Both are there for running your server, and we use them for nothing else.
+- **What QuackPlane notes for you.** What you and your staff do about a player, such as letting them in or banning them, and the reason you give, stays in your server's activity for 90 days. Where the game keeps no list of who has been on, or of whom its whitelist turned away, QuackPlane may keep one for you: a player's names in the game and on Steam or Xbox, their ID or IP address, and when they were last on or last tried to join, for up to a month after that. Both are there for running your server, and we use them for nothing else.
 - **What you do.** You see to it that you may keep what your server records, and you tell your players what it is.
 - **Who sees it.** Only those of us who need to, and they are bound to keep it to themselves.
 - **How it is protected.** As Article 32 of the GDPR asks. [Section 10 of our Privacy Policy](https://quack.host/privacy-policy/#10-security) says how.
