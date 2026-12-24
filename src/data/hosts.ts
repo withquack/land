@@ -152,6 +152,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/economy",
       ),
       guide(
+        "Adding a Live Map",
+        "Let everyone look around your world in a browser",
+        "minecraft/java-edition/live-map",
+      ),
+      guide(
         "Making a Player an Operator",
         "Let a player use commands in-game",
         "minecraft/java-edition/operators",
