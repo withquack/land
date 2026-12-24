@@ -122,14 +122,34 @@ export const hosts: Host[] = [
         "minecraft/java-edition/whitelist",
       ),
       guide(
+        "Protecting Builds from Griefers",
+        "Keep builds and chests safe, and undo what a griefer did",
+        "minecraft/java-edition/griefing",
+      ),
+      guide(
+        "Stopping X-Ray",
+        "Hide ores from players who see through the ground",
+        "minecraft/java-edition/xray",
+      ),
+      guide(
         "Changing Server Settings",
         "Change the difficulty, player limit, game rules and more",
         "minecraft/java-edition/settings",
       ),
       guide(
+        "Letting Players Teleport",
+        "Give players homes and warps, and a way to each other",
+        "minecraft/java-edition/homes",
+      ),
+      guide(
         "Making a Player an Operator",
         "Let a player use commands in-game",
         "minecraft/java-edition/operators",
+      ),
+      guide(
+        "Giving Players Ranks",
+        "Let moderators kick and ban, and show ranks in chat",
+        "minecraft/java-edition/ranks",
       ),
       guide(
         "Adding a Resource Pack",
