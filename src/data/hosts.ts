@@ -92,6 +92,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/plugins",
       ),
       guide(
+        "Choosing Plugins",
+        "Find good ones for survival, a spawn and talking",
+        "minecraft/java-edition/choosing-plugins",
+      ),
+      guide(
         "Installing Mods",
         "Add new blocks, items and creatures with Fabric, NeoForge or Forge",
         "minecraft/java-edition/mods",
