@@ -352,6 +352,11 @@ export const hosts: Host[] = [
         "terraria/commands",
       ),
       guide(
+        "Fixing a Laggy Server",
+        "Stop enemies from jumping about, and the game from going in slow motion",
+        "terraria/lag",
+      ),
+      guide(
         "Updating Your Server",
         "Catch up with Terraria's updates, so players can keep joining",
         "terraria/updating",
@@ -479,6 +484,11 @@ export const hosts: Host[] = [
         "Making a Player an Admin",
         "Let a player kick and ban others in-game",
         "valheim/admins",
+      ),
+      guide(
+        "Fixing a Laggy Server",
+        "Stop creatures from jumping about, and doors from opening late",
+        "valheim/lag",
       ),
     ],
     startRam: 4,
