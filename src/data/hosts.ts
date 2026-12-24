@@ -162,6 +162,11 @@ export const hosts: Host[] = [
         "minecraft/java-edition/live-map",
       ),
       guide(
+        "Sharing Chat with Discord",
+        "Let players and friends on Discord answer each other",
+        "minecraft/java-edition/discord",
+      ),
+      guide(
         "Making a Player an Operator",
         "Let a player use commands in-game",
         "minecraft/java-edition/operators",
