@@ -2,7 +2,7 @@
 layout: ../layouts/legal.astro
 title: Privacy Policy
 description: What personal data QuackHost collects, what it is used for, and the choices you have.
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 This policy explains what personal data QuackHost ("we", "us") collects when you use quack.host and its waitlist, the Client Portal, QuackPlane, the servers we host and their join pages, what we do with it, and the choices you have.
@@ -77,7 +77,7 @@ We report what sexually abuses or exploits a child to the police, with what we k
 
 ## 5. Where your data is kept
 
-Servers, and the files, worlds and databases on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them. GeyserMC does not say where it keeps its data, and gets a gamertag only because the player asked to be let in with it.
+Servers, and the files, worlds and databases on them, are hosted in Amsterdam, Netherlands. Your account, the Client Portal and QuackPlane are in Frankfurt, Germany. Backups are kept in the EU, and so is the waitlist, in Cloudflare D1. Some of the companies listed above process data in other countries, such as the United States. Where personal data is transferred outside the EEA or the UK, we rely on adequacy decisions or the European Commission's standard contractual clauses. Write to us for a copy of them. GeyserMC does not say where it keeps its data, and gets a gamertag only so that the player can be let in with it.
 
 **Whose law it is under.** What is on your server is in the Netherlands, so it is under Dutch law. Your account, the Client Portal and QuackPlane are in Germany, so they are under German law. We are in Norway, and answer to its law too. If a court or an authority outside the EEA asks us for what we keep, we hand it over only where EU and Norwegian law let us, such as under an agreement between the countries on legal assistance, and no more than we have to. We tell you first, unless the law forbids it. The backups of your server are encrypted with a key that the company storing them does not have.
 
