@@ -86,7 +86,7 @@ Servers, and the files, worlds and databases on them, are hosted in Amsterdam, N
 - Account details, and what we keep about each card or PayPal account that has paid: until 7 days after you delete your account, which you can do yourself at login.quack.host. Within those 7 days you can log in and keep it, in case it was not you, or you change your mind.
 - Server files, databases and backups: until 7 days after the service ends, or 30 if you have told us that you are moving to another host. If we end it with notice, we keep its backups for 30 days. A server's backups are gone from where they are stored within a month of that.
 - Your card or PayPal account, saved with Stripe or PayPal to pay your renewals: until you delete it in the Client Portal, or 7 days after your last server ends.
-- Invoices and payment records: for as long as accounting and VAT law require, up to ten years.
+- Invoices and payment records: for as long as your account. After that, for as long as accounting and VAT law require: 10 years for customers in the EU, 6 in the UK and 5 anywhere else, counted from the end of the year in which they were last changed, such as by a refund.
 - Security and access logs, and changes to how you log in: up to 90 days.
 - Support messages and reports: in the Client Portal, for as long as your account. By email, 12 months after the matter is closed.
 - What you send on the page "Cancel a contract": until 3 years after the server ends or, if we found no server, 3 years after you sent it.
